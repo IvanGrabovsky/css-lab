@@ -1,11 +1,4 @@
-:root {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --border: rgba(255, 255, 255, 0.08);
-  --primary: #6366f1;
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-}
+
 
 * {
   box-sizing: border-box;
@@ -15,8 +8,8 @@
 
 body {
   font-family: 'Inter', system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--bg-color);
+  color: var(--text-main);
   /* Extra space so there's room to scroll and trigger animations */
   padding-bottom: 10vh;
 }
@@ -92,8 +85,8 @@ code {
 /* =========== CARD =========== */
 
 .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
   border-radius: 1rem;
   padding: 2rem;
   display: flex;

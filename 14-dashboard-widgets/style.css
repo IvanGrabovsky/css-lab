@@ -1,19 +1,11 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg-color: #f1f5f9; /* Slate 100 */
-  --text-main: #0f172a; /* Slate 900 */
-  --text-muted: #64748b; /* Slate 500 */
-  
-  --surface: #ffffff;
-  --border: #e2e8f0;
-  
-  --primary: #3b82f6; /* Blue 500 */
-  --positive: #10b981; /* Emerald 500 */
-  --negative: #ef4444; /* Red 500 */
-  
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --bg-color: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --surface-color: #ffffff;
 }
 
 * {
@@ -93,8 +85,8 @@ body {
 
 /* WIDGET CONTAINER SETUP */
 .widget {
-  background: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
   border-radius: 1rem;
   padding: 1.5rem;
   box-shadow: var(--shadow-sm);
@@ -194,7 +186,7 @@ body {
 .progress-track {
   width: 100%;
   height: 8px;
-  background-color: var(--border);
+  background-color: var(--border-color);
   border-radius: 9999px;
   margin-top: 1rem;
   overflow: hidden;

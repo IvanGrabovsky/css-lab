@@ -5,16 +5,8 @@
 ========================= */
 
 :root {
-  --bg: #0b0f17;
-  --card: #121a2a;
-  --text: #e6edf3;
-  --muted: #8aa0b6;
   --accent: #7c5cff;
-  --ok: #2ee59d;
-  --danger: #ff4d4d;
 
-  --radius: 16px;
-  --space: 16px;
 }
 
 * {
@@ -24,8 +16,8 @@
 body {
   margin: 0;
   font-family: 'Inter', system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--bg-color);
+  color: var(--text-main);
 }
 
 /* =========================
@@ -43,7 +35,7 @@ body {
 }
 
 .header p {
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 /* GRID */
@@ -59,9 +51,9 @@ body {
 ========================= */
 
 .card {
-  background: var(--card);
-  padding: var(--space);
-  border-radius: var(--radius);
+  background: var(--surface-color);
+  padding: var(--radius-lg);
+  border-radius: var(--radius-lg);
   transition: 0.25s ease;
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -71,7 +63,7 @@ body {
 }
 
 .card p {
-  color: var(--muted);
+  color: var(--text-muted);
 }
 
 /* =========================
@@ -103,13 +95,13 @@ body {
 ========================= */
 
 .card:has(input[type="checkbox"]:checked) {
-  border-color: var(--ok);
+  border-color: var(--success);
   box-shadow: 0 0 0 1px rgba(46, 229, 157, 0.3);
   transform: translateY(-4px);
 }
 
 .card:has(input[type="checkbox"]:checked) .btn {
-  background: var(--ok);
+  background: var(--success);
 }
 
 /* =========================
@@ -127,7 +119,7 @@ body {
   border-radius: 10px;
   border: 1px solid rgba(255, 255, 255, 0.15);
   background: transparent;
-  color: var(--text);
+  color: var(--text-main);
 }
 
 .form input:focus {

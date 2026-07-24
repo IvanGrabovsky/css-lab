@@ -1,12 +1,4 @@
-:root {
-  --bg: #0b1220;
-  --surface: #131c2e;
-  --border: rgba(255, 255, 255, 0.08);
-  --primary: #6366f1;
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --radius: 1rem;
-}
+
 
 * {
   box-sizing: border-box;
@@ -16,8 +8,8 @@
 
 body {
   font-family: 'Inter', system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--bg-color);
+  color: var(--text-main);
   min-height: 100vh;
   padding: clamp(1.5rem, 4vw, 3rem);
 }
@@ -81,9 +73,9 @@ code {
   /* And uses those parent tracks for its own rows */
   grid-template-rows: subgrid;
 
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
   padding: 1.75rem;
   gap: 1rem;
   transition: border-color 0.3s ease, transform 0.3s ease;

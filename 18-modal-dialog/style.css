@@ -1,0 +1,145 @@
+:root {
+  --backdrop-color: rgba(15, 23, 42, 0.8);
+  --btn-cancel-bg: transparent;
+  --btn-cancel-border: #475569;
+  --btn-confirm-bg: #ef4444;
+  --btn-confirm-hover: #dc2626;
+}
+
+body {
+  background-color: #0f172a;
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, sans-serif;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+}
+
+.modal-layout {
+  text-align: center;
+  max-width: 600px;
+  padding: 2rem;
+}
+
+.modal-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.modal-header p {
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.open-btn {
+  background-color: #6366f1;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius-lg);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.open-btn:hover {
+  filter: brightness(1.1);
+}
+
+/* Modal Styles */
+.modal {
+  padding: 0;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background-color: var(--surface-color);
+  color: var(--text-main);
+  max-width: 400px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  
+  /* Animation Setup */
+  opacity: 0;
+  transform: scale(0.95) translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+
+.modal::backdrop {
+  background-color: var(--backdrop-color);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.3s ease, overlay 0.3s allow-discrete, display 0.3s allow-discrete;
+}
+
+/* Open State */
+.modal[open] {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.modal[open]::backdrop {
+  opacity: 1;
+}
+
+/* Starting Style for Intro Animation */
+@starting-style {
+  .modal[open] {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  
+  .modal[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.modal-content {
+  padding: 1.5rem;
+}
+
+.modal-content h2 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1.25rem;
+}
+
+.modal-content p {
+  color: var(--text-muted);
+  margin: 0 0 1.5rem 0;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.btn-cancel, .btn-confirm {
+  padding: 0.5rem 1rem;
+  border-radius: calc(var(--radius-lg) - 0.25rem);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.btn-cancel {
+  background-color: var(--btn-cancel-bg);
+  color: var(--text-main);
+  border: 1px solid var(--btn-cancel-border);
+}
+
+.btn-cancel:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.btn-confirm {
+  background-color: var(--btn-confirm-bg);
+  color: white;
+  border: 1px solid transparent;
+}
+
+.btn-confirm:hover {
+  background-color: var(--btn-confirm-hover);
+}

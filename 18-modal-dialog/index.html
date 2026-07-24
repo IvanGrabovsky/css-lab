@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modal Dialog — CSS Lab</title>
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="modal-layout">
+    <header class="modal-header">
+      <h1>Modal Dialog</h1>
+      <p>A production-ready modal using the native HTML <code>&lt;dialog&gt;</code> element, animated with modern CSS <code>@starting-style</code>.</p>
+      
+      <button id="open-modal" class="open-btn">Open Dialog</button>
+    </header>
+
+    <dialog id="example-modal" class="modal">
+      <div class="modal-content">
+        <h2>Confirm Action</h2>
+        <p>Are you sure you want to proceed? This action cannot be undone and will permanently delete the selected item.</p>
+        
+        <div class="modal-actions">
+          <button id="close-modal" class="btn-cancel">Cancel</button>
+          <button id="confirm-modal" class="btn-confirm">Delete</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <nav class="module-nav">
+    <a href="../17-design-system-playground/">← Design System Playground</a>
+    <a href="../index.html" class="all-modules">All Modules</a>
+    <span></span>
+  </nav>
+
+  <script>
+    const modal = document.getElementById('example-modal');
+    const openBtn = document.getElementById('open-modal');
+    const closeBtn = document.getElementById('close-modal');
+    const confirmBtn = document.getElementById('confirm-modal');
+
+    openBtn.addEventListener('click', () => {
+      modal.showModal();
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.close();
+    });
+
+    confirmBtn.addEventListener('click', () => {
+      modal.close();
+    });
+
+    // Close when clicking on backdrop
+    modal.addEventListener('click', (e) => {
+      const dialogDimensions = modal.getBoundingClientRect();
+      if (
+        e.clientX < dialogDimensions.left ||
+        e.clientX > dialogDimensions.right ||
+        e.clientY < dialogDimensions.top ||
+        e.clientY > dialogDimensions.bottom
+      ) {
+        modal.close();
+      }
+    });
+  </script>
+</body>
+</html>

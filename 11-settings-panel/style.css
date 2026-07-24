@@ -3,11 +3,6 @@
 ========================= */
 :root {
   /* Colors */
-  --bg-color: #0f172a;
-  --surface-bg: rgba(30, 41, 59, 0.7);
-  --surface-border: rgba(255, 255, 255, 0.1);
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
   --accent-color: #3b82f6;
   --accent-hover: #2563eb;
   --accent-glow: rgba(59, 130, 246, 0.5);
@@ -16,7 +11,6 @@
   --toggle-thumb: #ffffff;
   
   /* Typography */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --font-heading: 'Outfit', system-ui, sans-serif;
 
   /* Shadows & Effects */
@@ -34,7 +28,7 @@
 body {
   font-family: var(--font-sans);
   background-color: var(--bg-color);
-  color: var(--text-primary);
+  color: var(--text-main);
   min-height: 100vh;
   display: flex;
   justify-content: center;
@@ -127,7 +121,7 @@ body {
 
 .user-info p {
   font-size: 0.85rem;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 .nav-menu {
@@ -141,7 +135,7 @@ body {
   align-items: center;
   gap: 0.75rem;
   padding: 0.875rem 1rem;
-  color: var(--text-secondary);
+  color: var(--text-muted);
   text-decoration: none;
   font-weight: 500;
   font-size: 0.95rem;
@@ -157,7 +151,7 @@ body {
 
 .nav-item:hover {
   background: rgba(255, 255, 255, 0.05);
-  color: var(--text-primary);
+  color: var(--text-main);
 }
 
 .nav-item.active {
@@ -190,7 +184,7 @@ body {
 }
 
 .content-header p {
-  color: var(--text-secondary);
+  color: var(--text-muted);
   font-size: 1.05rem;
 }
 
@@ -211,7 +205,7 @@ body {
   font-family: var(--font-heading);
   font-size: 1.2rem;
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--text-main);
 }
 
 .setting-item {
@@ -237,7 +231,7 @@ body {
 
 .setting-info p {
   font-size: 0.9rem;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 
 /* =========================
@@ -370,7 +364,7 @@ body {
 /* Style via :has() based on checked input */
 .color-option:has(input:checked) .color-circle {
   transform: scale(1.15);
-  box-shadow: 0 0 0 2px var(--bg-color), 0 0 0 4px var(--text-primary);
+  box-shadow: 0 0 0 2px var(--bg-color), 0 0 0 4px var(--text-main);
 }
 
 /* Action Buttons */
@@ -395,7 +389,7 @@ body {
 
 .btn-secondary {
   background: transparent;
-  color: var(--text-primary);
+  color: var(--text-main);
   border: 1px solid var(--surface-border);
 }
 

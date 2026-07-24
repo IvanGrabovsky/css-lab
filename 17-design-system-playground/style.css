@@ -1,18 +1,11 @@
 :root {
-  --ds-primary: #6366f1;
-  --ds-secondary: #ec4899;
-  --ds-surface: #1e293b;
-  --ds-bg: #0f172a;
-  --ds-text: #f8fafc;
-  --ds-text-muted: #94a3b8;
   
-  --ds-radius: 0.75rem;
   --ds-spacing: clamp(1rem, 5vw, 3rem);
 }
 
 body {
-  background-color: var(--ds-bg);
-  color: var(--ds-text);
+  background-color: var(--bg-color);
+  color: var(--text-main);
   font-family: 'Inter', system-ui, sans-serif;
   padding: var(--ds-spacing);
 }
@@ -26,19 +19,19 @@ body {
 
 .playground-header h1 {
   font-size: clamp(2rem, 5vw, 4rem);
-  background: linear-gradient(to right, var(--ds-primary), var(--ds-secondary));
+  background: linear-gradient(to right, var(--primary), var(--accent));
   -webkit-background-clip: text;
   color: transparent;
   margin-bottom: 0.5rem;
 }
 
 .playground-header p {
-  color: var(--ds-text-muted);
+  color: var(--text-muted);
   font-size: 1.125rem;
 }
 
 .ds-section h2 {
-  border-bottom: 1px solid var(--ds-surface);
+  border-bottom: 1px solid var(--surface-color);
   padding-bottom: 0.5rem;
   margin-bottom: 1.5rem;
 }
@@ -50,9 +43,9 @@ body {
 }
 
 .ds-card {
-  background: var(--ds-surface);
+  background: var(--surface-color);
   padding: 1.5rem;
-  border-radius: var(--ds-radius);
+  border-radius: var(--radius-lg);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
@@ -64,21 +57,21 @@ body {
 
 .ds-color-box {
   aspect-ratio: 1;
-  border-radius: var(--ds-radius);
+  border-radius: var(--radius-lg);
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.ds-color-box.primary { background: var(--ds-primary); }
-.ds-color-box.secondary { background: var(--ds-secondary); }
-.ds-color-box.surface { background: var(--ds-surface); }
-.ds-color-box.background { background: var(--ds-bg); }
+.ds-color-box.primary { background: var(--primary); }
+.ds-color-box.secondary { background: var(--accent); }
+.ds-color-box.surface { background: var(--surface-color); }
+.ds-color-box.background { background: var(--bg-color); }
 
 .ds-btn {
-  background: var(--ds-primary);
+  background: var(--primary);
   color: white;
   border: none;
   padding: 0.75rem 1.5rem;
-  border-radius: var(--ds-radius);
+  border-radius: var(--radius-lg);
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.2s, filter 0.2s;
@@ -91,8 +84,8 @@ body {
 
 .ds-btn.secondary {
   background: transparent;
-  border: 1px solid var(--ds-primary);
-  color: var(--ds-primary);
+  border: 1px solid var(--primary);
+  color: var(--primary);
 }
 
 .ds-btn.secondary:hover {

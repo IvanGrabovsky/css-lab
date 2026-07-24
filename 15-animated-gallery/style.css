@@ -1,12 +1,4 @@
-:root {
-  --bg: #0f172a;
-  --surface: #1e293b;
-  --border: rgba(255, 255, 255, 0.1);
-  --primary: #8b5cf6;
-  --text: #f8fafc;
-  --text-muted: #94a3b8;
-  --radius: 1.5rem;
-}
+
 
 * {
   box-sizing: border-box;
@@ -16,8 +8,8 @@
 
 body {
   font-family: 'Inter', system-ui, sans-serif;
-  background-color: var(--bg);
-  color: var(--text);
+  background-color: var(--bg-color);
+  color: var(--text-main);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -95,7 +87,7 @@ code {
   flex: 1;
   position: relative;
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   cursor: pointer;
   /* Animate flex-grow, opacity, and filters smoothly */
   transition: flex 0.5s cubic-bezier(0.25, 1, 0.5, 1), 
@@ -107,7 +99,7 @@ code {
   background-position: center;
   display: flex;
   align-items: flex-end;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-color);
 }
 
 .gallery-panel:hover {
