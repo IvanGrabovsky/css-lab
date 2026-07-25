@@ -72,16 +72,16 @@ Combine multiple CSS features into reusable UI components.
 
 Build complete interfaces similar to those used in modern web applications.
 
-| Module | Pattern |
-|--------|---------|
-| 18 | Modal Dialog |
-| 19 | Dropdown Menu |
-| 20 | Sidebar Navigation |
-| 21 | Kanban Board |
-| 22 | Data Table |
-| 23 | Dashboard |
-| 24 | Profile Page |
-| 25 | Mini Design System |
+| Module | Pattern | Features |
+|--------|---------|----------|
+| 18 | Modal Dialog | `<dialog>` + `@starting-style` + `::backdrop` |
+| 19 | Dropdown Menu | Anchor Positioning + `:has()` |
+| 20 | Sidebar Navigation | Container Queries + Grid |
+| 21 | Kanban Board | Subgrid + Scroll Snapping |
+| 22 | Data Table | Subgrid + `position: sticky` |
+| 23 | Dashboard | Container Queries + Subgrid + Grid |
+| 24 | Profile Page | View Transitions + Container Queries |
+| 25 | Mini Design System | All previously learned features |
 
 ---
 
@@ -184,7 +184,7 @@ Modern CSS Components
 ████████████████████████ 100%
 
 Production UI Patterns
-██□□□□□□□□□□□□□ 12%
+████□□□□□□□□□□□ 25%
 ```
 
 ---
@@ -193,7 +193,7 @@ Production UI Patterns
 
 | Metric | Value |
 |---------|------:|
-| Completed Modules | 18 |
+| Completed Modules | 19 |
 | Planned Modules | 25 |
 | Repository Phases | 3 |
 | Practical Demos | 25+ |

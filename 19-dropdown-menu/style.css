@@ -1,0 +1,165 @@
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.header p {
+  color: var(--text-muted);
+  font-size: 1.125rem;
+}
+
+.demo-area {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+  background: var(--surface-color);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
+  min-height: 300px;
+}
+
+/* Trigger Button */
+.dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface-color);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.dropdown-btn svg {
+  transition: transform 0.3s ease;
+}
+
+.dropdown-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Use :has() to style the button when the popover is open */
+/* We check if the popover is open by selecting it when its state is open, 
+   but since popover is global, we can check if body has an open popover 
+   that matches our ID. */
+body:has(#dropdown-menu:popover-open) .dropdown-btn {
+  background: var(--border-color);
+  border-color: var(--text-muted);
+}
+
+body:has(#dropdown-menu:popover-open) .dropdown-btn svg {
+  transform: rotate(180deg);
+}
+
+/* Popover Menu with Anchor Positioning */
+.dropdown-menu {
+  padding: 0.5rem;
+  margin: 0;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  color: var(--text-main);
+  
+  /* Anchor positioning properties */
+  position: absolute;
+  position-area: bottom center;
+  position-try-options: flip-block;
+  margin-top: 0.5rem;
+  
+  /* Animation setup */
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.2s, transform 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+}
+
+/* Open State */
+.dropdown-menu:popover-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Starting style for smooth entry */
+@starting-style {
+  .dropdown-menu:popover-open {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+.menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+}
+
+.menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: transparent;
+  color: var(--text-main);
+  border: none;
+  padding: 0.625rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease;
+}
+
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.menu-item svg {
+  color: var(--text-muted);
+}
+
+.menu-item.danger:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--danger);
+}
+
+.menu-item.danger:hover svg {
+  color: var(--danger);
+}
+
+.separator {
+  height: 1px;
+  background: var(--border-color);
+  margin: 0.5rem 0;
+}
