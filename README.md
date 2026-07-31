@@ -56,7 +56,7 @@ Combine multiple CSS features into reusable UI components.
 | Module | Component | Features |
 |--------|-----------|----------|
 | 08 | Adaptive Product Card | clamp() + :has() + Container Queries |
-| 09 | Dashboard Layout | Container Queries + Subgrid |
+| 09 | Basic Dashboard Grid | Container Queries + Subgrid |
 | 10 | Interactive Form | :has() + Anchor Positioning |
 | 11 | Settings Panel | Subgrid + :has() |
 | 12 | Responsive Pricing Cards | clamp() + Container Queries |
@@ -79,9 +79,9 @@ Build complete interfaces similar to those used in modern web applications.
 | 20 | Sidebar Navigation | Container Queries + Grid | ✅ |
 | 21 | Kanban Board | Subgrid + Scroll Snapping | ✅ |
 | 22 | Data Table | Subgrid + `position: sticky` | ✅ |
-| 23 | Dashboard | Container Queries + Subgrid + Grid | ✅ |
+| 23 | Advanced Dashboard Capstone | Container Queries + Subgrid + Grid | ✅ |
 | 24 | Profile Page | View Transitions + Container Queries | ⬜ |
-| 25 | Mini Design System | All previously learned features | ⬜ |
+| 25 | Messaging App UI | Flexbox constraints + `scroll-snap` + `clamp()` | ⬜ |
 
 ---
 
