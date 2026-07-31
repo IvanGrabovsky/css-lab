@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — CSS Lab</title>
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page-header container">
+    <header class="header">
+      <h1>Dashboard Layout</h1>
+      <p>A resilient dashboard shell combining <code>CSS Grid</code> for the macro-layout, <code>Container Queries</code> for context-aware widgets, and <code>Subgrid</code> for perfect alignment.</p>
+    </header>
+  </div>
+
+  <main class="app-shell">
+    
+    <!-- Sidebar Macro-Layout -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo"></div>
+        <span>Nexus Analytics</span>
+      </div>
+      <nav class="nav-menu">
+        <a href="#" class="nav-link active">Overview</a>
+        <a href="#" class="nav-link">Revenue</a>
+        <a href="#" class="nav-link">Traffic</a>
+        <a href="#" class="nav-link">Reports</a>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user">
+          <div class="avatar">IG</div>
+          <span class="name">Ivan Grabovsky</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Macro-Layout -->
+    <section class="main-content">
+      
+      <!-- Topbar Header -->
+      <header class="topbar">
+        <h2>Overview</h2>
+        <div class="actions">
+          <input type="text" class="search-input" placeholder="Search...">
+          <button class="btn">Export</button>
+        </div>
+      </header>
+
+      <!-- Dashboard Grid (Container Query Root) -->
+      <div class="dashboard-grid">
+        
+        <!-- Metric Cards (Subgrid alignment) -->
+        <div class="metric-card">
+          <div class="card-header">
+            <h3>Total Revenue</h3>
+            <span class="trend positive">+12.5%</span>
+          </div>
+          <div class="card-value">$84,500</div>
+          <div class="card-footer">Compared to last month</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="card-header">
+            <h3>Active Users</h3>
+            <span class="trend positive">+5.2%</span>
+          </div>
+          <div class="card-value">12,450</div>
+          <div class="card-footer">Compared to last month</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="card-header">
+            <h3>Conversion Rate</h3>
+            <span class="trend negative">-1.4%</span>
+          </div>
+          <div class="card-value">3.2%</div>
+          <div class="card-footer">Compared to last month</div>
+        </div>
+
+        <div class="metric-card">
+          <div class="card-header">
+            <h3>Bounce Rate</h3>
+            <span class="trend neutral">0.0%</span>
+          </div>
+          <div class="card-value">42.8%</div>
+          <div class="card-footer">Compared to last month</div>
+        </div>
+
+        <!-- Large Chart Widget -->
+        <div class="widget-large">
+          <div class="widget-header">
+            <h3>Revenue Growth</h3>
+            <div class="widget-actions">
+              <button class="btn-sm active">7D</button>
+              <button class="btn-sm">30D</button>
+              <button class="btn-sm">1Y</button>
+            </div>
+          </div>
+          <div class="widget-body chart-placeholder">
+            <div class="bar" style="height: 40%"></div>
+            <div class="bar" style="height: 60%"></div>
+            <div class="bar" style="height: 30%"></div>
+            <div class="bar" style="height: 80%"></div>
+            <div class="bar" style="height: 50%"></div>
+            <div class="bar" style="height: 90%"></div>
+            <div class="bar" style="height: 70%"></div>
+          </div>
+        </div>
+
+        <!-- Recent Activity Widget -->
+        <div class="widget-medium">
+          <div class="widget-header">
+            <h3>Recent Activity</h3>
+          </div>
+          <div class="widget-body">
+            <ul class="activity-list">
+              <li>
+                <div class="dot new"></div>
+                <div class="info">
+                  <span class="desc">New subscription</span>
+                  <span class="time">2 mins ago</span>
+                </div>
+              </li>
+              <li>
+                <div class="dot"></div>
+                <div class="info">
+                  <span class="desc">Server restarted</span>
+                  <span class="time">1 hour ago</span>
+                </div>
+              </li>
+              <li>
+                <div class="dot alert"></div>
+                <div class="info">
+                  <span class="desc">Failed payment</span>
+                  <span class="time">3 hours ago</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <nav class="module-nav">
+    <a href="../22-data-table/">← Data Table</a>
+    <a href="../index.html" class="all-modules">All Modules</a>
+    <a href="../24-profile-page/">Profile Page →</a>
+  </nav>
+
+</body>
+</html>
