@@ -78,7 +78,7 @@ Build complete interfaces similar to those used in modern web applications.
 | 19 | Dropdown Menu | Anchor Positioning + `:has()` | ✅ |
 | 20 | Sidebar Navigation | Container Queries + Grid | ✅ |
 | 21 | Kanban Board | Subgrid + Scroll Snapping | ✅ |
-| 22 | Data Table | Subgrid + `position: sticky` | ⬜ |
+| 22 | Data Table | Subgrid + `position: sticky` | ✅ |
 | 23 | Dashboard | Container Queries + Subgrid + Grid | ⬜ |
 | 24 | Profile Page | View Transitions + Container Queries | ⬜ |
 | 25 | Mini Design System | All previously learned features | ⬜ |
@@ -198,7 +198,7 @@ Modern CSS Components
 ████████████████████████ 100%
 
 Production UI Patterns
-█████████░░░░░░ 50%
+███████████████░░░░░░░░░ 63%
 
 Modern Aesthetics
 ████████████████████████ 100%
@@ -210,7 +210,7 @@ Modern Aesthetics
 
 | Metric | Value |
 |---------|------:|
-| Completed Modules | 22 |
+| Completed Modules | 23 |
 | Planned Modules | 26 |
 | Repository Phases | 4 |
 | Practical Demos | 25+ |

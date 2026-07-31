@@ -1,0 +1,288 @@
+/* =========================
+   DATA TABLE — Module 22
+   CSS Subgrid + Sticky Positioning
+========================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+code {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.875em;
+  background: rgba(99, 102, 241, 0.15);
+  color: var(--primary);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Page Header ---- */
+.page-header {
+  text-align: center;
+  padding: 3rem 2rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.page-header h1 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+  background: linear-gradient(135deg, #f8fafc, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.page-header p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  max-width: 60ch;
+  margin: 0 auto;
+}
+
+/* ---- Demo Container ---- */
+.demo-container {
+  flex: 1;
+  padding: 0 2rem 2rem;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Table Wrapper (for scroll context) ---- */
+.table-wrapper {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+  overflow: auto;
+  max-height: 500px;
+  /* Constrain height to force vertical scrolling */
+  position: relative;
+  /* For sticky positioning context */
+
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+.table-wrapper::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.table-wrapper::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 9999px;
+}
+
+/* ---- Data Table (Grid Container) ---- */
+.data-table {
+  display: grid;
+  /* 
+     Define the columns for the entire table here.
+     ID (100px), Customer (min 250px), Date (120px), Amount (120px), Status (120px), Action (80px)
+  */
+  grid-template-columns: 100px minmax(250px, 2fr) 120px 120px 120px 100px;
+  min-width: 820px;
+  /* Force horizontal scroll on small screens */
+}
+
+/* ---- Table Rows (Subgrid) ---- */
+/* Both the header row and data rows share this base class */
+.table-row {
+  display: grid;
+  grid-column: 1 / -1;
+  /* Span all columns of the parent grid */
+  grid-template-columns: subgrid;
+  /* Participate in the parent's grid tracks */
+  transition: background-color 0.2s ease;
+}
+
+.table-row-inner {
+  display: contents;
+}
+
+.table-row:not(.table-header-group):hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.table-row:not(:last-child) {
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* ---- Table Cells ---- */
+.table-cell {
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  background: inherit;
+  /* Important for sticky rows/cols to hide content behind them */
+}
+
+.table-cell:last-child {
+  padding-right: 2rem;
+}
+
+/* ---- Table Body ---- */
+.table-row-group {
+  display: contents;
+}
+
+/* ---- Table Header specific ---- */
+.table-header-group {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--bg-color);
+  /* Solid background to obscure scrolling rows */
+  border-bottom: 2px solid var(--border-color);
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.table-header {
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+}
+
+/* ---- Sticky First Column ---- */
+.sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  background-color: inherit;
+  /* Inherit the row's background (useful for hover states) */
+  border-right: 1px solid var(--border-color);
+}
+
+/* 
+  Crucial: The intersection of the sticky header and the sticky column 
+  must have the highest z-index so it sits on top of everything.
+*/
+.table-header-group .sticky-col {
+  z-index: 15;
+  background-color: var(--bg-color);
+  /* Match header background */
+}
+
+/* ---- Component Styles within Cells ---- */
+
+/* ID Badge */
+.id-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Customer Info */
+.customer-info {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.name {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.email {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Status Badge */
+.status-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.status-badge.success {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+}
+
+.status-badge.pending {
+  background: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.status-badge.error {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+}
+
+/* Action Button */
+.action-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--text-muted);
+}
