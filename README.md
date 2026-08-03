@@ -81,7 +81,7 @@ Build complete interfaces similar to those used in modern web applications.
 | 22 | Data Table | Subgrid + `position: sticky` | ✅ |
 | 23 | Advanced Dashboard Capstone | Container Queries + Subgrid + Grid | ✅ |
 | 24 | Profile Page | View Transitions + Container Queries | ⬜ |
-| 25 | Messaging App UI | Flexbox constraints + `scroll-snap` + `clamp()` | ⬜ |
+| 25 | Messaging App UI | Flexbox constraints + `scroll-snap` + `clamp()` | ✅ |
 
 ---
 
@@ -198,7 +198,7 @@ Modern CSS Components
 ████████████████████████ 100%
 
 Production UI Patterns
-██████████████████░░░░░░ 75%
+████████████████████████ 100%
 
 Modern Aesthetics
 ████████████████████████ 100%
@@ -210,7 +210,7 @@ Modern Aesthetics
 
 | Metric | Value |
 |---------|------:|
-| Completed Modules | 24 |
+| Completed Modules | 25 |
 | Planned Modules | 26 |
 | Repository Phases | 4 |
 | Practical Demos | 25+ |
