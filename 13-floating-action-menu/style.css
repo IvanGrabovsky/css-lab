@@ -6,6 +6,8 @@
   --text-muted: #64748b;
   --border-color: #e2e8f0;
   --surface-color: #ffffff;
+  --surface-hover: #f1f5f9;
+  --primary-shadow: rgba(99, 102, 241, 0.3);
 }
 
 * {

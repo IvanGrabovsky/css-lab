@@ -10,6 +10,10 @@
   --toggle-bg: #334155;
   --toggle-thumb: #ffffff;
   
+  /* Surface variables used by settings container */
+  --surface-bg: rgba(15, 23, 42, 0.6);
+  --surface-border: rgba(255, 255, 255, 0.08);
+
   /* Typography */
   --font-heading: 'Outfit', system-ui, sans-serif;
 
