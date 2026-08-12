@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scroll-Driven Hero — CSS Lab</title>
+  <meta name="description" content="Pure CSS scroll-driven animations using animation-timeline: scroll() and animation-range for cinematic parallax hero effects.">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scroller">
+    <!-- Hero section with scroll-driven animations -->
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="bg-layer layer-1"></div>
+        <div class="bg-layer layer-2"></div>
+        <div class="bg-layer layer-3"></div>
+      </div>
+
+      <div class="hero-content">
+        <div class="badge-scroll">Module 32 · Scroll-Driven Animations</div>
+        <h1 class="hero-title">
+          <span class="word w1">Scroll</span>
+          <span class="word w2">to</span>
+          <span class="word w3">Reveal</span>
+        </h1>
+        <p class="hero-subtitle">Powered entirely by <code>animation-timeline: scroll()</code> — zero JavaScript.</p>
+        <div class="scroll-cue">
+          <span>Scroll down</span>
+          <div class="scroll-arrow">↓</div>
+        </div>
+      </div>
+
+      <!-- Floating orbs -->
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </section>
+
+    <!-- Reveal cards on scroll -->
+    <section class="reveal-section">
+      <div class="reveal-header">
+        <h2 class="reveal-title">What is scroll-driven animation?</h2>
+        <p class="reveal-sub">New CSS feature linking animation progress to scroll position — no JS event listeners needed.</p>
+      </div>
+
+      <div class="feature-cards">
+        <div class="feature-card fc-1">
+          <div class="fc-icon">🎯</div>
+          <h3>animation-timeline: scroll()</h3>
+          <p>Links an element's animation progress to the scroll position of the nearest scrolling ancestor.</p>
+        </div>
+        <div class="feature-card fc-2">
+          <div class="fc-icon">📐</div>
+          <h3>animation-range</h3>
+          <p>Controls when in the scroll range the animation starts and ends using <code>entry</code>, <code>exit</code>, and <code>cover</code> keywords.</p>
+        </div>
+        <div class="feature-card fc-3">
+          <div class="fc-icon">⚡</div>
+          <h3>Zero JavaScript</h3>
+          <p>No IntersectionObserver, no scroll events. Native GPU-accelerated performance from the browser.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parallax text section -->
+    <section class="parallax-section">
+      <div class="parallax-text p-slow">Modern</div>
+      <div class="parallax-text p-medium">CSS</div>
+      <div class="parallax-text p-fast">Rocks</div>
+    </section>
+
+    <!-- Progress bar (scroll-driven) -->
+    <div class="scroll-progress-bar"></div>
+
+    <!-- Final CTA -->
+    <section class="cta-section">
+      <div class="cta-content">
+        <h2>The future of animation is here.</h2>
+        <p>No libraries. No JavaScript. Pure, declarative, hardware-accelerated CSS.</p>
+        <a href="../index.html" class="cta-btn">Explore All Modules →</a>
+      </div>
+    </section>
+  </div>
+
+  <nav class="module-nav">
+    <a href="../31-css-only-dark-light-mode/">← Dark/Light Mode</a>
+    <a href="../index.html" class="all-modules">All Modules</a>
+    <a href="../33-3d-card-flip/">3D Card Flip →</a>
+  </nav>
+</body>
+</html>

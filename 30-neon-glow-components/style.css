@@ -1,0 +1,233 @@
+/* ===========================
+   30 — Neon Glow Components
+=========================== */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-sans);
+  background: #050810;
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+.page { max-width: 960px; margin: 0 auto; padding: 3rem 1.5rem 2rem; }
+
+/* HEADER */
+.page-header { text-align: center; margin-bottom: 4rem; }
+.header-badge {
+  display: inline-block;
+  padding: 0.3rem 0.9rem; border-radius: 999px;
+  border: 1px solid rgba(0,255,255,0.3);
+  color: #22d3ee;
+  font-size: 0.75rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 1rem;
+  text-shadow: 0 0 10px rgba(0,255,255,0.5);
+}
+
+.neon-title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-shadow:
+    0 0 7px #fff,
+    0 0 10px #fff,
+    0 0 21px #fff,
+    0 0 42px #0ff,
+    0 0 82px #0ff,
+    0 0 92px #0ff;
+  animation: neon-flicker 5s infinite;
+}
+.page-subtitle { color: #334155; font-size: 1rem; }
+
+@keyframes neon-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+    text-shadow:
+      0 0 7px #fff,
+      0 0 10px #fff,
+      0 0 21px #fff,
+      0 0 42px #0ff,
+      0 0 82px #0ff;
+  }
+  20%, 24%, 55% {
+    text-shadow: none;
+  }
+}
+
+/* SECTIONS */
+.demo-section { margin-bottom: 4rem; }
+.section-title { font-size: 1.1rem; font-weight: 600; color: #94a3b8; margin-bottom: 0.4rem; }
+.section-desc  { color: #334155; font-size: 0.875rem; margin-bottom: 1.5rem; }
+.section-desc code { color: #22d3ee; background: rgba(0,255,255,0.06); padding: 0.1em 0.4em; border-radius: 4px; font-size: 0.82em; }
+
+/* ===== NEON TEXT ===== */
+.neon-text-demo {
+  display: flex; flex-wrap: wrap; gap: 2rem;
+  align-items: center; justify-content: center;
+  padding: 2rem;
+  background: #07090f;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+.neon-text {
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 0.15em;
+  animation: text-flicker 3s infinite;
+}
+.neon-text.cyan {
+  color: #0ff;
+  text-shadow: 0 0 7px #0ff, 0 0 20px #0ff, 0 0 60px #0ff, 0 0 100px #0ff;
+}
+.neon-text.magenta {
+  color: #f0f;
+  text-shadow: 0 0 7px #f0f, 0 0 20px #f0f, 0 0 60px #f0f, 0 0 100px #f0f;
+  animation-delay: 0.8s;
+}
+.neon-text.green {
+  color: #0f0;
+  text-shadow: 0 0 7px #0f0, 0 0 20px #0f0, 0 0 60px #0f0, 0 0 100px #0f0;
+  animation-delay: 1.6s;
+}
+.neon-text.orange {
+  color: #ff8800;
+  text-shadow: 0 0 7px #f80, 0 0 20px #f80, 0 0 60px #f80, 0 0 100px #f80;
+  animation-delay: 0.4s;
+}
+@keyframes text-flicker {
+  0%, 100% { opacity: 1; }
+  92% { opacity: 1; }
+  93% { opacity: 0.3; }
+  94% { opacity: 1; }
+  96% { opacity: 0.5; }
+  97% { opacity: 1; }
+}
+
+/* ===== NEON BUTTONS ===== */
+.buttons-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+.neon-btn {
+  position: relative;
+  padding: 0.7rem 1.8rem;
+  border-radius: 6px;
+  border: 2px solid;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.9rem; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  cursor: pointer;
+  transition: box-shadow 0.3s, transform 0.2s;
+}
+.neon-btn:hover { transform: translateY(-2px); }
+
+.neon-btn-cyan  { border-color: #0ff; color: #0ff; }
+.neon-btn-cyan:hover {
+  box-shadow: 0 0 10px #0ff, 0 0 30px #0ff, 0 0 60px #0ff, inset 0 0 20px rgba(0,255,255,0.1);
+  background: rgba(0,255,255,0.05);
+}
+.neon-btn-magenta { border-color: #f0f; color: #f0f; }
+.neon-btn-magenta:hover {
+  box-shadow: 0 0 10px #f0f, 0 0 30px #f0f, 0 0 60px #f0f, inset 0 0 20px rgba(255,0,255,0.1);
+  background: rgba(255,0,255,0.05);
+}
+.neon-btn-green { border-color: #0f0; color: #0f0; }
+.neon-btn-green:hover {
+  box-shadow: 0 0 10px #0f0, 0 0 30px #0f0, 0 0 60px #0f0, inset 0 0 20px rgba(0,255,0,0.1);
+  background: rgba(0,255,0,0.05);
+}
+.neon-btn-orange { border-color: #f80; color: #f80; }
+.neon-btn-orange:hover {
+  box-shadow: 0 0 10px #f80, 0 0 30px #f80, 0 0 60px #f80, inset 0 0 20px rgba(255,136,0,0.1);
+  background: rgba(255,136,0,0.05);
+}
+
+/* ===== NEON CARDS ===== */
+.neon-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px,1fr));
+  gap: 1.25rem;
+}
+.neon-card {
+  padding: 1.75rem;
+  border-radius: 1rem;
+  border: 1px solid;
+  background: #07090f;
+  transition: box-shadow 0.35s, transform 0.3s;
+}
+.neon-card:hover { transform: translateY(-4px); }
+
+.card-cyan {
+  border-color: rgba(0,255,255,0.2);
+}
+.card-cyan:hover {
+  box-shadow: 0 0 20px rgba(0,255,255,0.2), 0 0 60px rgba(0,255,255,0.1), inset 0 0 30px rgba(0,255,255,0.03);
+  border-color: rgba(0,255,255,0.5);
+}
+.card-magenta {
+  border-color: rgba(255,0,255,0.2);
+}
+.card-magenta:hover {
+  box-shadow: 0 0 20px rgba(255,0,255,0.2), 0 0 60px rgba(255,0,255,0.1), inset 0 0 30px rgba(255,0,255,0.03);
+  border-color: rgba(255,0,255,0.5);
+}
+.card-green {
+  border-color: rgba(0,255,0,0.2);
+}
+.card-green:hover {
+  box-shadow: 0 0 20px rgba(0,255,0,0.2), 0 0 60px rgba(0,255,0,0.1), inset 0 0 30px rgba(0,255,0,0.03);
+  border-color: rgba(0,255,0,0.5);
+}
+
+.neon-card-icon { font-size: 2rem; margin-bottom: 0.75rem; }
+.neon-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.neon-card p  { color: #475569; font-size: 0.875rem; line-height: 1.55; }
+
+/* ===== NEON INPUTS ===== */
+.neon-form { display: flex; flex-direction: column; gap: 1rem; max-width: 420px; }
+.neon-input-group { position: relative; }
+.neon-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: #07090f;
+  border: 1px solid rgba(0,255,255,0.2);
+  border-radius: 8px;
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.neon-input::placeholder { color: #334155; }
+.neon-input:focus {
+  border-color: #0ff;
+  box-shadow: 0 0 10px rgba(0,255,255,0.3), 0 0 30px rgba(0,255,255,0.1);
+}
+.neon-input.neon-input-magenta:focus {
+  border-color: #f0f;
+  box-shadow: 0 0 10px rgba(255,0,255,0.3), 0 0 30px rgba(255,0,255,0.1);
+}
+.neon-submit { align-self: flex-start; }
+
+/* ===== STATUS DOTS ===== */
+.indicators-row {
+  display: flex; flex-wrap: wrap; gap: 2rem;
+  align-items: center;
+}
+.indicator { display: flex; align-items: center; gap: 0.6rem; font-size: 0.9rem; color: #64748b; }
+.neon-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  animation: dot-pulse 2s ease-in-out infinite;
+}
+.dot-green   { background: #0f0; box-shadow: 0 0 6px #0f0, 0 0 15px #0f0; }
+.dot-yellow  { background: #ff0; box-shadow: 0 0 6px #ff0, 0 0 15px #ff0; animation-delay: 0.3s; }
+.dot-red     { background: #f00; box-shadow: 0 0 6px #f00, 0 0 15px #f00; animation-delay: 0.6s; }
+.dot-cyan    { background: #0ff; box-shadow: 0 0 6px #0ff, 0 0 15px #0ff; animation-delay: 0.9s; }
+
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.85); }
+}

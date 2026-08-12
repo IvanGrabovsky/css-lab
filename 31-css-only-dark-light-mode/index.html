@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS-Only Dark/Light Mode — CSS Lab</title>
+  <meta name="description" content="CSS-only dark/light mode using color-scheme, prefers-color-scheme, light-dark() function, and CSS custom properties.">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Manual toggle using :has() -->
+    <input type="checkbox" id="theme-toggle" class="theme-checkbox">
+
+    <div class="app-content">
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-icon">◈</div>
+          <span>NovaDash</span>
+        </div>
+        <nav class="header-nav">
+          <a href="#">Dashboard</a>
+          <a href="#">Projects</a>
+          <a href="#">Team</a>
+        </nav>
+        <label class="toggle-wrapper" for="theme-toggle" id="theme-toggle-label" title="Toggle dark/light mode">
+          <div class="toggle-track">
+            <span class="toggle-sun">☀</span>
+            <span class="toggle-moon">☽</span>
+            <div class="toggle-thumb"></div>
+          </div>
+        </label>
+      </header>
+
+      <main class="app-main">
+        <aside class="sidebar">
+          <nav class="sidebar-nav">
+            <a href="#" class="nav-item active">
+              <span class="nav-icon">⊞</span>
+              <span>Dashboard</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span class="nav-icon">◎</span>
+              <span>Projects</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span class="nav-icon">◷</span>
+              <span>Analytics</span>
+            </a>
+            <a href="#" class="nav-item">
+              <span class="nav-icon">◬</span>
+              <span>Settings</span>
+            </a>
+          </nav>
+        </aside>
+
+        <div class="dashboard">
+          <div class="dash-header">
+            <h1>Good morning, Alex 👋</h1>
+            <p class="dash-sub">Here's what's happening today.</p>
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-card">
+              <div class="kpi-icon icon-blue">↑</div>
+              <div class="kpi-value">$48.2k</div>
+              <div class="kpi-label">Revenue</div>
+              <div class="kpi-change positive">+12.5%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon icon-violet">⊕</div>
+              <div class="kpi-value">3,842</div>
+              <div class="kpi-label">New Users</div>
+              <div class="kpi-change positive">+8.1%</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon icon-amber">◎</div>
+              <div class="kpi-value">94.3%</div>
+              <div class="kpi-label">Satisfaction</div>
+              <div class="kpi-change negative">-1.2%</div>
+            </div>
+          </div>
+
+          <div class="section-label">Recent Activity</div>
+          <div class="activity-list">
+            <div class="activity-item">
+              <div class="activity-dot dot-green"></div>
+              <div class="activity-info">
+                <strong>New project created</strong>
+                <span>Marketing Campaign Q3</span>
+              </div>
+              <span class="activity-time">2m ago</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot dot-blue"></div>
+              <div class="activity-info">
+                <strong>User joined</strong>
+                <span>sarah@company.com</span>
+              </div>
+              <span class="activity-time">14m ago</span>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot dot-violet"></div>
+              <div class="activity-info">
+                <strong>Report generated</strong>
+                <span>Monthly Analytics Report</span>
+              </div>
+              <span class="activity-time">1h ago</span>
+            </div>
+          </div>
+
+          <div class="section-label">About This Module</div>
+          <div class="info-card">
+            <h3>How it works</h3>
+            <ul class="info-list">
+              <li><code>color-scheme: light dark</code> — tells browser to support both modes</li>
+              <li><code>prefers-color-scheme</code> — detects system preference automatically</li>
+              <li><code>light-dark(light-val, dark-val)</code> — new CSS function for adaptive values</li>
+              <li><code>:root:has(#theme-toggle:checked)</code> — manual toggle via <code>:has()</code></li>
+            </ul>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="module-nav">
+    <a href="../30-neon-glow-components/">← Neon Glow</a>
+    <a href="../index.html" class="all-modules">All Modules</a>
+    <a href="../32-scroll-driven-hero/">Scroll Hero →</a>
+  </nav>
+</body>
+</html>
