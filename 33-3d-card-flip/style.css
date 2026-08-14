@@ -1,0 +1,575 @@
+/* ==========================================
+   33 — 3D Card Flip Gallery
+   Demonstrates: perspective, transform-style: preserve-3d,
+   backface-visibility, rotateY/X, rotate3d
+========================================== */
+
+/* ==========================================
+   Page Layout
+========================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Subtle animated grid background */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ==========================================
+   Page Header
+========================================== */
+
+.page-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 4rem 2rem 2.5rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.header-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.2));
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #a5b4fc;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.35rem 1rem;
+  border-radius: 9999px;
+  margin-bottom: 1.25rem;
+}
+
+.page-title {
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #e2e8f0 30%, #818cf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.page-subtitle {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+.page-subtitle code {
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 0.9em;
+  color: #a5b4fc;
+  background: rgba(99, 102, 241, 0.12);
+  padding: 0.1em 0.4em;
+  border-radius: 4px;
+}
+
+/* ==========================================
+   Section Layout
+========================================== */
+
+.demo-section {
+  position: relative;
+  z-index: 1;
+  max-width: 1100px;
+  margin: 0 auto 5rem;
+  padding: 0 2rem;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+}
+
+/* ==========================================
+   3D FOUNDATION — shared utilities
+========================================== */
+
+/* The perspective wrapper MUST be on the parent, NOT the element itself */
+.card,
+.profile-card,
+.axis-card {
+  perspective: 900px;
+  /* Avoids perspective distortion on the element itself */
+}
+
+/* ==========================================
+   SECTION 1: Feature Cards (hover to flip)
+========================================== */
+
+.gallery--hover {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  height: 240px;
+  cursor: pointer;
+  outline: none;
+}
+
+.card:focus-visible .card__inner {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 16px;
+}
+
+/* The inner wrapper holds both faces and rotates */
+.card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  /* ✅ KEY: preserve-3d keeps children in 3D space */
+  transform-style: preserve-3d;
+  transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+/* Trigger the flip */
+.card:hover .card__inner,
+.card:focus-within .card__inner {
+  transform: rotateY(180deg);
+}
+
+/* Both faces share base styles */
+.card__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.75rem;
+  /* ✅ KEY: hide the face when rotated away from viewer */
+  backface-visibility: hidden;
+}
+
+/* Front face */
+.card__face--front {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.card__face--front h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.card__face--front .card-teaser {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+/* Back face — starts rotated 180deg so it's hidden */
+.card__face--back {
+  background: linear-gradient(145deg, #312e81, #1e1b4b);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  box-shadow: 0 8px 32px rgba(99, 102, 241, 0.25);
+  /* ✅ KEY: pre-rotate the back face so it starts invisible */
+  transform: rotateY(180deg);
+}
+
+.card__face--back h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #a5b4fc;
+  margin-bottom: 0.25rem;
+}
+
+.card__face--back p {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: #c7d2fe;
+}
+
+.card__face--back strong {
+  color: #fff;
+}
+
+.card-syntax {
+  margin-top: 0.5rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  padding: 0.4rem 0.75rem;
+}
+
+.card-syntax code {
+  font-size: 0.7rem;
+  color: #818cf8;
+  font-family: 'Fira Code', 'Courier New', monospace;
+}
+
+.card__face--back code {
+  font-family: 'Fira Code', 'Courier New', monospace;
+  font-size: 0.75em;
+  color: #a5b4fc;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+
+/* ==========================================
+   SECTION 2: Profile Cards
+========================================== */
+
+.gallery--profile {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2rem;
+}
+
+.profile-card {
+  height: 300px;
+  cursor: pointer;
+  outline: none;
+}
+
+.profile-card:focus-visible .profile-card__inner {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+  border-radius: 20px;
+}
+
+.profile-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.profile-card:hover .profile-card__inner,
+.profile-card:focus-within .profile-card__inner {
+  transform: rotateY(180deg);
+}
+
+.profile-card__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.6rem;
+  backface-visibility: hidden;
+}
+
+/* Front */
+.profile-card__face--front {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.5rem;
+  position: relative;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    hsl(var(--avatar-hue), 70%, 50%),
+    hsl(calc(var(--avatar-hue) + 60deg), 80%, 65%),
+    hsl(var(--avatar-hue), 70%, 50%)
+  );
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+.profile-card__face--front h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.profile-role {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.profile-hint {
+  font-size: 0.7rem;
+  color: rgba(148, 163, 184, 0.5);
+  letter-spacing: 0.05em;
+}
+
+/* Back */
+.profile-card__face--back {
+  transform: rotateY(180deg);
+  text-align: left;
+  align-items: flex-start;
+  background: linear-gradient(145deg, #1a1a2e, #16213e);
+  border: 1px solid rgba(99, 102, 241, 0.25);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(99, 102, 241, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.profile-card__face--back h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #a5b4fc;
+  margin-bottom: 0.5rem;
+}
+
+.profile-skills {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 100%;
+}
+
+.profile-skills li {
+  font-size: 0.82rem;
+  color: #c7d2fe;
+  padding: 0.35rem 0.6rem;
+  background: rgba(99, 102, 241, 0.1);
+  border-radius: 6px;
+  border-left: 2px solid rgba(99, 102, 241, 0.4);
+}
+
+.profile-links {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.profile-link {
+  flex: 1;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.4rem;
+  border-radius: 8px;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: #818cf8;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.profile-link:hover {
+  background: rgba(99, 102, 241, 0.15);
+}
+
+/* ==========================================
+   SECTION 3: Axis Variants
+========================================== */
+
+.gallery--axis {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.axis-card {
+  height: 200px;
+  cursor: pointer;
+  outline: none;
+}
+
+.axis-card__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.axis-card__face {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+  padding: 1.5rem;
+  backface-visibility: hidden;
+}
+
+.axis-card__face--front {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.axis-card__face--front p {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.axis-card__face--front code {
+  font-size: 0.72rem;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  color: #94a3b8;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.2em 0.5em;
+  border-radius: 4px;
+}
+
+.axis-icon {
+  font-size: 2rem;
+}
+
+.axis-card__face--back {
+  background: linear-gradient(145deg, #064e3b, #022c22);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.axis-card__face--back p {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6ee7b7;
+}
+
+.axis-card__face--back code {
+  font-size: 0.72rem;
+  font-family: 'Fira Code', 'Courier New', monospace;
+  color: #a7f3d0;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 0.2em 0.5em;
+  border-radius: 4px;
+}
+
+/* Y-axis (horizontal flip) — default */
+.axis-card--y .axis-card__face--back {
+  transform: rotateY(180deg);
+}
+
+.axis-card--y:hover .axis-card__inner,
+.axis-card--y:focus-within .axis-card__inner {
+  transform: rotateY(180deg);
+}
+
+/* X-axis (vertical flip) */
+.axis-card--x .axis-card__face--back {
+  transform: rotateX(180deg);
+}
+
+.axis-card--x:hover .axis-card__inner,
+.axis-card--x:focus-within .axis-card__inner {
+  transform: rotateX(180deg);
+}
+
+/* Diagonal flip */
+.axis-card--diagonal .axis-card__face--back {
+  transform: rotate3d(1, 1, 0, 180deg);
+}
+
+.axis-card--diagonal:hover .axis-card__inner,
+.axis-card--diagonal:focus-within .axis-card__inner {
+  transform: rotate3d(1, 1, 0, 180deg);
+}
+
+/* ==========================================
+   Takeaway Section
+========================================== */
+
+.takeaway-section {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  margin: 0 auto 5rem;
+  padding: 0 2rem;
+}
+
+.takeaway-card {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: 20px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.takeaway-card h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #e2e8f0;
+}
+
+.takeaway-card p {
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+}
+
+.takeaway-card strong {
+  color: #a5b4fc;
+}
+
+/* ==========================================
+   Module Nav (from shared.css) — dark override
+========================================== */
+
+.module-nav {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 3rem;
+}
