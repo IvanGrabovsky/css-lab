@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Wallet Pass — CSS Lab</title>
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page-header container">
+    <header class="header">
+      <h1>Digital Wallet Pass</h1>
+      <p>A boarding pass component that seamlessly adapts its layout using <code>Container Queries</code> and scales its typography using <code>clamp()</code>.</p>
+    </header>
+  </div>
+
+  <main class="demo-area">
+    
+    <div class="controls">
+      <label>
+        Container Width:
+        <input type="range" id="widthSlider" min="300" max="900" value="700">
+      </label>
+      <span id="widthValue">700px</span>
+    </div>
+
+    <!-- The Wrapper establishing the Container Query Context -->
+    <div class="pass-wrapper" id="passWrapper" style="width: 700px;">
+      
+      <article class="pass-card">
+        
+        <!-- Left / Top Section: Flight Info -->
+        <div class="pass-info">
+          
+          <header class="pass-header">
+            <div class="airline">
+              <span class="airline-logo">✈️</span>
+              <span class="airline-name">AeroJet Airways</span>
+            </div>
+            <div class="flight-class">FIRST CLASS</div>
+          </header>
+
+          <div class="flight-route">
+            <div class="route-point">
+              <span class="airport-code">JFK</span>
+              <span class="city">New York</span>
+            </div>
+            <div class="flight-icon">
+              <div class="line"></div>
+              <span>✈️</span>
+            </div>
+            <div class="route-point">
+              <span class="airport-code">LHR</span>
+              <span class="city">London</span>
+            </div>
+          </div>
+
+          <div class="flight-details">
+            <div class="detail-block">
+              <span class="label">Passenger</span>
+              <span class="value">Grabovsky, Ivan</span>
+            </div>
+            <div class="detail-block">
+              <span class="label">Flight</span>
+              <span class="value">AJ-402</span>
+            </div>
+            <div class="detail-block">
+              <span class="label">Date</span>
+              <span class="value">24 Oct</span>
+            </div>
+            <div class="detail-block">
+              <span class="label">Gate</span>
+              <span class="value">G14</span>
+            </div>
+            <div class="detail-block">
+              <span class="label">Boarding</span>
+              <span class="value">10:45 AM</span>
+            </div>
+            <div class="detail-block">
+              <span class="label">Seat</span>
+              <span class="value">2A</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right / Bottom Section: Barcode -->
+        <div class="pass-barcode-section">
+          <!-- Perforated edges created via CSS -->
+          <div class="cutouts">
+            <div class="cutout top"></div>
+            <div class="cutout bottom"></div>
+          </div>
+          
+          <div class="barcode-container">
+            <div class="barcode-lines"></div>
+            <span class="barcode-number">1039 4820 1827 4930</span>
+          </div>
+        </div>
+
+      </article>
+
+    </div>
+
+  </main>
+
+  <nav class="module-nav">
+    <a href="../11-settings-panel/">← Settings Panel</a>
+    <a href="../index.html" class="all-modules">All Modules</a>
+    <a href="../13-floating-action-menu/">Floating Action Menu →</a>
+  </nav>
+
+  <script>
+    const slider = document.getElementById('widthSlider');
+    const wrapper = document.getElementById('passWrapper');
+    const valueDisplay = document.getElementById('widthValue');
+
+    slider.addEventListener('input', (e) => {
+      const val = e.target.value;
+      wrapper.style.width = `${val}px`;
+      valueDisplay.textContent = `${val}px`;
+    });
+  </script>
+</body>
+</html>

@@ -59,7 +59,7 @@ Combine multiple CSS features into reusable UI components.
 | 09 | Basic Dashboard Grid | Container Queries + Subgrid |
 | 10 | Interactive Form | :has() + Anchor Positioning |
 | 11 | Settings Panel | Subgrid + :has() |
-| 12 | Responsive Pricing Cards | clamp() + Container Queries |
+| 12 | Digital Wallet Pass | clamp() + Container Queries |
 | 13 | Floating Action Menu | Anchor Positioning + :has() |
 | 14 | Dashboard Widgets | Container Queries + Scroll Animations |
 | 15 | Animated Gallery | View Transitions + :has() |
@@ -79,7 +79,7 @@ Build complete interfaces similar to those used in modern web applications.
 | 20 | Sidebar Navigation | Container Queries + Grid | ✅ |
 | 21 | Kanban Board | Subgrid + Scroll Snapping | ✅ |
 | 22 | Data Table | Subgrid + `position: sticky` | ✅ |
-| 23 | Advanced Dashboard Capstone | Container Queries + Subgrid + Grid | ✅ |
+| 23 | Audio Workstation | Container Queries + Subgrid + Grid | ✅ |
 | 24 | Profile Page | View Transitions + Container Queries | ⬜ |
 | 25 | Messaging App UI | Flexbox constraints + `scroll-snap` + `clamp()` | ✅ |
 
@@ -116,7 +116,7 @@ css-lab/
 ├── 09-dashboard-layout/
 ├── 10-interactive-form/
 ├── 11-settings-panel/
-├── 12-responsive-pricing-cards/
+├── 12-digital-wallet-pass/
 ├── 13-floating-action-menu/
 ├── 14-dashboard-widgets/
 ├── 15-animated-gallery/
@@ -130,7 +130,7 @@ css-lab/
 ├── 20-sidebar-navigation/
 ├── 21-kanban-board/
 ├── 22-data-table/
-├── 23-dashboard/
+├── 24-audio-workstation/
 ├── 24-profile-page/
 ├── 25-mini-design-system/
 │

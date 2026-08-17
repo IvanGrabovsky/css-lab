@@ -1,10 +1,10 @@
-# Responsive Pricing Cards
+# Digital Wallet Pass
 
 ## Feature Overview
-Modern pricing pages need to look great across all devices and context areas. This module demonstrates how to build highly adaptive pricing cards using **Container Queries** for layout adjustments based on available space, and **`clamp()`** for fluid typography and spacing.
+Modern UI components need to look great across all devices and context areas. This module demonstrates how to build a highly adaptive Digital Wallet Boarding Pass using **Container Queries** for layout adjustments based on available space, and **`clamp()`** for fluid typography and spacing. 
 
 ## Problem Statement
-Traditional responsive design relies on viewport-based media queries (`@media`). However, when placing components like pricing cards into different contexts (e.g., a main page vs. a sidebar), they might break because the viewport is large, but their specific container is small. Furthermore, maintaining readable typography across all screen sizes often requires writing numerous media queries for font sizes and padding.
+Traditional responsive design relies on viewport-based media queries (`@media`). However, when placing a component like a boarding pass into different contexts (e.g., a wide web dashboard vs. a narrow mobile wallet app), it might break because the viewport is large, but its specific container is small. Furthermore, maintaining readable typography (like large flight numbers) across all screen sizes often requires writing numerous media queries for font sizes and padding.
 
 ## Syntax Explanation
 
@@ -12,21 +12,26 @@ Traditional responsive design relies on viewport-based media queries (`@media`).
 Container Queries allow elements to adjust their styling based on the size of their containing element rather than the viewport.
 
 ```css
-.pricing-grid {
+.pass-wrapper {
   /* Establish a container for querying */
   container-type: inline-size;
-  container-name: pricing;
+  container-name: pass;
 }
 
-.pricing-card {
+.pass-card {
   display: flex;
-  flex-direction: row;
+  flex-direction: row; /* Wide layout by default */
 }
 
-/* When the container is smaller than 600px, stack the card vertically */
-@container pricing (max-width: 600px) {
-  .pricing-card {
+/* When the container is smaller than 500px, switch to a vertical layout */
+@container pass (max-width: 500px) {
+  .pass-card {
     flex-direction: column;
+  }
+  
+  .barcode-section {
+    border-left: none;
+    border-top: 2px dashed #ccc;
   }
 }
 ```
@@ -35,9 +40,9 @@ Container Queries allow elements to adjust their styling based on the size of th
 The `clamp()` function enables fluid values that scale dynamically between a minimum and maximum bound.
 
 ```css
-.price-heading {
+.flight-code {
   /* min-size, preferred-size (scales with viewport/container), max-size */
-  font-size: clamp(1.5rem, 5vw, 3rem);
+  font-size: clamp(2rem, 5vw, 4rem);
   padding: clamp(1rem, 2vw + 1rem, 2.5rem);
 }
 ```
@@ -47,9 +52,9 @@ The `clamp()` function enables fluid values that scale dynamically between a min
 - **`clamp()`:** Broadly supported in all modern browsers.
 
 ## Practical Use Cases
-- **Modular Components:** Creating UI components (like cards or widgets) that can be dropped into any layout and will adapt perfectly to their available space.
+- **Modular Components:** Creating UI components (like tickets, cards, or widgets) that can be dropped into any layout and will adapt perfectly to their available space.
 - **Fluid Typography:** Building dynamic headings that scale smoothly on mobile devices without requiring rigid media query breakpoints.
-- **Dashboard Widgets:** Adjusting the layout or detail level of widgets depending on how many columns they occupy in a dashboard grid.
+- **Digital Wallets:** Ensuring a ticket displays essential information properly whether embedded in an email or viewed on a smartwatch.
 
 ## Best Practices
 - Define containers on parent layout wrappers rather than on every single element to optimize performance.

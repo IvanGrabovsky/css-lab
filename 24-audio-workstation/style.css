@@ -1,0 +1,465 @@
+:root {
+  --surface-1: #1e1e1e;
+  --surface-2: #252526;
+  --surface-3: #2d2d30;
+  --surface-4: #3e3e42;
+  --text-1: #cccccc;
+  --text-2: #858585;
+  --accent-1: #007acc;
+  --accent-2: #4ec9b0;
+  --accent-3: #dcdcaa;
+  --accent-4: #c586c0;
+  --alert: #f14c4c;
+  --border: #3c3c3c;
+}
+
+body {
+  background-color: #111;
+  color: var(--text-1);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Page Header (External to App Shell) */
+.page-header {
+  padding: 1rem 2rem;
+  background: var(--surface-1);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  color: #fff;
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 0.9rem;
+}
+
+/* App Shell Layout */
+.app-shell {
+  flex: 1;
+  display: grid;
+  grid-template-rows: auto 1fr 300px; /* Toolbar, Workspace, Mixer */
+  overflow: hidden;
+  background-color: var(--surface-1);
+}
+
+/* Toolbar */
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background-color: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.transport-controls, .tools {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.time-display {
+  font-family: monospace;
+  font-size: 1.5rem;
+  color: var(--accent-2);
+  background: #000;
+  padding: 0.25rem 1rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+}
+
+.btn, .btn-sm, .btn-xs {
+  background: var(--surface-4);
+  color: var(--text-1);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn:hover, .btn-sm:hover, .btn-xs:hover {
+  background: #4a4a4a;
+}
+
+.btn.active, .btn-sm.active, .btn-xs.active {
+  background: var(--accent-1);
+  color: #fff;
+  border-color: var(--accent-1);
+}
+
+.btn.recording {
+  color: var(--alert);
+}
+
+.icon-btn {
+  width: 32px;
+  height: 32px;
+  font-size: 1.2rem;
+}
+
+.btn-sm {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.btn-xs {
+  width: 24px;
+  height: 24px;
+  font-size: 0.7rem;
+}
+
+/* Main Workspace */
+.workspace {
+  display: grid;
+  grid-template-rows: 30px 1fr;
+  overflow: hidden;
+}
+
+.workspace-header {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  background: var(--surface-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.track-headers-title {
+  padding: 0.25rem 1rem;
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--text-2);
+  border-right: 1px solid var(--border);
+}
+
+.timeline-ruler {
+  display: flex;
+  align-items: center;
+  padding-left: 1rem;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 49px,
+    var(--border) 49px,
+    var(--border) 50px
+  );
+}
+
+.timeline-ruler span {
+  width: 50px;
+  font-size: 0.7rem;
+  color: var(--text-2);
+}
+
+/* Tracks Container - GRID ROOT */
+.tracks-container {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  /* Auto-fill rows for tracks */
+  grid-auto-rows: 80px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: var(--surface-1);
+}
+
+/* Track Row - SUBGRID */
+.track-row {
+  display: grid;
+  /* Inherit columns from parent */
+  grid-template-columns: subgrid;
+  /* Span both columns */
+  grid-column: 1 / -1;
+  border-bottom: 1px solid var(--border);
+}
+
+.track-header {
+  background: var(--surface-2);
+  border-right: 1px solid var(--border);
+  padding: 0.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.track-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.track-color {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--c);
+}
+
+.track-name {
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.track-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.track-controls input[type=range] {
+  flex: 1;
+  height: 4px;
+  accent-color: var(--accent-1);
+}
+
+.track-lane {
+  position: relative;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 49px,
+    rgba(255, 255, 255, 0.05) 49px,
+    rgba(255, 255, 255, 0.05) 50px
+  );
+}
+
+.clip {
+  position: absolute;
+  top: 10px;
+  bottom: 10px;
+  background-color: var(--c);
+  border-radius: 4px;
+  opacity: 0.8;
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: inset 0 2px 4px rgba(255,255,255,0.2);
+}
+
+.clip::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(0,0,0,0.1) 10px,
+    rgba(0,0,0,0.1) 20px
+  );
+  border-radius: 4px;
+}
+
+/* Mixer Panel - CONTAINER QUERY ROOT */
+.mixer-panel {
+  border-top: 1px solid var(--border);
+  background: var(--surface-3);
+  display: flex;
+  flex-direction: column;
+  
+  /* Establish container for responsive channel strips */
+  container-type: inline-size;
+  container-name: mixer;
+}
+
+.mixer-header {
+  padding: 0.25rem 1rem;
+  background: var(--surface-4);
+  font-size: 0.8rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: var(--text-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.channel-strips {
+  display: flex;
+  flex: 1;
+  overflow-x: auto;
+  padding: 1rem;
+  gap: 0.5rem;
+}
+
+.channel-strip {
+  width: 80px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.5rem;
+  gap: 0.5rem;
+  transition: width 0.3s ease;
+}
+
+.strip-header {
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--text-1);
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--surface-4);
+  padding: 0.25rem;
+  border-radius: 2px;
+}
+
+.pan-knob {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  position: relative;
+}
+
+.pan-knob .indicator {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  width: 2px;
+  height: 8px;
+  background: var(--accent-1);
+  transform-origin: bottom center;
+  transform: translateX(-50%) rotate(-45deg);
+}
+.pan-knob .indicator.center { transform: translateX(-50%) rotate(0deg); }
+.pan-knob .indicator.right { transform: translateX(-50%) rotate(45deg); }
+
+.fader-track {
+  flex: 1;
+  width: 30px;
+  background: #111;
+  border-radius: 15px;
+  position: relative;
+  border: 1px solid var(--border);
+}
+
+.fader-thumb {
+  position: absolute;
+  width: 40px;
+  height: 20px;
+  background: var(--surface-4);
+  border: 1px solid #777;
+  border-radius: 4px;
+  left: -6px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  cursor: ns-resize;
+}
+
+.fader-thumb::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: #fff;
+  transform: translateY(-50%);
+}
+
+.meter {
+  width: 10px;
+  height: 100px;
+  background: #000;
+  border-radius: 5px;
+  position: relative;
+  overflow: hidden;
+  margin-top: 0.5rem;
+}
+
+.meter.double {
+  width: 24px;
+  display: flex;
+  justify-content: space-between;
+}
+.meter.double .level {
+  width: 10px;
+  position: relative;
+}
+
+.level {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to top, #4ec9b0, #dcdcaa, #f14c4c);
+}
+
+.level.alert {
+  background: var(--alert);
+}
+
+.strip-footer {
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: var(--text-2);
+}
+
+.channel-strip.master {
+  margin-left: auto;
+  border-color: var(--accent-1);
+  width: 100px;
+}
+.channel-strip.master .strip-header {
+  background: var(--accent-1);
+  color: #fff;
+}
+.channel-strip.master .fader-thumb {
+  background: var(--accent-1);
+  border-color: #fff;
+}
+
+/* CONTAINER QUERIES */
+
+/* When the mixer container is narrow, compress the channel strips */
+@container mixer (max-width: 600px) {
+  .channel-strip {
+    width: 60px; /* Thinner strips */
+  }
+  
+  .pan-knob {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .fader-track {
+    width: 20px;
+  }
+  
+  .fader-thumb {
+    width: 30px;
+    left: -6px;
+  }
+  
+  .strip-header {
+    font-size: 0.6rem;
+  }
+  
+  /* Hide meters to save space on small screens */
+  .meter:not(.double) {
+    display: none;
+  }
+}
+
+@container mixer (max-width: 400px) {
+  .channel-strip {
+    width: 45px;
+  }
+  .pan-knob, .strip-footer {
+    display: none;
+  }
+  .strip-header {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    padding: 0.5rem 0.1rem;
+  }
+}
