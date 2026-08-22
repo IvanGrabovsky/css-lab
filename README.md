@@ -92,6 +92,8 @@ Focus on visually stunning, modern design trends like Glassmorphism.
 | Module | Theme | Features |
 |--------|-------|----------|
 | 26 | Glassmorphism Landing Page | `backdrop-filter` + Advanced Gradients |
+| 34 | Image Carousel | `scroll-snap-type` + Flexbox |
+| 35 | Parallax Scrolling | CSS 3D Transforms / `perspective` |
 
 ---
 
@@ -137,6 +139,8 @@ css-lab/
 ├── Modern Aesthetics
 │
 ├── 26-glassmorphism-landing-page/
+├── 34-image-carousel/
+├── 35-parallax-scrolling/
 │
 └── README.md
 ```

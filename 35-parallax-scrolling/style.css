@@ -1,0 +1,31 @@
+/* 35 - Parallax Scrolling */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+.parallax-wrapper {
+  height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  perspective: 10px;
+}
+
+.parallax-header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  transform-style: preserve-3d;
+  z-index: -1;
+}
+
+.content {
+  background: var(--surface-1, #111);
+  padding: 4rem;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
