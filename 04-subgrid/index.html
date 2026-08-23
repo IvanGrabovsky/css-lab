@@ -1,57 +1,155 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Subgrid — CSS Lab</title>
-    <link rel="stylesheet" href="../shared.css">
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main class="container">
-      <header class="hero">
-        <h1>CSS Subgrid</h1>
-        <p class="subtitle">
-          Cards with different content lengths — all perfectly aligned using
-          <code>grid-template-rows: subgrid</code>.
-        </p>
-      </header>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Subgrid Layout — CSS Lab</title>
+  <meta name="description" content="Master CSS Subgrid (grid-template-rows: subgrid) to perfectly align nested card headers, feature lists, and buttons across multi-column grids.">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-      <section class="cards">
-        <article class="card">
-          <div class="card-icon">🎨</div>
-          <h2>Design Systems</h2>
-          <p>Build scalable, consistent component libraries that work across your entire product.</p>
-          <button>Explore</button>
+  <main class="page-container">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 04 · CSS Grid Level 2</div>
+      <h1 class="page-title">CSS Subgrid Alignment</h1>
+      <p class="page-subtitle">
+        Allow child elements to inherit and lock directly into their parent grid tracks with 
+        <code>grid-template-rows: subgrid</code>.
+      </p>
+    </header>
+
+    <!-- Pricing Comparison Grid -->
+    <section class="pricing-section" aria-label="SaaS Pricing Matrix with Subgrid">
+      
+      <div class="pricing-grid">
+        
+        <!-- Tier 1: Starter -->
+        <article class="pricing-card">
+          <div class="card-header">
+            <span class="plan-tag">Starter</span>
+            <h2 class="plan-name">Developer</h2>
+            <p class="plan-desc">For indie hackers and solo engineers building MVPs.</p>
+          </div>
+          
+          <div class="card-price">
+            <span class="currency">$</span>
+            <span class="amount">0</span>
+            <span class="period">/ month</span>
+          </div>
+
+          <div class="card-features">
+            <ul>
+              <li>⚡ 5 Cloud Edge Functions</li>
+              <li>🔒 Community Security Sandbox</li>
+              <li>📊 Basic Analytics Dashboard</li>
+            </ul>
+          </div>
+
+          <div class="card-action">
+            <button class="plan-btn btn--outline">Deploy Free</button>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="card-icon">⚡</div>
-          <h2>A Much Longer Title That Wraps Across Multiple Lines</h2>
-          <p>Short description.</p>
-          <button>Explore</button>
+        <!-- Tier 2: Pro (Popular) -->
+        <article class="pricing-card pricing-card--featured">
+          <div class="card-header">
+            <span class="plan-tag tag--featured">Most Popular</span>
+            <h2 class="plan-name">Pro Team</h2>
+            <p class="plan-desc">For scaling startups requiring sub-millisecond globally distributed compute, team permissions, and real-time observability.</p>
+          </div>
+          
+          <div class="card-price">
+            <span class="currency">$</span>
+            <span class="amount">29</span>
+            <span class="period">/ month</span>
+          </div>
+
+          <div class="card-features">
+            <ul>
+              <li>⚡ Unlimited Edge Functions</li>
+              <li>🔒 Advanced Role-Based Auth</li>
+              <li>📊 Real-Time Metrics & Traces</li>
+              <li>🌐 Custom Domains & SSL</li>
+              <li>🚀 Dedicated Slack Channel</li>
+            </ul>
+          </div>
+
+          <div class="card-action">
+            <button class="plan-btn btn--primary">Start 14-Day Trial</button>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="card-icon">🧩</div>
-          <h2>Component Architecture</h2>
-          <p>Structure your UI into reusable, self-contained components that compose beautifully and scale with your codebase.</p>
-          <button>Explore</button>
+        <!-- Tier 3: Enterprise -->
+        <article class="pricing-card">
+          <div class="card-header">
+            <span class="plan-tag">Enterprise</span>
+            <h2 class="plan-name">Custom Cloud</h2>
+            <p class="plan-desc">For large organizations with strict custom compliance requirements.</p>
+          </div>
+          
+          <div class="card-price">
+            <span class="currency">$</span>
+            <span class="amount">199</span>
+            <span class="period">/ month</span>
+          </div>
+
+          <div class="card-features">
+            <ul>
+              <li>⚡ Custom Bare-Metal Regions</li>
+              <li>🔒 SOC 2 & HIPAA Certified</li>
+              <li>📊 99.999% SLA Uptime Guarantee</li>
+              <li>🌐 Dedicated Infrastructure VP</li>
+            </ul>
+          </div>
+
+          <div class="card-action">
+            <button class="plan-btn btn--outline">Contact Sales</button>
+          </div>
         </article>
 
-        <article class="card">
-          <div class="card-icon">🚀</div>
-          <h2>Performance</h2>
-          <p>Understand how CSS subgrid removes the need for JavaScript-based height matching, resulting in faster, leaner UIs.</p>
-          <button>Explore</button>
-        </article>
-      </section>
-    </main>
+      </div>
+    </section>
 
+    <!-- Technical Cards -->
+    <section class="tech-section">
+      <h2 class="section-title">The Power of Subgrid</h2>
+
+      <div class="cards-grid">
+        <div class="glass-card">
+          <div class="card-icon">📏</div>
+          <h3>Synchronized Row Tracks</h3>
+          <p>Without subgrid, variable description lengths cause buttons to misalign. Subgrid locks headers, bodies, features, and buttons onto shared coordinate tracks.</p>
+          <div class="code-pill"><code>grid-template-rows: subgrid;</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">🪜</div>
+          <h3>grid-row: span 4</h3>
+          <p>Each card spans exactly 4 parent rows (Header, Price, Features, Action), allowing internal items to snap to each respective parent track.</p>
+          <div class="code-pill"><code>grid-row: span 4;</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">🌐</div>
+          <h3>Cross-Browser Baseline</h3>
+          <p>Subgrid is now supported across all evergreen browsers (Chrome 117+, Firefox 71+, Safari 16+), making it safe for production grids.</p>
+          <div class="code-pill"><code>Baseline 2023+ (94%+)</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
     <nav class="module-nav">
-      <a href="../03-container-queries/">← Container Queries</a>
+      <a href="../03-container-queries/">← 03 — Container Queries</a>
       <a href="../index.html" class="all-modules">All Modules</a>
-      <a href="../05-scroll-animations/">Scroll Animations →</a>
+      <a href="../05-scroll-animations/">05 — Scroll Animations →</a>
     </nav>
-  </body>
+
+  </main>
+
+</body>
 </html>

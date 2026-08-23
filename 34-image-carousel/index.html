@@ -3,20 +3,195 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>34 - Image Carousel</title>
+  <title>Image Carousel & Slider — CSS Lab</title>
+  <meta name="description" content="Pure CSS fluid image carousel featuring scroll-snap-type, smooth anchor navigation, thumbnail track, and glassmorphic overlays.">
   <link rel="stylesheet" href="../shared.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>Image Carousel</h1>
-    <div class="carousel-container">
-      <div class="carousel">
-        <div class="carousel-slide">Slide 1</div>
-        <div class="carousel-slide">Slide 2</div>
-        <div class="carousel-slide">Slide 3</div>
+
+  <main class="page-layout">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 34 · Modern Aesthetics</div>
+      <h1 class="page-title">Pure CSS Image Carousel</h1>
+      <p class="page-subtitle">
+        Native hardware-accelerated slider powered by <code>scroll-snap-type</code>, 
+        <code>scroll-behavior: smooth</code>, and CSS anchor targets — zero JavaScript.
+      </p>
+    </header>
+
+    <!-- Carousel Showcase Section -->
+    <section class="carousel-showcase" aria-label="Curated Photography Gallery">
+      
+      <div class="carousel-frame">
+        <!-- The Scrolling Container -->
+        <div class="carousel-viewport" id="carousel-viewport">
+          
+          <!-- Slide 1 -->
+          <article class="carousel-slide" id="slide-1">
+            <img 
+              src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80" 
+              alt="Majestic Alpine Lake and Yosemite Valley" 
+              class="slide-img"
+              loading="eager"
+            />
+            <div class="slide-overlay">
+              <span class="slide-tag">Landscape · 01 / 05</span>
+              <h2 class="slide-title">Yosemite Valley Mist</h2>
+              <p class="slide-caption">Glacial granite summits bathed in morning sunlight above tranquil alpine waters.</p>
+            </div>
+            <!-- Slide Nav Arrows -->
+            <a href="#slide-5" class="slide-nav-arrow nav-prev" aria-label="Previous slide">‹</a>
+            <a href="#slide-2" class="slide-nav-arrow nav-next" aria-label="Next slide">›</a>
+          </article>
+
+          <!-- Slide 2 -->
+          <article class="carousel-slide" id="slide-2">
+            <img 
+              src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1400&q=80" 
+              alt="Cyberpunk Tokyo Cityscape at Night" 
+              class="slide-img"
+              loading="lazy"
+            />
+            <div class="slide-overlay">
+              <span class="slide-tag">Architecture · 02 / 05</span>
+              <h2 class="slide-title">Neon Metropolis</h2>
+              <p class="slide-caption">Dense cybernetic neon towers refracting across rain-slicked Tokyo streets.</p>
+            </div>
+            <a href="#slide-1" class="slide-nav-arrow nav-prev" aria-label="Previous slide">‹</a>
+            <a href="#slide-3" class="slide-nav-arrow nav-next" aria-label="Next slide">›</a>
+          </article>
+
+          <!-- Slide 3 -->
+          <article class="carousel-slide" id="slide-3">
+            <img 
+              src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80" 
+              alt="Tropical Turquoise Ocean Shoreline" 
+              class="slide-img"
+              loading="lazy"
+            />
+            <div class="slide-overlay">
+              <span class="slide-tag">Coastline · 03 / 05</span>
+              <h2 class="slide-title">Bora Bora Atoll</h2>
+              <p class="slide-caption">Pristine turquoise lagoons framed by pristine white coral sands.</p>
+            </div>
+            <a href="#slide-2" class="slide-nav-arrow nav-prev" aria-label="Previous slide">‹</a>
+            <a href="#slide-4" class="slide-nav-arrow nav-next" aria-label="Next slide">›</a>
+          </article>
+
+          <!-- Slide 4 -->
+          <article class="carousel-slide" id="slide-4">
+            <img 
+              src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80" 
+              alt="Dolomites Mountain Peaks Sunset" 
+              class="slide-img"
+              loading="lazy"
+            />
+            <div class="slide-overlay">
+              <span class="slide-tag">Wilderness · 04 / 05</span>
+              <h2 class="slide-title">Alpine Alpenglow</h2>
+              <p class="slide-caption">Sharp jagged limestone pinnacles glowing in vibrant violet dusk light.</p>
+            </div>
+            <a href="#slide-3" class="slide-nav-arrow nav-prev" aria-label="Previous slide">‹</a>
+            <a href="#slide-5" class="slide-nav-arrow nav-next" aria-label="Next slide">›</a>
+          </article>
+
+          <!-- Slide 5 -->
+          <article class="carousel-slide" id="slide-5">
+            <img 
+              src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1400&q=80" 
+              alt="Golden Sand Dunes in Sahara" 
+              class="slide-img"
+              loading="lazy"
+            />
+            <div class="slide-overlay">
+              <span class="slide-tag">Desert · 05 / 05</span>
+              <h2 class="slide-title">Sahara Wind Ridges</h2>
+              <p class="slide-caption">Sculpted wind-blown rippled sands stretching towards the golden horizon.</p>
+            </div>
+            <a href="#slide-4" class="slide-nav-arrow nav-prev" aria-label="Previous slide">‹</a>
+            <a href="#slide-1" class="slide-nav-arrow nav-next" aria-label="Next slide">›</a>
+          </article>
+
+        </div>
+
+        <!-- Pagination Dots -->
+        <nav class="carousel-dots" aria-label="Slide Pagination">
+          <a href="#slide-1" class="dot" title="Go to slide 1"></a>
+          <a href="#slide-2" class="dot" title="Go to slide 2"></a>
+          <a href="#slide-3" class="dot" title="Go to slide 3"></a>
+          <a href="#slide-4" class="dot" title="Go to slide 4"></a>
+          <a href="#slide-5" class="dot" title="Go to slide 5"></a>
+        </nav>
       </div>
-    </div>
+
+      <!-- Thumbnail Strip -->
+      <nav class="thumbnail-strip" aria-label="Thumbnail Navigation">
+        <a href="#slide-1" class="thumb-link">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=80" alt="Thumb 1" />
+          <span>01 Yosemite</span>
+        </a>
+        <a href="#slide-2" class="thumb-link">
+          <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=300&q=80" alt="Thumb 2" />
+          <span>02 Neon</span>
+        </a>
+        <a href="#slide-3" class="thumb-link">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80" alt="Thumb 3" />
+          <span>03 Bora Bora</span>
+        </a>
+        <a href="#slide-4" class="thumb-link">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=300&q=80" alt="Thumb 4" />
+          <span>04 Alps</span>
+        </a>
+        <a href="#slide-5" class="thumb-link">
+          <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=300&q=80" alt="Thumb 5" />
+          <span>05 Sahara</span>
+        </a>
+      </nav>
+
+    </section>
+
+    <!-- Technical Architecture Breakdown -->
+    <section class="tech-breakdown">
+      <h2 class="breakdown-title">How It Works in Modern CSS</h2>
+      
+      <div class="cards-grid">
+        <div class="tech-card">
+          <div class="card-icon">🧲</div>
+          <h3>scroll-snap-type</h3>
+          <p>Applied to the viewport container: <code>scroll-snap-type: x mandatory;</code> forces scrolling to automatically lock directly into alignment on touch or mouse drag.</p>
+        </div>
+
+        <div class="tech-card">
+          <div class="card-icon">🎯</div>
+          <h3>scroll-snap-align</h3>
+          <p>Applied to each slide: <code>scroll-snap-align: center;</code> ensures the active image perfectly centers within the viewport frame.</p>
+        </div>
+
+        <div class="tech-card">
+          <div class="card-icon">🌊</div>
+          <h3>scroll-behavior: smooth</h3>
+          <p>Enables fluid kinetic glide animation when clicking previous/next buttons or pagination anchor links without any JavaScript scroll listeners.</p>
+        </div>
+
+        <div class="tech-card">
+          <div class="card-icon">🛡️</div>
+          <h3>overscroll-behavior-x</h3>
+          <p>Setting <code>overscroll-behavior-x: contain;</code> prevents the browser from accidentally triggering whole-page history back gestures when swiping.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
+    <nav class="module-nav">
+      <a href="../33-3d-card-flip/">← 33 — 3D Card Flip</a>
+      <a href="../index.html" class="all-modules">All Modules</a>
+      <a href="../35-parallax-scrolling/">35 — Parallax Scrolling →</a>
+    </nav>
+
   </main>
+
 </body>
 </html>

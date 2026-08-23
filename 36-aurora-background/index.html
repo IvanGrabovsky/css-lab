@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aurora Mesh Background — CSS Lab</title>
+  <meta name="description" content="Pure CSS organic Aurora Mesh Glow background with fluid keyframe animations, Gaussian blur filters, and blend modes.">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-nordic">
+
+  <!-- Interactive Theme Switcher via CSS :has() -->
+  <div class="aurora-wrapper">
+    <!-- Aurora ambient layer -->
+    <div class="aurora-canvas" aria-hidden="true">
+      <div class="aurora-blob blob-1"></div>
+      <div class="aurora-blob blob-2"></div>
+      <div class="aurora-blob blob-3"></div>
+      <div class="aurora-blob blob-4"></div>
+      <div class="aurora-blob blob-5"></div>
+      <div class="aurora-mesh-grid"></div>
+      <div class="aurora-noise"></div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="content-container">
+      
+      <!-- Header -->
+      <header class="page-header">
+        <div class="header-badge">Module 36 · Modern Aesthetics</div>
+        <h1 class="page-title">Aurora Mesh Background</h1>
+        <p class="page-subtitle">
+          Ethereal, fluid gradient glow effects powered by pure CSS keyframe animations, 
+          <code>filter: blur()</code>, and <code>mix-blend-mode</code> — zero JavaScript required.
+        </p>
+      </header>
+
+      <!-- Palette Controls Bar -->
+      <section class="controls-panel" aria-label="Aurora Controls">
+        <h2 class="controls-title">Color Palettes</h2>
+        <div class="palette-swatches">
+          <label class="palette-option">
+            <input type="radio" name="aurora-theme" value="nordic" checked>
+            <span class="swatch swatch--nordic"></span>
+            <span class="palette-name">Nordic Borealis</span>
+          </label>
+
+          <label class="palette-option">
+            <input type="radio" name="aurora-theme" value="cyber">
+            <span class="swatch swatch--cyber"></span>
+            <span class="palette-name">Cyberpunk Neon</span>
+          </label>
+
+          <label class="palette-option">
+            <input type="radio" name="aurora-theme" value="sunset">
+            <span class="swatch swatch--sunset"></span>
+            <span class="palette-name">Sunset Ember</span>
+          </label>
+
+          <label class="palette-option">
+            <input type="radio" name="aurora-theme" value="deepspace">
+            <span class="swatch swatch--deepspace"></span>
+            <span class="palette-name">Deep Cosmic</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Feature Grid Showcase -->
+      <section class="showcase-grid">
+        
+        <!-- Card 1: How it Works -->
+        <article class="glass-card">
+          <div class="card-icon">✨</div>
+          <h3 class="card-title">Multi-Orb Layering</h3>
+          <p class="card-desc">
+            Five overlapping organic blobs with radial gradients rotate and translate on distinct asynchronous timelines, avoiding noticeable looping patterns.
+          </p>
+          <div class="card-code">
+            <code>animation: float-1 22s ease-in-out infinite alternate;</code>
+          </div>
+        </article>
+
+        <!-- Card 2: Blur & Diffusion -->
+        <article class="glass-card">
+          <div class="card-icon">🌫️</div>
+          <h3 class="card-title">Deep Blur Diffusion</h3>
+          <p class="card-desc">
+            Extreme Gaussian blur (<code>filter: blur(80px-110px)</code>) blends sharp gradient boundaries into soft atmospheric light fields.
+          </p>
+          <div class="card-code">
+            <code>filter: blur(90px); will-change: transform;</code>
+          </div>
+        </article>
+
+        <!-- Card 3: Blend Modes -->
+        <article class="glass-card">
+          <div class="card-icon">🎨</div>
+          <h3 class="card-title">Color Dodge & Screen</h3>
+          <p class="card-desc">
+            Using <code>mix-blend-mode: screen</code> creates natural luminous saturation wherever the color blobs cross paths.
+          </p>
+          <div class="card-code">
+            <code>mix-blend-mode: screen; opacity: 0.65;</code>
+          </div>
+        </article>
+
+        <!-- Card 4: GPU Acceleration -->
+        <article class="glass-card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">60 FPS Hardware Offload</h3>
+          <p class="card-desc">
+            Animations only mutate <code>transform3d()</code> and <code>rotate()</code>, completely avoiding browser reflows and repaints.
+          </p>
+          <div class="card-code">
+            <code>transform: translate3d(x, y, 0) scale(1.1);</code>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Interactive Playground Hero Banner -->
+      <section class="hero-banner">
+        <div class="banner-glass">
+          <div class="banner-content">
+            <span class="banner-tag">Pro Tip</span>
+            <h2 class="banner-title">Glassmorphism Meets Aurora Glow</h2>
+            <p class="banner-text">
+              When frosted glass UI components (<code>backdrop-filter: blur(16px)</code>) sit atop an active aurora layer, the ambient light subtly refracts through edges and borders, creating high-end depth and tactile quality.
+            </p>
+            <div class="banner-actions">
+              <a href="#syntax" class="btn btn--primary">View Architecture</a>
+              <a href="../index.html" class="btn btn--secondary">All Modules</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Key Takeaway -->
+      <section class="takeaway-section" id="syntax">
+        <div class="takeaway-card">
+          <h2>🧠 Key Takeaways</h2>
+          <ul>
+            <li><strong>Isolate Stacking Context:</strong> Always place the aurora canvas inside an <code>overflow: hidden</code> container with negative <code>z-index</code> to contain the intense blur spread.</li>
+            <li><strong>Prevent Color Banding:</strong> Adding a subtle <code>radial-gradient</code> or low-opacity SVG noise texture eliminates 8-bit gradient banding artifacts.</li>
+            <li><strong>Accessible Animations:</strong> Always include <code>@media (prefers-reduced-motion: reduce)</code> to gracefully reduce or freeze animations for users who prefer static visuals.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Module Navigation -->
+      <nav class="module-nav">
+        <a href="../35-parallax-scrolling/">← 35 — Parallax Scrolling</a>
+        <a href="../index.html" class="all-modules">All Modules</a>
+        <a href="../37-infinite-marquee/">37 — Infinite Marquee →</a>
+      </nav>
+
+    </div>
+  </div>
+
+</body>
+</html>

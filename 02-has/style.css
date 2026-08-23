@@ -1,159 +1,452 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* =========================================================
+   Module 02 — :has() Parent Selector
+   ========================================================= */
 
-/* =========================
-   BASE SYSTEM
-========================= */
-
-:root {
-  --accent: #7c5cff;
-
-}
-
-* {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  font-family: 'Inter', system-ui, sans-serif;
-  background: var(--bg-color);
-  color: var(--text-main);
+  padding: 0;
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  background-color: #080c16;
+  color: #f8fafc;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-/* =========================
-   LAYOUT
-========================= */
-
-.layout {
+.page-container {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 60px 20px;
+  padding: 3.5rem 1.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
 }
 
-.header {
-  margin-bottom: 40px;
+/* =========================================================
+   Page Header
+   ========================================================= */
+
+.page-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
 }
 
-.header p {
-  color: var(--text-muted);
+.header-badge {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #a5b4fc;
 }
 
-/* GRID */
+.page-title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #ffffff 40%, #c7d2fe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
-.grid {
+.page-subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw + 0.5rem, 1.2rem);
+  max-width: 680px;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+.page-subtitle code {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  color: #f1f5f9;
+}
+
+/* =========================================================
+   Interactive Grid & :has() State Cards
+   ========================================================= */
+
+.interactive-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
 }
 
-/* =========================
-   CARD BASE
-========================= */
-
-.card {
-  background: var(--surface-color);
-  padding: 1.25rem;
-  border-radius: var(--radius-lg);
-  transition: 0.25s ease;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+.has-card {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5);
+  position: relative;
 }
 
-.card h2 {
-  margin-top: 10px;
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.card p {
-  color: var(--text-muted);
+.badge-cat {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
 }
 
-/* =========================
-   BUTTONS
-========================= */
+.card-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+}
 
-.btn {
-  margin-top: 12px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: none;
+.card-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #94a3b8;
+  flex-grow: 1;
+}
+
+.card-desc code {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  color: #38bdf8;
+}
+
+/* =========================================================
+   1. :has(input:checked) — Selectable Card
+   ========================================================= */
+
+.custom-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
   cursor: pointer;
-  background: var(--accent);
-  color: white;
-  transition: 0.2s;
+  user-select: none;
 }
 
-.btn:hover {
-  transform: translateY(-1px);
+.custom-toggle input {
+  display: none;
 }
 
-.btn.ghost {
-  background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+.toggle-slider {
+  width: 38px;
+  height: 20px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.2);
+  position: relative;
+  transition: background 0.25s ease;
 }
 
-/* =========================
-   UI STATE 1 — SELECT (CHECKBOX)
-========================= */
+.toggle-slider::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
 
-.card:has(input[type="checkbox"]:checked) {
-  border-color: var(--success);
-  box-shadow: 0 0 0 1px rgba(46, 229, 157, 0.3);
+.custom-toggle input:checked + .toggle-slider {
+  background: #10b981;
+}
+
+.custom-toggle input:checked + .toggle-slider::after {
+  transform: translateX(18px);
+}
+
+.toggle-text {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.status-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  transition: all 0.25s ease;
+}
+
+/* :has() rule for selected card */
+.select-card:has(input:checked) {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.15), rgba(15, 23, 42, 0.75));
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -10px rgba(16, 185, 129, 0.25);
+}
+
+.select-card:has(input:checked) .status-pill {
+  background: #10b981;
+  color: #ffffff;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.price-val {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.action-btn {
+  background: #6366f1;
+  border: none;
+  color: #ffffff;
+  padding: 0.5rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.select-card:has(input:checked) .action-btn {
+  background: #10b981;
+}
+
+/* =========================================================
+   2. :has(:valid) — Form Card
+   ========================================================= */
+
+.validation-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  transition: all 0.25s ease;
+}
+
+.reactive-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.input-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.reactive-input {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0.75rem;
+  color: #ffffff;
+  font-size: 0.875rem;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.input-label {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94a3b8;
+  font-size: 0.8125rem;
+  pointer-events: none;
+  transition: all 0.2s ease;
+}
+
+.reactive-input:focus + .input-label,
+.reactive-input:not(:placeholder-shown) + .input-label {
+  top: -8px;
+  left: 0.75rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  background: #0f172a;
+  padding: 0 0.4rem;
+  color: #38bdf8;
+}
+
+.submit-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #94a3b8;
+  padding: 0.75rem;
+  border-radius: 0.65rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: not-allowed;
+  transition: all 0.25s ease;
+}
+
+/* :has(:valid) on form-card */
+.form-card:has(.reactive-input:valid) {
+  border-color: rgba(56, 189, 248, 0.5);
+  box-shadow: 0 20px 40px -10px rgba(56, 189, 248, 0.2);
+}
+
+.form-card:has(.reactive-input:valid) .validation-pill {
+  background: rgba(56, 189, 248, 0.2);
+  color: #38bdf8;
+  content: "Valid Email";
+}
+
+.form-card:has(.reactive-input:valid) .submit-btn {
+  background: #38bdf8;
+  color: #080c16;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(56, 189, 248, 0.4);
+}
+
+/* =========================================================
+   3. :has(:focus) — Focus Card
+   ========================================================= */
+
+.focus-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #94a3b8;
+  transition: all 0.25s ease;
+}
+
+.button-group {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.sub-btn {
+  flex: 1;
+  padding: 0.65rem 0.5rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.5rem;
+  color: #cbd5e1;
+  font-weight: 600;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sub-btn:hover,
+.sub-btn:focus {
+  background: #ec4899;
+  border-color: #ec4899;
+  color: #ffffff;
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.focus-card:has(.sub-btn:focus) {
+  border-color: rgba(236, 72, 153, 0.5);
+  box-shadow: 0 20px 40px -10px rgba(236, 72, 153, 0.25);
   transform: translateY(-4px);
 }
 
-.card:has(input[type="checkbox"]:checked) .btn {
-  background: var(--success);
+.focus-card:has(.sub-btn:focus) .focus-pill {
+  background: #ec4899;
+  color: #ffffff;
 }
 
-/* =========================
-   UI STATE 2 — FORM VALIDATION
-========================= */
+/* =========================================================
+   Technical Cards
+   ========================================================= */
 
-.form {
+.tech-section {
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
 }
 
-.form input {
-  margin-top: 10px;
-  padding: 10px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: transparent;
-  color: var(--text-main);
+.section-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: #ffffff;
 }
 
-.form input:focus {
-  outline: 2px solid var(--accent);
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
 }
 
-/* invalid state — only after the user has interacted (:user-invalid) */
-.card:has(input:user-invalid) {
-  border-color: var(--danger);
+.glass-card {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-/* disable button only after user types something invalid */
-.card:has(input:user-invalid) .submit {
-  opacity: 0.4;
-  pointer-events: none;
+.card-icon {
+  font-size: 1.75rem;
 }
 
-/* =========================
-   UI STATE 3 — HOVER PARENT REACTION
-========================= */
-
-.card:has(.ghost:hover) {
-  background: #151f33;
-  border-color: rgba(124, 92, 255, 0.4);
+.glass-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #ffffff;
 }
 
-/* =========================
-   MICRO INTERACTIONS
-========================= */
-
-.card:hover {
-  transform: translateY(-2px);
+.glass-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #94a3b8;
+  flex-grow: 1;
 }
 
-.card:active {
-  transform: scale(0.99);
+.code-pill {
+  margin-top: 0.5rem;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.75rem;
+}
+
+.code-pill code {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.8125rem;
+  color: #38bdf8;
+  display: block;
+  overflow-x: auto;
 }

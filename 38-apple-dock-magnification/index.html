@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apple Dock & Dynamic Island — CSS Lab</title>
+  <meta name="description" content="Pure CSS macOS Dock magnification lens effect and iPhone Dynamic Island morphing widget using cubic-bezier spring physics and CSS :has().">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="page-container">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 38 · Modern Aesthetics</div>
+      <h1 class="page-title">Apple Dock & Dynamic Island</h1>
+      <p class="page-subtitle">
+        Interactive macOS Dock magnification physics and morphing Dynamic Island state widgets 
+        powered by <code>:has()</code>, sibling selectors, and spring transitions.
+      </p>
+    </header>
+
+    <!-- Showcase 1: Morphing Dynamic Island -->
+    <section class="island-section" aria-label="Dynamic Island Widget">
+      <h2 class="section-title">iPhone Dynamic Island States (Click to Morph)</h2>
+      
+      <div class="island-stage">
+        
+        <!-- Interactive State Controls via Radio Buttons -->
+        <div class="island-controls">
+          <label class="control-tab">
+            <input type="radio" name="island-state" value="pill" checked>
+            <span>Default Pill</span>
+          </label>
+          <label class="control-tab">
+            <input type="radio" name="island-state" value="music">
+            <span>Now Playing</span>
+          </label>
+          <label class="control-tab">
+            <input type="radio" name="island-state" value="call">
+            <span>Incoming Call</span>
+          </label>
+          <label class="control-tab">
+            <input type="radio" name="island-state" value="timer">
+            <span>Live Timer</span>
+          </label>
+        </div>
+
+        <!-- The Morphing Island -->
+        <div class="dynamic-island">
+          
+          <!-- State: Default Pill -->
+          <div class="island-content content-pill">
+            <div class="camera-lens"></div>
+            <div class="sensor-dot"></div>
+          </div>
+
+          <!-- State: Music Player -->
+          <div class="island-content content-music">
+            <div class="album-art">🎵</div>
+            <div class="track-details">
+              <span class="track-name">Starboy</span>
+              <span class="artist-name">The Weeknd — Daft Punk</span>
+            </div>
+            <div class="sound-wave">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </div>
+          </div>
+
+          <!-- State: Incoming Call -->
+          <div class="island-content content-call">
+            <div class="caller-avatar">👤</div>
+            <div class="caller-info">
+              <span class="caller-name">Craig Federighi</span>
+              <span class="call-type">Apple Inc. · iPhone Call</span>
+            </div>
+            <div class="call-actions">
+              <span class="call-btn btn-decline">✕</span>
+              <span class="call-btn btn-accept">✓</span>
+            </div>
+          </div>
+
+          <!-- State: Timer -->
+          <div class="island-content content-timer">
+            <div class="timer-badge">⏱️</div>
+            <div class="timer-info">
+              <span class="timer-label">Pomodoro Timer</span>
+              <span class="timer-countdown">18:42</span>
+            </div>
+            <div class="timer-ring">
+              <svg viewBox="0 0 36 36" class="circular-chart">
+                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path class="circle" stroke-dasharray="75, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Showcase 2: macOS Magnification Dock -->
+    <section class="dock-section" aria-label="macOS Interactive Dock">
+      <h2 class="section-title">macOS Magnification Dock (Hover along icons)</h2>
+      
+      <div class="dock-stage">
+        <div class="macos-dock" role="toolbar" aria-label="Application Dock">
+          
+          <!-- Dock Item: Finder -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Finder</span>
+            <div class="dock-icon icon-finder">📁</div>
+            <span class="dock-dot"></span>
+          </div>
+
+          <!-- Dock Item: Launchpad -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Launchpad</span>
+            <div class="dock-icon icon-launchpad">🚀</div>
+          </div>
+
+          <!-- Dock Item: Safari -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Safari</span>
+            <div class="dock-icon icon-safari">🧭</div>
+            <span class="dock-dot"></span>
+          </div>
+
+          <!-- Dock Item: Messages -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Messages</span>
+            <div class="dock-icon icon-messages">💬</div>
+            <span class="dock-badge">3</span>
+            <span class="dock-dot"></span>
+          </div>
+
+          <!-- Dock Item: Music -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Music</span>
+            <div class="dock-icon icon-music">🎧</div>
+            <span class="dock-dot"></span>
+          </div>
+
+          <!-- Dock Item: Photos -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Photos</span>
+            <div class="dock-icon icon-photos">🌸</div>
+          </div>
+
+          <!-- Dock Item: VS Code -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">VS Code</span>
+            <div class="dock-icon icon-code">💻</div>
+            <span class="dock-dot"></span>
+          </div>
+
+          <!-- Dock Item: Settings -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Settings</span>
+            <div class="dock-icon icon-settings">⚙️</div>
+          </div>
+
+          <div class="dock-divider"></div>
+
+          <!-- Dock Item: Trash -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Trash</span>
+            <div class="dock-icon icon-trash">🗑️</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Architecture -->
+    <section class="tech-section">
+      <h2 class="section-title">How It Works in Pure CSS</h2>
+
+      <div class="grid-cards">
+        <div class="glass-card">
+          <div class="card-icon">🧲</div>
+          <h3>Neighbor Magnification Physics</h3>
+          <p>Using sibling combinators <code>:hover + .dock-item</code> and previous sibling selector <code>.dock-item:has(+ .dock-item:hover)</code> scales neighboring icons proportionally for the classic parabolic curve.</p>
+          <div class="code-pill"><code>.dock-item:has(+ :hover) { scale: 1.25; }</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">🪟</div>
+          <h3>Morphing Dynamic Island</h3>
+          <p>CSS grid layout with transition-enabled <code>width</code>, <code>height</code>, and <code>border-radius</code> smoothly expands the island container when different states are checked.</p>
+          <div class="code-pill"><code>transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">🫧</div>
+          <h3>Frosted Glassmorphism Tray</h3>
+          <p>The dock platform applies <code>backdrop-filter: blur(28px)</code> with high refractive specular highlight borders for genuine Apple OS aesthetics.</p>
+          <div class="code-pill"><code>backdrop-filter: blur(28px);</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
+    <nav class="module-nav">
+      <a href="../37-infinite-marquee/">← 37 — Infinite Marquee</a>
+      <a href="../index.html" class="all-modules">All Modules</a>
+      <a href="../39-animated-gradient-border/">39 — Gradient Border →</a>
+    </nav>
+
+  </main>
+
+</body>
+</html>

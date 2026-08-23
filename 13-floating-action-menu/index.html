@@ -4,51 +4,115 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Floating Action Menu — CSS Lab</title>
+  <meta name="description" content="Radial expanding floating action button (FAB) menu engineered with CSS transitions, :has(), and anchor positioning.">
   <link rel="stylesheet" href="../shared.css">
-    <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app-container">
-    <header class="app-header">
-      <h1>Dashboard View</h1>
-      <p>Click the Floating Action Button (FAB) in the bottom right.</p>
-    </header>
+
+  <main class="page-container">
     
-    <div class="content-placeholder">
-      <div class="card"></div>
-      <div class="card"></div>
-      <div class="card"></div>
-    </div>
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 13 · Floating UI</div>
+      <h1 class="page-title">Floating Action Menu</h1>
+      <p class="page-subtitle">
+        Spring-expanding radial FAB speed dial menu powered by 
+        <code>:has(:checked)</code> and CSS micro-interactions — zero JavaScript.
+      </p>
+    </header>
 
-    <!-- Floating Action Menu Container -->
-    <div class="fab-container">
-      <input type="checkbox" id="fab-toggle" class="fab-checkbox" hidden>
-      
-      <!-- Primary Button (Anchor) -->
-      <label for="fab-toggle" class="fab-button" aria-label="Toggle Actions">
-        <span class="material-icons icon-add">add</span>
-      </label>
+    <!-- Workspace Preview Mockup -->
+    <section class="workspace-stage">
+      <div class="stage-header">
+        <div class="stage-title">Cloud Project Workspace</div>
+        <span class="live-tag">● Live Sync</span>
+      </div>
 
-      <!-- Action Menu (Positioned via Anchor Positioning) -->
-      <nav class="fab-menu">
-        <button class="fab-item" aria-label="Create Document" data-label="Document">
-          <span class="material-icons">description</span>
-        </button>
-        <button class="fab-item" aria-label="Add Photo" data-label="Photo">
-          <span class="material-icons">insert_photo</span>
-        </button>
-        <button class="fab-item" aria-label="Share" data-label="Share">
-          <span class="material-icons">share</span>
-        </button>
-      </nav>
-    </div>
-</main>
+      <div class="cards-layout">
+        <div class="dash-card">
+          <span class="card-icon">⚡</span>
+          <h3>Edge Functions</h3>
+          <p>4 active serverless compute workers running at 1.2ms latency.</p>
+        </div>
 
+        <div class="dash-card">
+          <span class="card-icon">📊</span>
+          <h3>Global Traffic</h3>
+          <p>84.2k requests processed in the last 24 hours.</p>
+        </div>
+
+        <div class="dash-card">
+          <span class="card-icon">🔒</span>
+          <h3>Auth Security</h3>
+          <p>Multi-factor authentication active across all workspace team seats.</p>
+        </div>
+      </div>
+
+      <!-- Floating Action Menu System -->
+      <div class="fab-wrapper">
+        <input type="checkbox" id="fab-toggle" class="fab-checkbox">
+        
+        <!-- Scrim Backdrop Overlay -->
+        <label for="fab-toggle" class="fab-scrim" aria-hidden="true"></label>
+
+        <!-- The Speed Dial Items -->
+        <div class="fab-menu" role="menu">
+          <button class="fab-action" data-tooltip="New Document" style="--i: 3;">
+            <span class="action-icon">📝</span>
+          </button>
+          <button class="fab-action" data-tooltip="Upload Media" style="--i: 2;">
+            <span class="action-icon">🖼️</span>
+          </button>
+          <button class="fab-action" data-tooltip="Invite Collaborator" style="--i: 1;">
+            <span class="action-icon">👥</span>
+          </button>
+        </div>
+
+        <!-- Master FAB Trigger Button -->
+        <label for="fab-toggle" class="fab-trigger" title="Quick Actions">
+          <span class="fab-plus">+</span>
+        </label>
+      </div>
+
+    </section>
+
+    <!-- Technical Architecture -->
+    <section class="tech-section">
+      <h2 class="section-title">FAB Mechanical Architecture</h2>
+
+      <div class="cards-grid">
+        <div class="glass-card">
+          <div class="card-icon">🚀</div>
+          <h3>Spring Easing Delay</h3>
+          <p>Each speed dial action item calculates its staggered spring delay via <code>calc(var(--i) * 40ms)</code> with an overshoot cubic-bezier curve.</p>
+          <div class="code-pill"><code>transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">🪟</div>
+          <h3>Backdrop Scrim Control</h3>
+          <p>Using <code>.fab-wrapper:has(#fab-toggle:checked) .fab-scrim</code> dims the background workspace, directing focus to menu items.</p>
+          <div class="code-pill"><code>.fab-wrapper:has(:checked) .fab-scrim</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">🏷️</div>
+          <h3>CSS Tooltip Badges</h3>
+          <p>Pseudo-elements on <code>::before</code> render label pills dynamically from <code>attr(data-tooltip)</code> without additional DOM nodes.</p>
+          <div class="code-pill"><code>content: attr(data-tooltip);</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
     <nav class="module-nav">
-      <a href="../12-responsive-pricing-cards/">← Responsive Pricing Cards</a>
+      <a href="../12-digital-wallet-pass/">← 12 — Digital Wallet</a>
       <a href="../index.html" class="all-modules">All Modules</a>
-      <a href="../16-animated-gallery/">Animated Gallery →</a>
+      <a href="../16-animated-gallery/">16 — Animated Gallery →</a>
     </nav>
-  </body>
+
+  </main>
+
+</body>
 </html>

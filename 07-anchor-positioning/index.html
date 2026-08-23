@@ -1,42 +1,103 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anchor Positioning — CSS Lab</title>
-    <link rel="stylesheet" href="../shared.css">
-    <link rel="stylesheet" href="style.css" />
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Anchor Positioning — CSS Lab</title>
+  <meta name="description" content="Tether popovers, tooltips, and floating menus directly to anchor elements using native CSS Anchor Positioning API (anchor-name, position-anchor).">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  <body>
-    <h1>Anchor Positioning Lab</h1>
+  <main class="page-container">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 07 · CSS Anchor Positioning API</div>
+      <h1 class="page-title">Anchor Positioning</h1>
+      <p class="page-subtitle">
+        Tether floating tooltips, dropdowns, and menus directly to target elements with 
+        <code>anchor-name</code> and <code>anchor()</code> — zero JavaScript coordinate math.
+      </p>
+    </header>
 
-    <div class="panel">
-      <!-- ANCHOR 1 -->
-      <button class="btn" id="btn">Hover me</button>
+    <!-- Anchor Interactive Showcase -->
+    <section class="anchor-showcase" aria-label="Anchor Positioning Interactive Playground">
+      
+      <div class="interactive-stage">
+        
+        <!-- Anchor 1: Floating Action Button with Anchored Context Menu -->
+        <div class="anchor-zone">
+          <button class="anchor-btn" id="anchor-btn" style="anchor-name: --menu-anchor;">
+            <span>Options Menu</span>
+            <span class="btn-arrow">▾</span>
+          </button>
 
-      <div class="tooltip">I am anchored tooltip</div>
+          <!-- Anchored Popover -->
+          <div class="anchored-popover" style="position-anchor: --menu-anchor;">
+            <div class="popover-item">✏️ Rename Project</div>
+            <div class="popover-item">📋 Duplicate Canvas</div>
+            <div class="popover-item">🔗 Copy Share Link</div>
+            <div class="popover-divider"></div>
+            <div class="popover-item item--danger">🗑️ Archive Workspace</div>
+          </div>
+        </div>
 
-      <!-- ANCHOR 2 -->
-      <div class="input-wrap">
-        <input placeholder="Type something..." />
+        <!-- Anchor 2: Form Input with Tethered Validation Hint -->
+        <div class="anchor-zone">
+          <div class="input-container" style="anchor-name: --input-anchor;">
+            <input type="text" placeholder="Enter secure API key..." class="anchor-input">
+            <span class="input-badge">Key</span>
+          </div>
 
-        <div class="hint">I follow input position</div>
+          <!-- Anchored Input Hint -->
+          <div class="anchored-hint" style="position-anchor: --input-anchor;">
+            <span class="hint-icon">🔒</span>
+            <span>Must start with <code>sk_live_</code> followed by 32 hex chars</span>
+          </div>
+        </div>
+
       </div>
 
-      <!-- ANCHOR 3 -->
-      <div class="card">
-        <h2>Product Card</h2>
-        <p>Hover to see action bar</p>
+    </section>
 
-        <div class="actions">Add · Save · Share</div>
+    <!-- Technical Breakdown -->
+    <section class="tech-section">
+      <h2 class="section-title">How Anchor Positioning Works</h2>
+
+      <div class="cards-grid">
+        <div class="glass-card">
+          <div class="card-icon">⚓</div>
+          <h3>anchor-name: --id</h3>
+          <p>Assigns a scoped dashed-ident anchor identifier to any source DOM element on the page.</p>
+          <div class="code-pill"><code>anchor-name: --menu-anchor;</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">📍</div>
+          <h3>position-anchor: --id</h3>
+          <p>Links a floating element (fixed or absolute) to the target anchor coordinate system.</p>
+          <div class="code-pill"><code>position-anchor: --menu-anchor;</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">🪃</div>
+          <h3>position-try-options</h3>
+          <p>Automatically flips tooltips from bottom to top if they would otherwise overflow the viewport edge.</p>
+          <div class="code-pill"><code>position-try-options: flip-block;</code></div>
+        </div>
       </div>
-    </div>
+    </section>
 
+    <!-- Module Navigation -->
     <nav class="module-nav">
-      <a href="../06-view-transitions/">← View Transitions</a>
+      <a href="../06-view-transitions/">← 06 — View Transitions</a>
       <a href="../index.html" class="all-modules">All Modules</a>
-      <a href="../08-adaptive-product-card/">Adaptive Product Card →</a>
+      <a href="../08-adaptive-product-card/">08 — Adaptive Card →</a>
     </nav>
-  </body>
+
+  </main>
+
+</body>
 </html>

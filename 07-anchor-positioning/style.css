@@ -1,189 +1,344 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+/* =========================================================
+   Module 07 — CSS Anchor Positioning API
+   ========================================================= */
 
-/* =========================
-   BASE
-========================= */
-
-* {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  padding: 40px;
-  font-family: 'Inter', system-ui, sans-serif;
-  background: #0b0f17;
-  color: #e6edf3;
+  padding: 0;
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  background-color: #080c16;
+  color: #f8fafc;
+  min-height: 100vh;
+  overflow-x: hidden;
 }
 
-h1 {
-  margin-bottom: 40px;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-}
-
-/* =========================
-   LAYOUT SYSTEM
-========================= */
-
-.panel {
-  display: grid;
-  gap: 60px;
-  max-width: 900px;
+.page-container {
+  max-width: 1050px;
   margin: 0 auto;
+  padding: 3.5rem 1.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
 }
 
-/* =========================
-   BUTTON ANCHOR SYSTEM
-========================= */
+/* =========================================================
+   Page Header
+   ========================================================= */
 
-.btn {
+.page-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-badge {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #a5b4fc;
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #ffffff 40%, #c7d2fe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw + 0.5rem, 1.2rem);
+  max-width: 650px;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+.page-subtitle code {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  color: #f1f5f9;
+}
+
+/* =========================================================
+   Interactive Anchor Stage
+   ========================================================= */
+
+.anchor-showcase {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.interactive-stage {
+  width: 100%;
+  padding: 4rem 2rem;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.5rem;
+  backdrop-filter: blur(16px);
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 3rem;
+  min-height: 380px;
+}
+
+.anchor-zone {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
-  anchor-name: --btn;
-
-  padding: 10px 14px;
-  border-radius: 10px;
-  border: none;
-
-  background: #7c5cff;
-  color: white;
-
-  cursor: pointer;
-
+/* Anchor Button */
+.anchor-btn {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.75rem;
+  padding: 0.85rem 1.5rem;
+  background: #6366f1;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0.75rem;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+  transition: all 0.2s ease;
 }
 
-/* anchor indicator (visual fix) */
-.btn::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #ffffff;
-  opacity: 0.6;
+.anchor-btn:hover {
+  background: #4f46e5;
+  transform: translateY(-2px);
 }
 
-/* tooltip */
-.tooltip {
+.btn-arrow {
+  font-size: 0.75rem;
+}
+
+/* Anchored Popover (Native Anchor Positioning with Fallback) */
+.anchored-popover {
   position: absolute;
-  position-anchor: --btn;
-
-  top: anchor(bottom);
-  left: anchor(center);
-
-  transform: translateX(-50%);
-
-  margin-top: 10px;
-
-  padding: 8px 10px;
-  border-radius: 10px;
-
-  background: #1b2233;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-
-  font-size: 13px;
-  white-space: nowrap;
+  top: calc(100% + 12px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-6px);
+  width: 220px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1rem;
+  padding: 0.5rem;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 10;
 }
 
-/* =========================
-   INPUT ANCHOR SYSTEM
-========================= */
+/* Show on Hover/Focus */
+.anchor-zone:hover .anchored-popover,
+.anchor-zone:focus-within .anchored-popover {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
 
-.input-wrap {
-  width: 300px;
+.popover-item {
+  padding: 0.6rem 0.85rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.popover-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.item--danger {
+  color: #f87171;
+}
+
+.item--danger:hover {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.popover-divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0.35rem 0;
+}
+
+/* Anchor Input & Hint */
+.input-container {
   position: relative;
+  display: flex;
+  align-items: center;
+  width: 280px;
 }
 
-.input-wrap input {
+.anchor-input {
   width: 100%;
-  padding: 10px 12px;
-
-  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.7);
   border: 1px solid rgba(255, 255, 255, 0.15);
-
-  background: transparent;
-  color: white;
-
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  color: #ffffff;
+  font-size: 0.875rem;
   outline: none;
-
-  anchor-name: --input;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* focus improvement (UX fix) */
-.input-wrap input:focus {
-  border-color: #7c5cff;
+.anchor-input:focus {
+  border-color: #6366f1;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.3);
 }
 
-/* hint */
-.hint {
+.input-badge {
   position: absolute;
-  position-anchor: --input;
-
-  top: anchor(bottom);
-  left: anchor(start);
-
-  margin-top: 6px;
-
-  font-size: 12px;
-  opacity: 0.7;
-
-  padding: 4px 6px;
-  border-radius: 6px;
-  background: rgba(255, 255, 255, 0.03);
+  right: 0.75rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #94a3b8;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
 }
 
-/* =========================
-   CARD ANCHOR SYSTEM
-========================= */
+.anchored-hint {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  width: 100%;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.75rem;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: all 0.2s ease;
+  pointer-events: none;
+}
 
-.card {
-  anchor-name: --card;
+.anchored-hint code {
+  color: #38bdf8;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+}
 
-  position: relative;
+.anchor-zone:focus-within .anchored-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
 
-  padding: 18px;
-  border-radius: 16px;
+/* =========================================================
+   Native CSS Anchor Positioning Enhancements (where supported)
+   ========================================================= */
 
-  background: #121a2a;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+@supports (anchor-name: --test) {
+  .anchored-popover {
+    top: anchor(bottom);
+    left: anchor(center);
+    transform: translateX(-50%);
+    position-try-options: flip-block;
+  }
+  .anchored-hint {
+    top: anchor(bottom);
+    left: anchor(left);
+  }
+}
 
-  transition: 0.25s ease;
+/* =========================================================
+   Technical Cards
+   ========================================================= */
 
+.tech-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: #ffffff;
+}
+
+.cards-grid {
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
 }
 
-/* hover state cleanup */
-.card:hover {
-  transform: translateY(-3px);
-  border-color: rgba(124, 92, 255, 0.4);
-}
-
-/* =========================
-   CARD ACTIONS (FIXED FLOAT FEEL)
-========================= */
-
-.actions {
-  position: absolute;
-  position-anchor: --card;
-
-  top: anchor(center);
-  left: anchor(center);
-
-  transform: translate(-50%, -50%) translateX(80px);
-
-  padding: 6px 10px;
-  border-radius: 999px;
-
-  background: #0f1422;
+.glass-card {
+  background: rgba(15, 23, 42, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
 
-  font-size: 12px;
-  display: inline-flex;
-  gap: 8px;
+.card-icon {
+  font-size: 1.75rem;
+}
 
-  opacity: 0.95;
+.glass-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+.glass-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #94a3b8;
+  flex-grow: 1;
+}
+
+.code-pill {
+  margin-top: 0.5rem;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.75rem;
+}
+
+.code-pill code {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.8125rem;
+  color: #38bdf8;
+  display: block;
+  overflow-x: auto;
 }

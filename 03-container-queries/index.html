@@ -1,36 +1,123 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Container Queries — CSS Lab</title>
-    <link rel="stylesheet" href="../shared.css">
-    <link rel="stylesheet" href="style.css" />
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Container Queries — CSS Lab</title>
+  <meta name="description" content="Component-level responsiveness using CSS @container queries (container-type: inline-size) to adapt UI based on parent width.">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  <body>
-    <h1>Container Queries Lab</h1>
+  <main class="page-container">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 03 · Modern CSS</div>
+      <h1 class="page-title">Container Queries</h1>
+      <p class="page-subtitle">
+        Style components based on their parent container's width instead of global viewport constraints: 
+        <code>@container (min-width: ...)</code>.
+      </p>
+    </header>
 
-    <div class="stage">
-      <div class="card">
-        <div class="image-placeholder"></div>
-
-        <div class="content">
-          <h2>Adaptive Card</h2>
-          <p>
-            This component changes structure based on its container, not the
-            viewport.
-          </p>
-
-          <button>Action</button>
+    <!-- Interactive Resizable Stage -->
+    <section class="stage-section" aria-label="Interactive Resizable Container">
+      <div class="stage-controls">
+        <span class="control-label">Container Preset Widths:</span>
+        <div class="preset-buttons">
+          <label class="preset-pill">
+            <input type="radio" name="container-width" value="narrow">
+            <span>Narrow (320px)</span>
+          </label>
+          <label class="preset-pill">
+            <input type="radio" name="container-width" value="medium" checked>
+            <span>Medium (500px)</span>
+          </label>
+          <label class="preset-pill">
+            <input type="radio" name="container-width" value="wide">
+            <span>Wide (780px)</span>
+          </label>
         </div>
       </div>
-    </div>
 
+      <!-- The Container Context -->
+      <div class="resizable-wrapper">
+        <div class="component-container">
+          
+          <!-- The Adaptive Card Component -->
+          <article class="adaptive-widget">
+            <div class="widget-media">
+              <img 
+                src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80" 
+                alt="Modern generative 3D art"
+                class="widget-img"
+              />
+              <span class="widget-category">Generative Art</span>
+            </div>
+            
+            <div class="widget-body">
+              <div class="widget-meta">
+                <span class="author">Elena Vance</span>
+                <span class="dot">·</span>
+                <span class="date">Oct 14, 2026</span>
+              </div>
+              <h2 class="widget-title">Autonomous Neural Splines in Fluid Spaces</h2>
+              <p class="widget-excerpt">
+                Real-time procedural mesh deformations computed within WebGL fragments and styled with adaptive CSS containers.
+              </p>
+              <div class="widget-footer">
+                <div class="tag-list">
+                  <span class="tag">WebGL</span>
+                  <span class="tag">Shaders</span>
+                  <span class="tag">AI</span>
+                </div>
+                <button class="action-btn">Read Article →</button>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Cards -->
+    <section class="tech-section">
+      <h2 class="section-title">Why Container Queries Change Web Architecture</h2>
+
+      <div class="cards-grid">
+        <div class="glass-card">
+          <div class="card-icon">📦</div>
+          <h3>container-type: inline-size</h3>
+          <p>Designates an element as a query container measuring only horizontal inline dimensions, avoiding infinite layout calculation loops.</p>
+          <div class="code-pill"><code>container-type: inline-size;</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">🧩</div>
+          <h3>True Component Portability</h3>
+          <p>The same card automatically switches between stacked vertical list and horizontal magazine hero whether placed in a sidebar or hero grid.</p>
+          <div class="code-pill"><code>@container (min-width: 480px)</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">📏</div>
+          <h3>Container Query Units (cqi, cqb)</h3>
+          <p>Allows sizing child typography and padding proportionally to container dimensions using <code>10cqi</code> (10% of container inline size).</p>
+          <div class="code-pill"><code>font-size: clamp(1rem, 4cqi, 1.75rem);</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
     <nav class="module-nav">
-      <a href="../02-has/">← :has()</a>
+      <a href="../02-has/">← 02 — :has()</a>
       <a href="../index.html" class="all-modules">All Modules</a>
-      <a href="../04-subgrid/">Subgrid →</a>
+      <a href="../04-subgrid/">04 — Subgrid →</a>
     </nav>
-  </body>
+
+  </main>
+
+</body>
 </html>

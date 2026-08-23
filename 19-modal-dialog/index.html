@@ -3,68 +3,144 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Modal Dialog — CSS Lab</title>
+  <title>Native Modal Dialog & @starting-style — CSS Lab</title>
+  <meta name="description" content="Production-ready native HTML <dialog> modal with CSS @starting-style discrete display transitions and backdrop blur.">
   <link rel="stylesheet" href="../shared.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="modal-layout">
-    <header class="modal-header">
-      <h1>Modal Dialog</h1>
-      <p>A production-ready modal using the native HTML <code>&lt;dialog&gt;</code> element, animated with modern CSS <code>@starting-style</code>.</p>
-      
-      <button id="open-modal" class="open-btn">Open Dialog</button>
+
+  <main class="page-container">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 19 · Native Primitives</div>
+      <h1 class="page-title">Modal Dialog & @starting-style</h1>
+      <p class="page-subtitle">
+        Animate native <code>&lt;dialog&gt;</code> elements into and out of <code>display: none</code> 
+        with modern CSS <code>@starting-style</code> and <code>::backdrop</code>.
+      </p>
     </header>
 
-    <dialog id="example-modal" class="modal">
-      <div class="modal-content">
-        <h2>Confirm Action</h2>
-        <p>Are you sure you want to proceed? This action cannot be undone and will permanently delete the selected item.</p>
-        
-        <div class="modal-actions">
-          <button id="close-modal" class="btn-cancel">Cancel</button>
-          <button id="confirm-modal" class="btn-confirm">Delete</button>
+    <!-- Interactive Trigger Stage -->
+    <section class="modal-stage">
+      <div class="stage-content">
+        <h2 class="stage-heading">Interactive Modal Demos</h2>
+        <p class="stage-desc">
+          Click the triggers below to launch accessible top-layer dialogs with native focus-trapping and ESC key dismissal.
+        </p>
+
+        <div class="triggers-row">
+          <button class="launch-btn btn--danger" id="open-danger">
+            <span>🗑️ Delete Workspace</span>
+          </button>
+          <button class="launch-btn btn--primary" id="open-feature">
+            <span>✨ Feature Announcement</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dialog 1: Danger Modal -->
+    <dialog id="modal-danger" class="modal-dialog">
+      <div class="dialog-card">
+        <div class="dialog-icon-badge icon--danger">⚠️</div>
+        <h2 class="dialog-title">Delete Deployment?</h2>
+        <p class="dialog-text">
+          Are you sure you want to delete <strong>production-api-v2</strong>? This action will immediately terminate all active edge routes and cannot be reversed.
+        </p>
+        <div class="dialog-actions">
+          <button class="btn btn--secondary" id="close-danger-cancel">Cancel</button>
+          <button class="btn btn--danger-solid" id="close-danger-confirm">Yes, Delete</button>
         </div>
       </div>
     </dialog>
+
+    <!-- Dialog 2: Feature Announcement Modal -->
+    <dialog id="modal-feature" class="modal-dialog">
+      <div class="dialog-card card--feature">
+        <div class="dialog-icon-badge icon--feature">🚀</div>
+        <h2 class="dialog-title">Introducing Edge AI v3</h2>
+        <p class="dialog-text">
+          Run high-throughput quantized transformer models with sub-5ms time-to-first-token directly on global CDN edge nodes.
+        </p>
+        <div class="feature-pills">
+          <span class="feat-pill">⚡ 5ms TTFT</span>
+          <span class="feat-pill">🔒 Zero Data Retention</span>
+          <span class="feat-pill">🌍 300+ Edge Locations</span>
+        </div>
+        <div class="dialog-actions">
+          <button class="btn btn--secondary" id="close-feature-dismiss">Maybe Later</button>
+          <button class="btn btn--primary-solid" id="close-feature-confirm">Get Started →</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Technical Architecture -->
+    <section class="tech-section">
+      <h2 class="section-title">The Power of @starting-style</h2>
+
+      <div class="cards-grid">
+        <div class="glass-card">
+          <div class="card-icon">🎭</div>
+          <h3>@starting-style Transition</h3>
+          <p>Enables smooth scale-up and fade-in transitions from <code>display: none</code> when the dialog opens on the top layer.</p>
+          <div class="code-pill"><code>@starting-style { opacity: 0; }</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">🌫️</div>
+          <h3>::backdrop Blur Vignette</h3>
+          <p>Directly styles the browser's native backdrop pseudo-element with glassmorphism blur and dark gradient vignettes.</p>
+          <div class="code-pill"><code>dialog::backdrop { backdrop-filter: blur(12px); }</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">♿</div>
+          <h3>Accessibility Built-In</h3>
+          <p>The native <code>&lt;dialog&gt;</code> element handles ARIA modal semantics, keyboard focus traps, and ESC dismissal automatically.</p>
+          <div class="code-pill"><code>dialog.showModal()</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
+    <nav class="module-nav">
+      <a href="../18-design-system-playground/">← 18 — Design System</a>
+      <a href="../index.html" class="all-modules">All Modules</a>
+      <a href="../20-dropdown-menu/">20 — Dropdown Menu →</a>
+    </nav>
+
   </main>
 
-  <nav class="module-nav">
-    <a href="../18-design-system-playground/">← Design System Playground</a>
-    <a href="../index.html" class="all-modules">All Modules</a>
-    <a href="../20-dropdown-menu/">Dropdown Menu →</a>
-  </nav>
-
   <script>
-    const modal = document.getElementById('example-modal');
-    const openBtn = document.getElementById('open-modal');
-    const closeBtn = document.getElementById('close-modal');
-    const confirmBtn = document.getElementById('confirm-modal');
+    // Danger Modal
+    const modalDanger = document.getElementById('modal-danger');
+    document.getElementById('open-danger').onclick = () => modalDanger.showModal();
+    document.getElementById('close-danger-cancel').onclick = () => modalDanger.close();
+    document.getElementById('close-danger-confirm').onclick = () => modalDanger.close();
 
-    openBtn.addEventListener('click', () => {
-      modal.showModal();
-    });
+    // Feature Modal
+    const modalFeature = document.getElementById('modal-feature');
+    document.getElementById('open-feature').onclick = () => modalFeature.showModal();
+    document.getElementById('close-feature-dismiss').onclick = () => modalFeature.close();
+    document.getElementById('close-feature-confirm').onclick = () => modalFeature.close();
 
-    closeBtn.addEventListener('click', () => {
-      modal.close();
-    });
-
-    confirmBtn.addEventListener('click', () => {
-      modal.close();
-    });
-
-    // Close when clicking on backdrop
-    modal.addEventListener('click', (e) => {
-      const dialogDimensions = modal.getBoundingClientRect();
-      if (
-        e.clientX < dialogDimensions.left ||
-        e.clientX > dialogDimensions.right ||
-        e.clientY < dialogDimensions.top ||
-        e.clientY > dialogDimensions.bottom
-      ) {
-        modal.close();
-      }
+    // Backdrop Click Dismiss
+    [modalDanger, modalFeature].forEach(dialog => {
+      dialog.addEventListener('click', (e) => {
+        const rect = dialog.getBoundingClientRect();
+        if (
+          e.clientX < rect.left ||
+          e.clientX > rect.right ||
+          e.clientY < rect.top ||
+          e.clientY > rect.bottom
+        ) {
+          dialog.close();
+        }
+      });
     });
   </script>
+
 </body>
 </html>

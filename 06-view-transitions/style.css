@@ -1,183 +1,318 @@
-/* Enable CSS-native view transitions on navigation between pages */
+/* =========================================================
+   Module 06 — View Transitions API
+   ========================================================= */
+
 @view-transition {
   navigation: auto;
 }
 
-:root {
-  --bg-color: #f8fafc;
-  --text-main: #0f172a;
-  --text-muted: #64748b;
-  --border-color: #e2e8f0;
-  --surface-color: #ffffff;
-}
-
-* {
+*, *::before, *::after {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 body {
-  font-family: 'Inter', system-ui, sans-serif;
-  background: var(--bg-color);
-  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  background-color: #080c16;
+  color: #f8fafc;
   min-height: 100vh;
-  transition: background 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
 }
 
-body.dark {
-  --bg-color: #0f172a;
-  --text-main: #f1f5f9;
-  --text-muted: #94a3b8;
-  --surface-color: #1e293b;
-  --border-color: rgba(255, 255, 255, 0.1);
-}
-
-/* Page B has a distinct accent so the transition is visually clear */
-body.page-b {
-  --primary: #8b5cf6;
-  --bg-color: #0f172a;
-  --text-main: #f1f5f9;
-  --text-muted: #94a3b8;
-  --surface-color: #1e293b;
-  --border-color: rgba(255, 255, 255, 0.1);
-}
-
-/* ============ LAYOUT ============ */
-
-.page-layout {
-  max-width: 900px;
+.page-container {
+  max-width: 1050px;
   margin: 0 auto;
-  padding: clamp(2rem, 5vw, 4rem) 2rem 2rem;
+  padding: 3.5rem 1.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
 }
 
-.page-layout h1 {
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 700;
+/* =========================================================
+   Page Header
+   ========================================================= */
+
+.page-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-badge {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #a5b4fc;
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
+  font-weight: 800;
   letter-spacing: -0.03em;
-  margin-bottom: 2rem;
-  view-transition-name: page-title;
+  background: linear-gradient(135deg, #ffffff 40%, #c7d2fe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-.demos-grid {
+.page-subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw + 0.5rem, 1.2rem);
+  max-width: 650px;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+.page-subtitle code {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  color: #f1f5f9;
+}
+
+/* =========================================================
+   Gallery Section & Filters
+   ========================================================= */
+
+.gallery-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 0.5rem;
+  background: rgba(15, 23, 42, 0.6);
+  padding: 0.35rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tab-item {
+  cursor: pointer;
+  padding: 0.4rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  color: #94a3b8;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.tab-item input {
+  display: none;
+}
+
+.tab-item:has(input:checked) {
+  background: #6366f1;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.4);
+}
+
+/* =========================================================
+   Cards Canvas
+   ========================================================= */
+
+.cards-canvas {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 1.5rem;
+  width: 100%;
 }
 
-/* ============ DEMO CARD ============ */
-
-.demo-card {
-  background: var(--surface-color);
-  border: 1px solid var(--border-color);
-  border-radius: 1rem;
-  padding: 2rem;
+.vt-card {
+  view-transition-name: var(--vt-name);
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  transition: background 0.3s ease, border-color 0.3s ease;
+  box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5);
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.demo-card h2 {
-  font-size: 1.1rem;
-  font-weight: 600;
+.vt-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(99, 102, 241, 0.4);
 }
 
-.demo-card p {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  line-height: 1.7;
-  flex-grow: 1;
-  transition: color 0.3s ease;
+/* Tab Filtering States via :has() */
+.gallery-section:has(input[value="quantum"]:checked) .cat-neural {
+  display: none;
 }
 
-code {
-  font-family: ui-monospace, monospace;
-  font-size: 0.9em;
-  background: rgba(99, 102, 241, 0.1);
-  color: var(--primary);
-  padding: 0.1em 0.4em;
-  border-radius: 4px;
+.gallery-section:has(input[value="neural"]:checked) .cat-quantum {
+  display: none;
 }
 
-pre {
-  background: rgba(0, 0, 0, 0.1);
-  border: 1px solid var(--border-color);
-  border-radius: 0.5rem;
+.vt-thumb {
+  height: 140px;
+  display: flex;
+  align-items: flex-end;
   padding: 1rem;
-  overflow-x: auto;
-  font-size: 0.85rem;
-  line-height: 1.6;
+  position: relative;
 }
 
-pre code {
-  background: none;
-  color: inherit;
-  padding: 0;
-  font-size: inherit;
+.thumb-1 {
+  background: linear-gradient(135deg, #6366f1, #3b82f6);
+}
+.thumb-2 {
+  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+}
+.thumb-3 {
+  background: linear-gradient(135deg, #06b6d4, #10b981);
 }
 
-/* ============ BUTTON ============ */
-
-.demo-btn {
-  display: inline-block;
-  margin-top: auto;
-  padding: 0.75rem 1.5rem;
-  border-radius: 0.625rem;
-  background: var(--primary);
-  color: white;
-  font-size: 0.9rem;
-  font-weight: 500;
-  font-family: 'Inter', system-ui, sans-serif;
-  border: none;
-  cursor: pointer;
-  text-decoration: none;
-  text-align: center;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+.vt-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
 }
 
-.demo-btn:hover {
-  opacity: 0.85;
-  transform: translateY(-1px);
+.vt-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex-grow: 1;
 }
 
-.link-btn {
-  display: inline-flex;
+.vt-body h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.vt-body p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #94a3b8;
+  flex-grow: 1;
+}
+
+.vt-footer {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-/* ============ VIEW TRANSITION ANIMATIONS ============ */
-
-::view-transition-old(root) {
-  animation: vt-fade-out 0.3s ease forwards;
+.vt-stat {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #38bdf8;
+  font-family: ui-monospace, SFMono-Regular, monospace;
 }
 
-::view-transition-new(root) {
-  animation: vt-fade-in 0.3s ease forwards;
+.vt-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #f1f5f9;
+  padding: 0.4rem 0.85rem;
+  border-radius: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
 }
 
-/* Slide the h1 from one page to the other */
-::view-transition-old(page-title) {
-  animation: vt-slide-out 0.35s ease forwards;
+.vt-btn:hover {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: #ffffff;
 }
 
-::view-transition-new(page-title) {
-  animation: vt-slide-in 0.35s ease forwards;
+/* =========================================================
+   Technical Cards
+   ========================================================= */
+
+.tech-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-@keyframes vt-fade-out {
-  to { opacity: 0; }
+.section-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: #ffffff;
 }
 
-@keyframes vt-fade-in {
-  from { opacity: 0; }
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
 }
 
-@keyframes vt-slide-out {
-  to { opacity: 0; transform: translateY(-20px); }
+.glass-card {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-@keyframes vt-slide-in {
-  from { opacity: 0; transform: translateY(20px); }
+.card-icon {
+  font-size: 1.75rem;
+}
+
+.glass-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+.glass-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #94a3b8;
+  flex-grow: 1;
+}
+
+.code-pill {
+  margin-top: 0.5rem;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.75rem;
+}
+
+.code-pill code {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.8125rem;
+  color: #38bdf8;
+  display: block;
+  overflow-x: auto;
 }

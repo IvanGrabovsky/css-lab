@@ -1,60 +1,129 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>:has() — CSS Lab</title>
-    <link rel="stylesheet" href="../shared.css">
-    <link rel="stylesheet" href="style.css" />
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>:has() Parent & Relational Selector — CSS Lab</title>
+  <meta name="description" content="Master CSS :has() parent and relational selectors to create state-driven reactive UI without a single line of JavaScript.">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  <body>
-    <main class="layout">
-      <header class="header">
-        <h1>CSS Lab — :has()</h1>
-        <p>State-driven UI without JavaScript</p>
-      </header>
+  <main class="page-container">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 02 · Relational Selector</div>
+      <h1 class="page-title">The :has() Parent Selector</h1>
+      <p class="page-subtitle">
+        Style parent and ancestor elements based on child states, inputs, and siblings: 
+        <code>parent:has(child:checked)</code> — zero JavaScript required.
+      </p>
+    </header>
 
-      <!-- CARD GRID -->
-      <section class="grid">
-        <!-- CARD 1: SELECTABLE CARD -->
-        <article class="card">
-          <label class="card__select">
-            <input type="checkbox" />
-            <span>Select this plan</span>
+    <!-- Interactive Grid Showcase -->
+    <section class="interactive-grid">
+      
+      <!-- Card 1: Interactive Selection -->
+      <article class="has-card select-card">
+        <div class="card-top">
+          <label class="custom-toggle">
+            <input type="checkbox">
+            <span class="toggle-slider"></span>
+            <span class="toggle-text">Select Tier</span>
           </label>
+          <span class="status-pill">Inactive</span>
+        </div>
 
-          <h2>Starter Plan</h2>
-          <p>Basic access to features.</p>
+        <h2 class="card-title">Cloud Compute Node</h2>
+        <p class="card-desc">
+          Clicking the checkbox triggers <code>.select-card:has(input:checked)</code> to transform borders, background, and badge color instantly.
+        </p>
 
-          <button class="btn">Continue</button>
-        </article>
+        <div class="card-footer">
+          <span class="price-val">$49/mo</span>
+          <button class="action-btn">Deploy</button>
+        </div>
+      </article>
 
-        <!-- CARD 2: VALIDATION FORM CARD -->
-        <article class="card">
-          <form class="form">
-            <h2>Subscribe</h2>
+      <!-- Card 2: Live Form Validation Feedback -->
+      <article class="has-card form-card">
+        <div class="card-top">
+          <span class="badge-cat">Form Reactive</span>
+          <span class="validation-pill">Awaiting Input</span>
+        </div>
 
-            <input type="email" placeholder="Email" required />
+        <h2 class="card-title">Real-Time Validation</h2>
+        <p class="card-desc">Card border and icons react directly to input validity state via <code>:has(:valid)</code>.</p>
 
-            <button class="btn submit" type="submit">Submit</button>
-          </form>
-        </article>
+        <form class="reactive-form" onsubmit="return false;">
+          <div class="input-wrap">
+            <input type="email" placeholder=" " required class="reactive-input">
+            <label class="input-label">Developer Email</label>
+            <span class="input-icon"></span>
+          </div>
+          <button type="submit" class="submit-btn">Verify Account</button>
+        </form>
+      </article>
 
-        <!-- CARD 3: HOVER REACTIVE CARD -->
-        <article class="card">
-          <h2>Hover System</h2>
-          <p>Hover button to affect parent card.</p>
+      <!-- Card 3: Sibling Focus Highlighting -->
+      <article class="has-card focus-card">
+        <div class="card-top">
+          <span class="badge-cat">Parent Glow</span>
+          <span class="focus-pill">Idle</span>
+        </div>
 
-          <button class="btn ghost">Hover me</button>
-        </article>
-      </section>
-    </main>
+        <h2 class="card-title">Nested Interaction</h2>
+        <p class="card-desc">
+          Focusing or hovering child controls lifts the whole ancestor card via <code>.focus-card:has(:focus)</code>.
+        </p>
 
+        <div class="button-group">
+          <button class="sub-btn">Option A</button>
+          <button class="sub-btn">Option B</button>
+          <button class="sub-btn">Option C</button>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Technical Architecture -->
+    <section class="tech-section">
+      <h2 class="section-title">Core :has() Superpowers</h2>
+
+      <div class="cards-grid">
+        <div class="glass-card">
+          <div class="card-icon">👑</div>
+          <h3>True Parent Selector</h3>
+          <p>Styles any parent container based on whether a specific descendant exists or matches a given pseudo-class state.</p>
+          <div class="code-pill"><code>article:has(.featured) { ... }</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">⚡</div>
+          <h3>Previous Sibling Selection</h3>
+          <p>Combines with adjacent combinators to select previous siblings: <code>li:has(+ li:hover)</code> for bidirectional magnification.</p>
+          <div class="code-pill"><code>.item:has(+ .item:hover)</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">🛡️</div>
+          <h3>Universal Browser Support</h3>
+          <p><code>:has()</code> is now supported across 92%+ of all modern browsers (Chrome 105+, Safari 15.4+, Firefox 121+).</p>
+          <div class="code-pill"><code>Baseline 2023 (Universal)</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
     <nav class="module-nav">
-      <a href="../01-clamp/">← clamp()</a>
+      <a href="../01-clamp/">← 01 — clamp()</a>
       <a href="../index.html" class="all-modules">All Modules</a>
-      <a href="../03-container-queries/">Container Queries →</a>
+      <a href="../03-container-queries/">03 — Container Queries →</a>
     </nav>
-  </body>
+
+  </main>
+
+</body>
 </html>

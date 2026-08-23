@@ -1,69 +1,124 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Scroll Animations — CSS Lab</title>
-    <link rel="stylesheet" href="../shared.css">
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <header class="hero">
-      <h1>Scroll Animations</h1>
-      <p>Scroll down — each card animates into view, driven purely by CSS.</p>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scroll-Driven Animations — CSS Lab</title>
+  <meta name="description" content="Declarative hardware-accelerated animations linked to scroll offset using CSS animation-timeline: scroll() and view().">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <main class="page-container">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 05 · CSS Scroll Animations Level 1</div>
+      <h1 class="page-title">Scroll-Driven Animations</h1>
+      <p class="page-subtitle">
+        Link animation progress directly to scroll position with 
+        <code>animation-timeline: scroll()</code> and <code>view()</code> — zero JavaScript scroll listeners.
+      </p>
     </header>
 
-    <main class="cards-grid">
-      <article class="card" style="--delay: 0ms">
-        <div class="card-icon">🎨</div>
-        <h2>Animation Timeline</h2>
-        <p>
-          CSS <code>animation-timeline: view()</code> links an animation's progress
-          directly to an element's position in the scroll viewport.
-        </p>
+    <!-- Scroll Timeline Cards Section -->
+    <section class="timeline-section" aria-label="Scroll Reveal Cards">
+      <div class="timeline-spine" aria-hidden="true"></div>
+
+      <!-- Card 1 -->
+      <article class="scroll-card">
+        <div class="card-marker">01</div>
+        <div class="card-content">
+          <span class="card-tag">Timeline Control</span>
+          <h2>animation-timeline: scroll()</h2>
+          <p>
+            Binds an animation's keyframe playback directly to the scrollbar displacement of the nearest scroll container or viewport.
+          </p>
+          <div class="code-pill"><code>animation-timeline: scroll(root block);</code></div>
+        </div>
       </article>
 
-      <article class="card" style="--delay: 50ms">
-        <div class="card-icon">⚡</div>
-        <h2>No JavaScript</h2>
-        <p>
-          No IntersectionObserver, no event listeners. The browser handles
-          everything declaratively based on scroll position.
-        </p>
+      <!-- Card 2 -->
+      <article class="scroll-card">
+        <div class="card-marker">02</div>
+        <div class="card-content">
+          <span class="card-tag">Intersection Tracking</span>
+          <h2>animation-timeline: view()</h2>
+          <p>
+            Tracks when an element enters and exits the scrollport, automatically replacing cumbersome <code>IntersectionObserver</code> JavaScript logic.
+          </p>
+          <div class="code-pill"><code>animation-timeline: view();</code></div>
+        </div>
       </article>
 
-      <article class="card" style="--delay: 100ms">
-        <div class="card-icon">🎯</div>
-        <h2>Animation Range</h2>
-        <p>
-          <code>animation-range</code> lets you define exactly when in the
-          scroll journey the animation starts and ends.
-        </p>
+      <!-- Card 3 -->
+      <article class="scroll-card">
+        <div class="card-marker">03</div>
+        <div class="card-content">
+          <span class="card-tag">Phase Range</span>
+          <h2>animation-range Precision</h2>
+          <p>
+            Fine-tune start and end thresholds using <code>entry</code>, <code>exit</code>, <code>cover</code>, and <code>contain</code> keywords with percentages.
+          </p>
+          <div class="code-pill"><code>animation-range: entry 15% cover 35%;</code></div>
+        </div>
       </article>
 
-      <article class="card" style="--delay: 150ms">
-        <div class="card-icon">🧩</div>
-        <h2>Composable</h2>
-        <p>
-          Combine with CSS custom properties and <code>@keyframes</code> to
-          create complex staggered reveal effects without any library.
-        </p>
+      <!-- Card 4 -->
+      <article class="scroll-card">
+        <div class="card-marker">04</div>
+        <div class="card-content">
+          <span class="card-tag">GPU Compositing</span>
+          <h2>Zero Main-Thread Latency</h2>
+          <p>
+            Because the animation is parsed natively by the browser rendering engine, scrolling stays perfectly locked at 60+ FPS on all devices.
+          </p>
+          <div class="code-pill"><code>GPU Rasterized · 0ms JS latency</code></div>
+        </div>
       </article>
 
-      <article class="card" style="--delay: 200ms">
-        <div class="card-icon">🚀</div>
-        <h2>Performant</h2>
-        <p>
-          Scroll-driven animations run on the compositor thread, meaning zero
-          layout recalculations and butter-smooth 60fps scrolling.
-        </p>
-      </article>
-    </main>
+    </section>
 
+    <!-- Technical Architecture -->
+    <section class="tech-section">
+      <h2 class="section-title">Core Syntax Reference</h2>
+
+      <div class="cards-grid">
+        <div class="glass-card">
+          <div class="card-icon">📜</div>
+          <h3>Reading Progress Bar</h3>
+          <p>A fixed top header with <code>scaleX(0)</code> to <code>scaleX(1)</code> linked to <code>animation-timeline: scroll()</code>.</p>
+          <div class="code-pill"><code>transform-origin: left;</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">👁️</div>
+          <h3>View Timeline Entrance</h3>
+          <p>Cards fade in and slide up as soon as they cross into the viewport window using <code>view()</code>.</p>
+          <div class="code-pill"><code>animation: reveal-card linear both;</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">⚡</div>
+          <h3>Progressive Enhancement</h3>
+          <p>Browsers without native scroll-timeline support smoothly fall back to default fully visible static layouts.</p>
+          <div class="code-pill"><code>@supports (animation-timeline: scroll())</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
     <nav class="module-nav">
-      <a href="../04-subgrid/">← Subgrid</a>
+      <a href="../04-subgrid/">← 04 — Subgrid</a>
       <a href="../index.html" class="all-modules">All Modules</a>
-      <a href="../06-view-transitions/">View Transitions →</a>
+      <a href="../06-view-transitions/">06 — View Transitions →</a>
     </nav>
-  </body>
+
+  </main>
+
+</body>
 </html>

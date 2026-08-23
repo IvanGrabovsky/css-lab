@@ -61,10 +61,9 @@ Combine multiple CSS features into reusable UI components.
 | 11 | Settings Panel | Subgrid + :has() |
 | 12 | Digital Wallet Pass | clamp() + Container Queries |
 | 13 | Floating Action Menu | Anchor Positioning + :has() |
-| 14 | Dashboard Widgets | Container Queries + Scroll Animations |
-| 15 | Animated Gallery | View Transitions + :has() |
-| 16 | Command Palette | Anchor Positioning + View Transitions |
-| 17 | Design System Playground | All previously learned features |
+| 16 | Animated Gallery | View Transitions + :has() |
+| 17 | Command Palette | Anchor Positioning + View Transitions |
+| 18 | Design System Playground | All previously learned features |
 
 ---
 
@@ -72,28 +71,38 @@ Combine multiple CSS features into reusable UI components.
 
 Build complete interfaces similar to those used in modern web applications.
 
-| Module | Pattern | Features |
-|--------|---------|----------|
-| 18 | Modal Dialog | `<dialog>` + `@starting-style` + `::backdrop` | ✅ |
-| 19 | Dropdown Menu | Anchor Positioning + `:has()` | ✅ |
-| 20 | Sidebar Navigation | Container Queries + Grid | ✅ |
-| 21 | Kanban Board | Subgrid + Scroll Snapping | ✅ |
-| 22 | Data Table | Subgrid + `position: sticky` | ✅ |
-| 23 | Audio Workstation | Container Queries + Subgrid + Grid | ✅ |
-| 24 | Profile Page | View Transitions + Container Queries | ⬜ |
+| Module | Pattern | Features | Status |
+|--------|---------|----------|--------|
+| 19 | Modal Dialog | `<dialog>` + `@starting-style` + `::backdrop` | ✅ |
+| 20 | Dropdown Menu | Anchor Positioning + `:has()` | ✅ |
+| 21 | Sidebar Navigation | Container Queries + Grid | ✅ |
+| 22 | Kanban Board | Subgrid + Scroll Snapping | ✅ |
+| 23 | Data Table | Subgrid + `position: sticky` | ✅ |
+| 24 | Audio Workstation | Container Queries + Subgrid + Grid | ✅ |
 | 25 | Messaging App UI | Flexbox constraints + `scroll-snap` + `clamp()` | ✅ |
+| 26 | Profile Page | View Transitions + Container Queries | ✅ |
 
 ---
 
 ## Phase 4 — Modern Aesthetics
 
-Focus on visually stunning, modern design trends like Glassmorphism.
+Focus on visually stunning, modern design trends like Glassmorphism, Neon Glow, 3D Transforms, Mesh Gradients, Marquees, Dynamic Island, and Conic Gradient Borders.
 
-| Module | Theme | Features |
-|--------|-------|----------|
-| 26 | Glassmorphism Landing Page | `backdrop-filter` + Advanced Gradients |
-| 34 | Image Carousel | `scroll-snap-type` + Flexbox |
-| 35 | Parallax Scrolling | CSS 3D Transforms / `perspective` |
+| Module | Theme | Features | Status |
+|--------|-------|----------|--------|
+| 27 | Glassmorphism Landing Page | `backdrop-filter` + Advanced Gradients | ✅ |
+| 28 | Noise & Texture UI | SVG Noise Filter + Blend Modes | ✅ |
+| 29 | Bento Grid Layout | CSS Grid + Fluid Cards | ✅ |
+| 30 | Neon Glow Components | `box-shadow` Glows + Text Effects | ✅ |
+| 31 | CSS-Only Dark/Light Mode | CSS Variables + `:has()` | ✅ |
+| 32 | Scroll-Driven Hero | `animation-timeline: scroll()` | ✅ |
+| 33 | 3D Card Flip Gallery | `perspective` + `transform-style: preserve-3d` | ✅ |
+| 34 | Image Carousel | `scroll-snap-type` + Flexbox | ✅ |
+| 35 | Parallax Scrolling | CSS 3D Transforms / `perspective` | ✅ |
+| 36 | Aurora Mesh Background | Mesh Gradients + GPU `@keyframes` + `filter: blur()` | ✅ |
+| 37 | Infinite Marquee & Ticker | CSS Keyframes + `mask-image` + `animation-play-state` | ✅ |
+| 38 | Apple Dock & Dynamic Island | `:has()` + Sibling Selectors + Spring Transitions | ✅ |
+| 39 | Animated Gradient Border | CSS `@property --angle` + `conic-gradient` | ✅ |
 
 ---
 
@@ -102,46 +111,54 @@ Focus on visually stunning, modern design trends like Glassmorphism.
 ```text
 css-lab/
 
-├── Foundations
+├── Phase 1 — Modern CSS Foundations
+│   ├── 01-clamp/
+│   ├── 02-has/
+│   ├── 03-container-queries/
+│   ├── 04-subgrid/
+│   ├── 05-scroll-animations/
+│   ├── 06-view-transitions/
+│   └── 07-anchor-positioning/
 │
-├── 01-clamp/
-├── 02-has/
-├── 03-container-queries/
-├── 04-subgrid/
-├── 05-scroll-animations/
-├── 06-view-transitions/
-├── 07-anchor-positioning/
+├── Phase 2 — Modern CSS Components
+│   ├── 08-adaptive-product-card/
+│   ├── 09-dashboard-layout/
+│   ├── 10-interactive-form/
+│   ├── 11-settings-panel/
+│   ├── 12-digital-wallet-pass/
+│   ├── 13-floating-action-menu/
+│   ├── 16-animated-gallery/
+│   ├── 17-command-palette/
+│   └── 18-design-system-playground/
 │
-├── Modern CSS Components
+├── Phase 3 — Production UI Patterns
+│   ├── 19-modal-dialog/
+│   ├── 20-dropdown-menu/
+│   ├── 21-sidebar-navigation/
+│   ├── 22-kanban-board/
+│   ├── 23-data-table/
+│   ├── 24-audio-workstation/
+│   ├── 25-messaging-app/
+│   └── 26-profile-page/
 │
-├── 08-adaptive-product-card/
-├── 09-dashboard-layout/
-├── 10-interactive-form/
-├── 11-settings-panel/
-├── 12-digital-wallet-pass/
-├── 13-floating-action-menu/
-├── 14-dashboard-widgets/
-├── 15-animated-gallery/
-├── 16-command-palette/
-├── 17-design-system-playground/
+├── Phase 4 — Modern Aesthetics
+│   ├── 27-glassmorphism-landing-page/
+│   ├── 28-noise-texture-ui/
+│   ├── 29-bento-grid-layout/
+│   ├── 30-neon-glow-components/
+│   ├── 31-css-only-dark-light-mode/
+│   ├── 32-scroll-driven-hero/
+│   ├── 33-3d-card-flip/
+│   ├── 34-image-carousel/
+│   ├── 35-parallax-scrolling/
+│   ├── 36-aurora-background/
+│   ├── 37-infinite-marquee/
+│   ├── 38-apple-dock-magnification/
+│   └── 39-animated-gradient-border/
 │
-├── Production UI Patterns
-│
-├── 18-modal-dialog/
-├── 19-dropdown-menu/
-├── 20-sidebar-navigation/
-├── 21-kanban-board/
-├── 22-data-table/
-├── 24-audio-workstation/
-├── 24-profile-page/
-├── 25-mini-design-system/
-│
-├── Modern Aesthetics
-│
-├── 26-glassmorphism-landing-page/
-├── 34-image-carousel/
-├── 35-parallax-scrolling/
-│
+├── index.html
+├── shared.css
+├── style.css
 └── README.md
 ```
 
@@ -214,11 +231,10 @@ Modern Aesthetics
 
 | Metric | Value |
 |---------|------:|
-| Completed Modules | 25 |
-| Planned Modules | 26 |
+| Completed Modules | 37 |
 | Repository Phases | 4 |
-| Practical Demos | 25+ |
-| Real UI Components | 15+ |
+| Practical Demos | 37+ |
+| Real UI Components | 25+ |
 
 ---
 

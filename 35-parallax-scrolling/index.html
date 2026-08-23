@@ -3,18 +3,141 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>35 - Parallax Scrolling</title>
+  <title>Cinematic 3D Parallax Scrolling — CSS Lab</title>
+  <meta name="description" content="Pure CSS multi-layer 3D parallax scrolling using CSS perspective, translateZ, and scale transforms without JavaScript.">
   <link rel="stylesheet" href="../shared.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="parallax-wrapper">
-    <header class="parallax-header">
-      <h1>Parallax Scrolling</h1>
+
+  <!-- Parallax 3D Perspective Root -->
+  <div class="parallax-container">
+    
+    <!-- Hero 3D Scene Group -->
+    <header class="parallax-scene">
+      
+      <!-- Deep Background: Stars & Nebula -->
+      <div class="parallax-layer layer-stars" aria-hidden="true"></div>
+      
+      <!-- Distant Celestial Moon & Nebula -->
+      <div class="parallax-layer layer-moon" aria-hidden="true">
+        <div class="moon-orb"></div>
+      </div>
+
+      <!-- Midground: Cyber Mountain Ridges -->
+      <div class="parallax-layer layer-mountains" aria-hidden="true">
+        <svg viewBox="0 0 1440 600" fill="none" preserveAspectRatio="none" class="mountain-svg">
+          <path d="M0 600L180 320L360 480L620 220L860 420L1120 180L1300 360L1440 260V600H0Z" fill="url(#mountain-grad-mid)"/>
+          <defs>
+            <linearGradient id="mountain-grad-mid" x1="720" y1="180" x2="720" y2="600" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#4338ca" stop-opacity="0.8"/>
+              <stop offset="1" stop-color="#0f172a" stop-opacity="1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
+      <!-- Hero Title Typography Layer (Moving at moderate speed) -->
+      <div class="parallax-layer layer-title">
+        <div class="hero-badge">Module 35 · 3D Transforms</div>
+        <h1 class="hero-title">Cinematic Parallax</h1>
+        <p class="hero-subtitle">
+          Pure CSS 3D depth powered by <code>perspective</code>, <code>translateZ()</code>, 
+          and scale compensation — 0ms JS latency.
+        </p>
+        <div class="scroll-indicator">
+          <span>Scroll Down to Descend</span>
+          <div class="mouse-icon">
+            <div class="wheel"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Foreground Layer: Sharp Silhouettes & Fog -->
+      <div class="parallax-layer layer-foreground" aria-hidden="true">
+        <svg viewBox="0 0 1440 400" fill="none" preserveAspectRatio="none" class="foreground-svg">
+          <path d="M0 400L220 180L500 320L780 120L1060 280L1320 100L1440 200V400H0Z" fill="url(#mountain-grad-front)"/>
+          <defs>
+            <linearGradient id="mountain-grad-front" x1="720" y1="100" x2="720" y2="400" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#0f172a" stop-opacity="0.95"/>
+              <stop offset="1" stop-color="#030712" stop-opacity="1"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+
     </header>
-    <main class="content">
-      <p>Content goes here...</p>
+
+    <!-- Foreground Content Section -->
+    <main class="content-section">
+      <div class="content-wrapper">
+        
+        <div class="section-badge">Architecture & Physics</div>
+        <h2 class="content-heading">The Geometry Behind Pure CSS Parallax</h2>
+        <p class="content-lead">
+          By configuring <code>perspective: 1px</code> on the scrolling parent and moving children backward on the Z-axis with <code>translateZ(-Npx)</code>, elements further away naturally move slower when scrolling.
+        </p>
+
+        <!-- Technical Breakdown Grid -->
+        <div class="cards-grid">
+          
+          <div class="glass-card">
+            <div class="card-icon">📐</div>
+            <h3 class="card-title">Perspective Stacking</h3>
+            <p class="card-desc">
+              Setting <code>perspective: 1px</code> and <code>perspective-origin: center</code> establishes the virtual 3D camera viewport.
+            </p>
+            <div class="code-pill"><code>perspective: 1px;</code></div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-icon">🪐</div>
+            <h3 class="card-title">Z-Axis Depth Planes</h3>
+            <p class="card-desc">
+              Pushing an element back with <code>translateZ(-2px)</code> causes it to scroll at 1/3 the standard speed, generating realistic cosmic depth.
+            </p>
+            <div class="code-pill"><code>transform: translateZ(-2px);</code></div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-icon">🔍</div>
+            <h3 class="card-title">Scale Compensation</h3>
+            <p class="card-desc">
+              Pushing elements further back makes them appear smaller. The scale formula <code>1 + (Z * -1) / perspective</code> restores original visual size.
+            </p>
+            <div class="code-pill"><code>scale = 1 + (d / p)</code></div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-icon">⚡</div>
+            <h3 class="card-title">Compositor Thread Speed</h3>
+            <p class="card-desc">
+              Because 3D transforms are calculated directly on the GPU rasterizer, parallax scrolling never stutters, even under heavy CPU loads.
+            </p>
+            <div class="code-pill"><code>GPU Composited (60fps)</code></div>
+          </div>
+
+        </div>
+
+        <!-- Takeaway Card -->
+        <div class="takeaway-card">
+          <h3>🧠 Key Takeaway</h3>
+          <p>
+            Pure CSS 3D parallax requires no event handlers, no <code>window.addEventListener('scroll')</code>, and zero JavaScript calculation overhead. It is responsive, battery-efficient, and runs seamlessly across mobile touch devices.
+          </p>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="module-nav">
+          <a href="../34-image-carousel/">← 34 — Image Carousel</a>
+          <a href="../index.html" class="all-modules">All Modules</a>
+          <a href="../36-aurora-background/">36 — Aurora Background →</a>
+        </nav>
+
+      </div>
     </main>
+
   </div>
+
 </body>
 </html>

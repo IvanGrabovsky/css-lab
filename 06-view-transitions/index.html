@@ -1,58 +1,133 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>View Transitions — CSS Lab</title>
-    <link rel="stylesheet" href="../shared.css">
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main class="page-layout">
-      <h1>View Transitions</h1>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>View Transitions API — CSS Lab</title>
+  <meta name="description" content="Seamless cross-fade, morphing, and shared element state transitions using CSS view-transition-name and @keyframes.">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-      <div class="demos-grid">
-        <!-- Demo 1: JS-triggered transition -->
-        <section class="demo-card">
-          <h2>1 — JavaScript API</h2>
-          <p>
-            Use <code>document.startViewTransition()</code> to wrap any
-            DOM mutation. The browser captures a before/after snapshot
-            and plays the CSS transition between them.
-          </p>
-          <button id="toggleTheme" class="demo-btn">Toggle Theme</button>
-        </section>
+  <main class="page-container">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 06 · View Transitions API</div>
+      <h1 class="page-title">View Transitions</h1>
+      <p class="page-subtitle">
+        Animate shared elements across states with hardware-accelerated morphing: 
+        <code>view-transition-name</code> and CSS pseudo-elements.
+      </p>
+    </header>
 
-        <!-- Demo 2: CSS-native page navigation -->
-        <section class="demo-card">
-          <h2>2 — CSS-native Navigation</h2>
-          <p>
-            With <code>@view-transition { navigation: auto; }</code> in CSS,
-            browser navigations between same-origin pages are automatically
-            animated — no JavaScript needed.
-          </p>
-          <a href="./page-b.html" class="demo-btn link-btn">Go to Page B →</a>
-        </section>
+    <!-- Interactive Morphing Gallery -->
+    <section class="gallery-section" aria-label="Interactive Card Morphing">
+      
+      <!-- Interactive Filter Tabs -->
+      <div class="filter-tabs">
+        <label class="tab-item">
+          <input type="radio" name="gallery-tab" value="all" checked>
+          <span>All Elements</span>
+        </label>
+        <label class="tab-item">
+          <input type="radio" name="gallery-tab" value="quantum">
+          <span>Quantum</span>
+        </label>
+        <label class="tab-item">
+          <input type="radio" name="gallery-tab" value="neural">
+          <span>Neural</span>
+        </label>
       </div>
-    </main>
 
+      <!-- Cards Grid -->
+      <div class="cards-canvas">
+        
+        <!-- Card 1 -->
+        <article class="vt-card cat-quantum" style="--vt-name: card-1;">
+          <div class="vt-thumb thumb-1">
+            <span class="vt-badge">Quantum</span>
+          </div>
+          <div class="vt-body">
+            <h3>Superconducting Qubits</h3>
+            <p>Cryogenic micro-architectures for coherent state processing.</p>
+            <div class="vt-footer">
+              <span class="vt-stat">4.2 Kelvin</span>
+              <button class="vt-btn">Inspect →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="vt-card cat-neural" style="--vt-name: card-2;">
+          <div class="vt-thumb thumb-2">
+            <span class="vt-badge">Neural</span>
+          </div>
+          <div class="vt-body">
+            <h3>Latent Diffusion Core</h3>
+            <p>Real-time spatial embeddings mapped to high-dimensional tensors.</p>
+            <div class="vt-footer">
+              <span class="vt-stat">128B Params</span>
+              <button class="vt-btn">Inspect →</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="vt-card cat-quantum" style="--vt-name: card-3;">
+          <div class="vt-thumb thumb-3">
+            <span class="vt-badge">Quantum</span>
+          </div>
+          <div class="vt-body">
+            <h3>Entanglement Telemetry</h3>
+            <p>Bell-state fidelity measurements verified across optical channels.</p>
+            <div class="vt-footer">
+              <span class="vt-stat">99.98% Fidelity</span>
+              <button class="vt-btn">Inspect →</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Technical Breakdown -->
+    <section class="tech-section">
+      <h2 class="section-title">How View Transitions Function</h2>
+
+      <div class="cards-grid">
+        <div class="glass-card">
+          <div class="card-icon">🏷️</div>
+          <h3>view-transition-name</h3>
+          <p>Assigns a shared identifier to connecting elements across DOM state mutations, generating automatic morphing pairs.</p>
+          <div class="code-pill"><code>view-transition-name: hero-card;</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">🎭</div>
+          <h3>::view-transition-old / new</h3>
+          <p>Pseudo-elements capturing visual state snapshots, enabling custom CSS cross-fades, spring scales, and blurs.</p>
+          <div class="code-pill"><code>::view-transition-old(root)</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">⚡</div>
+          <h3>Document Object Transitions</h3>
+          <p>Pairs seamlessly with <code>document.startViewTransition()</code> for SPA page routes and multi-page MPA navigation.</p>
+          <div class="code-pill"><code>@view-transition { navigation: auto; }</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
     <nav class="module-nav">
-      <a href="../05-scroll-animations/">← Scroll Animations</a>
+      <a href="../05-scroll-animations/">← 05 — Scroll Animations</a>
       <a href="../index.html" class="all-modules">All Modules</a>
-      <a href="../07-anchor-positioning/">Anchor Positioning →</a>
+      <a href="../07-anchor-positioning/">07 — Anchor Positioning →</a>
     </nav>
 
-    <script>
-      const button = document.getElementById("toggleTheme");
-      button.addEventListener("click", () => {
-        if (!document.startViewTransition) {
-          document.body.classList.toggle("dark");
-          return;
-        }
-        document.startViewTransition(() => {
-          document.body.classList.toggle("dark");
-        });
-      });
-    </script>
-  </body>
+  </main>
+
+</body>
 </html>

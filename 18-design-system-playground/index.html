@@ -4,51 +4,136 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Design System Playground — CSS Lab</title>
+  <meta name="description" content="A cohesive modern CSS design system playground showcasing semantic tokens, fluid typography, glassmorphism, buttons, forms, and badges.">
   <link rel="stylesheet" href="../shared.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="playground">
-    <header class="playground-header">
-      <h1>Design System Playground</h1>
-      <p>A consolidation of modern CSS features into a cohesive design system.</p>
+
+  <main class="page-container">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 18 · Capstone System</div>
+      <h1 class="page-title">Design System Playground</h1>
+      <p class="page-subtitle">
+        A unified token architecture consolidating fluid math, glassmorphism, semantic variables, 
+        and accessible micro-components into a production design system.
+      </p>
     </header>
 
+    <!-- Section 1: Color Tokens -->
     <section class="ds-section">
-      <h2>Typography</h2>
-      <div class="ds-grid">
-        <div class="ds-card">
-          <h1>Heading 1</h1>
-          <h2>Heading 2</h2>
-          <h3>Heading 3</h3>
-          <p>Regular paragraph text using fluid typography settings.</p>
+      <div class="section-header">
+        <h2 class="section-heading">01 · Semantic Color Tokens</h2>
+        <p class="section-sub">Layered background surfaces, brand primaries, and semantic intent colors.</p>
+      </div>
+
+      <div class="tokens-grid">
+        <div class="color-card">
+          <div class="color-preview" style="background: var(--primary);"></div>
+          <div class="color-info">
+            <strong>--primary</strong>
+            <span>#6366f1 · Brand Indigo</span>
+          </div>
+        </div>
+
+        <div class="color-card">
+          <div class="color-preview" style="background: var(--accent);"></div>
+          <div class="color-info">
+            <strong>--accent</strong>
+            <span>#ec4899 · Hot Pink</span>
+          </div>
+        </div>
+
+        <div class="color-card">
+          <div class="color-preview" style="background: var(--success);"></div>
+          <div class="color-info">
+            <strong>--success</strong>
+            <span>#10b981 · Emerald</span>
+          </div>
+        </div>
+
+        <div class="color-card">
+          <div class="color-preview" style="background: var(--danger);"></div>
+          <div class="color-info">
+            <strong>--danger</strong>
+            <span>#ef4444 · Crimson</span>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Section 2: Component Library -->
     <section class="ds-section">
-      <h2>Colors</h2>
-      <div class="ds-color-grid">
-        <div class="ds-color-box primary"></div>
-        <div class="ds-color-box secondary"></div>
-        <div class="ds-color-box surface"></div>
-        <div class="ds-color-box background"></div>
+      <div class="section-header">
+        <h2 class="section-heading">02 · Interactive UI Component Matrix</h2>
+        <p class="section-sub">Production-grade buttons, input fields, badges, and feedback toasts.</p>
+      </div>
+
+      <div class="components-showcase">
+        
+        <!-- Buttons Subsection -->
+        <div class="component-card">
+          <h3 class="card-label">Button Hierarchy</h3>
+          <div class="button-row">
+            <button class="btn btn--primary">Primary Action</button>
+            <button class="btn btn--secondary">Secondary Glass</button>
+            <button class="btn btn--ghost">Ghost Outline</button>
+            <button class="btn btn--danger">Danger Action</button>
+          </div>
+        </div>
+
+        <!-- Badges & Status Subsection -->
+        <div class="component-card">
+          <h3 class="card-label">Badges & Indicators</h3>
+          <div class="badge-row">
+            <span class="badge badge--brand">✨ New Feature</span>
+            <span class="badge badge--success">● Live Sync</span>
+            <span class="badge badge--warning">▲ Beta Preview</span>
+            <span class="badge badge--danger">✕ Deprecated</span>
+          </div>
+        </div>
+
+        <!-- Form Elements -->
+        <div class="component-card">
+          <h3 class="card-label">Floating Label Inputs</h3>
+          <div class="form-grid">
+            <div class="floating-group">
+              <input type="text" id="name-input" placeholder=" " class="floating-input" required>
+              <label for="name-input" class="floating-label">Full Name</label>
+            </div>
+            <div class="floating-group">
+              <input type="email" id="email-input" placeholder=" " class="floating-input" required>
+              <label for="email-input" class="floating-label">Work Email</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notification Toast -->
+        <div class="component-card">
+          <h3 class="card-label">Glassmorphic Feedback Toast</h3>
+          <div class="toast-preview">
+            <div class="toast-icon">🚀</div>
+            <div class="toast-content">
+              <strong>Deployment Successful</strong>
+              <span>Edge function active across 42 global regions.</span>
+            </div>
+            <button class="toast-close">✕</button>
+          </div>
+        </div>
+
       </div>
     </section>
 
-    <section class="ds-section">
-      <h2>Components</h2>
-      <div class="ds-grid">
-        <button class="ds-btn">Primary Button</button>
-        <button class="ds-btn secondary">Secondary Button</button>
-      </div>
-    </section>
+    <!-- Module Navigation -->
+    <nav class="module-nav">
+      <a href="../17-command-palette/">← 17 — Command Palette</a>
+      <a href="../index.html" class="all-modules">All Modules</a>
+      <a href="../19-modal-dialog/">19 — Modal Dialog →</a>
+    </nav>
+
   </main>
 
-  <nav class="module-nav">
-    <a href="../17-command-palette/">← Command Palette</a>
-    <a href="../index.html" class="all-modules">All Modules</a>
-    <a href="../19-modal-dialog/">Modal Dialog →</a>
-  </nav>
 </body>
 </html>

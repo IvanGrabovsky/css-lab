@@ -1,34 +1,116 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>clamp() — CSS Lab</title>
-    <link rel="stylesheet" href="../shared.css">
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main class="container">
-      <h1>clamp() Demo</h1>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>clamp() Fluid Typography & Geometry — CSS Lab</title>
+  <meta name="description" content="Master fluid typography, responsive padding, and adaptive sizing using the modern CSS clamp() function without media query bloat.">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-      <p class="subtitle">
-        Resize the window to see fluid typography in action.
+  <main class="page-container">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 01 · CSS Functions</div>
+      <h1 class="page-title">Fluid Typography & clamp()</h1>
+      <p class="page-subtitle">
+        Eliminate hundreds of brittle media queries with modern declarative fluid math: 
+        <code>clamp(min, preferred, max)</code>.
       </p>
+    </header>
 
-      <section class="card">
-        <h2>Responsive Title</h2>
-
-        <p>
-          This text uses clamp() for fluid scaling. It grows and shrinks
-          depending on screen size, but stays readable on all devices.
+    <!-- Interactive Fluid Sizing Demo -->
+    <section class="demo-section" aria-label="Fluid Component Demo">
+      
+      <!-- Fluid Hero Card -->
+      <div class="fluid-card">
+        <div class="fluid-badge">Fluid Geometry & Text</div>
+        <h2 class="fluid-title">Seamlessly Scales with Viewport</h2>
+        <p class="fluid-text">
+          This card's padding, border-radius, font-sizes, and max-width are all computed dynamically using <code>clamp()</code>. Resize your browser window to watch it adapt smoothly with zero layout jumps.
         </p>
-      </section>
-    </main>
+        <div class="fluid-stats">
+          <div class="stat-box">
+            <span class="stat-val">320px</span>
+            <span class="stat-lbl">Min Bound</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">4vw + 1rem</span>
+            <span class="stat-lbl">Fluid Slope</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">1200px</span>
+            <span class="stat-lbl">Max Bound</span>
+          </div>
+        </div>
+      </div>
 
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison-section">
+      <h2 class="section-title">The Evolution of Responsive Sizing</h2>
+      
+      <div class="cards-grid">
+        
+        <!-- Approach 1 -->
+        <article class="glass-card">
+          <div class="card-icon">🦕</div>
+          <h3 class="card-title">Fixed Pixels</h3>
+          <p class="card-desc">
+            Rigid pixel values look disproportionately large on phones and tiny on 4K desktop screens.
+          </p>
+          <div class="code-pill"><code>font-size: 24px; /* Rigid */</code></div>
+        </article>
+
+        <!-- Approach 2 -->
+        <article class="glass-card">
+          <div class="card-icon">⚡</div>
+          <h3 class="card-title">Media Query Jumps</h3>
+          <p class="card-desc">
+            Requires 4–6 separate breakpoint blocks. Causes jarring layout snaps when crossing thresholds.
+          </p>
+          <div class="code-pill"><code>@media (min-width: 768px) { ... }</code></div>
+        </article>
+
+        <!-- Approach 3 -->
+        <article class="glass-card glass-card--highlight">
+          <div class="card-icon">✨</div>
+          <h3 class="card-title">Modern clamp()</h3>
+          <p class="card-desc">
+            Continuous smooth linear interpolation between lower and upper constraints in a single line.
+          </p>
+          <div class="code-pill"><code>clamp(1.25rem, 3vw + 0.5rem, 2.5rem)</code></div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Math Cheat Sheet -->
+    <section class="math-section">
+      <div class="takeaway-card">
+        <h2>📐 The Linear Interpolation Formula</h2>
+        <p>To calculate the exact slope between a minimum viewport ($V_{\min}$) and maximum viewport ($V_{\max}$):</p>
+        <div class="formula-box">
+          <code>clamp(MIN, calc(MIN_REM + (MAX_PX - MIN_PX) * ((100vw - VMIN_PX) / (VMAX_PX - VMIN_PX))), MAX)</code>
+        </div>
+        <p class="formula-note">
+          <strong>Tip:</strong> You can apply <code>clamp()</code> to <code>font-size</code>, <code>padding</code>, <code>margin</code>, <code>gap</code>, <code>width</code>, and <code>border-radius</code> simultaneously!
+        </p>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
     <nav class="module-nav">
       <span></span>
       <a href="../index.html" class="all-modules">All Modules</a>
-      <a href="../02-has/">:has() →</a>
+      <a href="../02-has/">02 — :has() →</a>
     </nav>
-  </body>
+
+  </main>
+
+</body>
 </html>

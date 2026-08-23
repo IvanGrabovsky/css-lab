@@ -1,61 +1,132 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Adaptive Product Card — CSS Lab</title>
-    <link rel="stylesheet" href="../shared.css">
-    <link rel="stylesheet" href="style.css" />
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adaptive Product Card — CSS Lab</title>
+  <meta name="description" content="Adaptive modern e-commerce product card combining container queries, clamp() fluid typography, and :has() state toggles.">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-  <body>
-    <h1>Adaptive Product Card</h1>
+  <main class="page-container">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 08 · Component Synergy</div>
+      <h1 class="page-title">Adaptive Product Card</h1>
+      <p class="page-subtitle">
+        Combining <code>clamp()</code>, <code>@container</code> queries, and <code>:has()</code> into a 
+        high-conversion, production-ready e-commerce component.
+      </p>
+    </header>
 
-    <div class="wrapper">
-      <article class="product">
-        <!-- IMAGE -->
-        <div class="image-wrap">
-          <img
-            src="https://picsum.photos/600/400"
-            alt="Wireless headphones product image"
-          />
-        </div>
-
-        <!-- CONTENT -->
-        <div class="content">
-          <div class="top-row">
-            <span class="badge">🔥 Best seller</span>
-
-            <!-- FIXED HEART CONTROL -->
-            <label class="fav">
-              <input type="checkbox" />
-              <span class="heart">♡</span>
+    <!-- Product Showcase Stage -->
+    <section class="showcase-stage" aria-label="Interactive Product Card Showcase">
+      
+      <div class="product-container">
+        <article class="product-card">
+          
+          <!-- Product Media -->
+          <div class="product-media">
+            <img 
+              src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80" 
+              alt="Studio Wireless Noise-Cancelling Headphones"
+              class="product-img"
+            />
+            <span class="product-badge">Best Seller</span>
+            
+            <label class="fav-button" title="Save to wishlist">
+              <input type="checkbox">
+              <span class="heart-icon">♥</span>
             </label>
           </div>
 
-          <h2>Wireless Headphones Pro</h2>
+          <!-- Product Details -->
+          <div class="product-body">
+            <div class="product-header">
+              <span class="product-category">Spatial Audio · Gen 4</span>
+              <div class="rating-stars">★★★★★ <span class="rating-count">(4.9 · 1.2k)</span></div>
+            </div>
 
-          <div class="rating">
-            <span class="stars">★★★★★</span>
-            <span class="score">(4.9)</span>
+            <h2 class="product-title">SonicPro Wireless Headphones</h2>
+            <p class="product-desc">
+              Lossless active noise cancellation with dynamic head tracking, bespoke neodymium drivers, and 40h battery.
+            </p>
+
+            <!-- Interactive Color Swatches via :has() -->
+            <div class="color-picker">
+              <span class="picker-label">Color Finish:</span>
+              <div class="swatches">
+                <label class="swatch-btn">
+                  <input type="radio" name="prod-color" value="obsidian" checked>
+                  <span class="swatch-dot dot--obsidian"></span>
+                </label>
+                <label class="swatch-btn">
+                  <input type="radio" name="prod-color" value="silver">
+                  <span class="swatch-dot dot--silver"></span>
+                </label>
+                <label class="swatch-btn">
+                  <input type="radio" name="prod-color" value="midnight">
+                  <span class="swatch-dot dot--midnight"></span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Price & CTA -->
+            <div class="product-footer">
+              <div class="price-stack">
+                <span class="price-current">$299</span>
+                <span class="price-original">$399</span>
+                <span class="save-tag">Save 25%</span>
+              </div>
+              <button class="buy-btn">Add to Cart 🛍️</button>
+            </div>
+
           </div>
 
-          <p>Premium sound quality with modern adaptive CSS layout.</p>
+        </article>
+      </div>
 
-          <div class="price">
-            <span class="new">$129</span>
-            <span class="old">$199</span>
-          </div>
+    </section>
 
-          <button>Buy now</button>
+    <!-- Technical Architecture -->
+    <section class="tech-section">
+      <h2 class="section-title">Composite Features Breakdown</h2>
+
+      <div class="cards-grid">
+        <div class="glass-card">
+          <div class="card-icon">📦</div>
+          <h3>Container Queries</h3>
+          <p>The card automatically switches from vertical stacking to horizontal split view as soon as its container exceeds <code>520px</code>.</p>
+          <div class="code-pill"><code>@container (min-width: 520px)</code></div>
         </div>
-      </article>
-    </div>
 
+        <div class="glass-card">
+          <div class="card-icon">❤️</div>
+          <h3>:has() Wishlist Toggle</h3>
+          <p>Checking the wishlist heart animates and highlights the icon badge without any JavaScript event listeners.</p>
+          <div class="code-pill"><code>.fav-button:has(:checked)</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">📐</div>
+          <h3>Fluid Typography</h3>
+          <p>Font sizes and internal card paddings scale continuously with <code>clamp()</code>, ensuring crisp visual balance on all devices.</p>
+          <div class="code-pill"><code>clamp(1.2rem, 3vw, 1.75rem)</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
     <nav class="module-nav">
-      <a href="../07-anchor-positioning/">← Anchor Positioning</a>
+      <a href="../07-anchor-positioning/">← 07 — Anchor Positioning</a>
       <a href="../index.html" class="all-modules">All Modules</a>
-      <a href="../09-dashboard-layout/">Dashboard Layout →</a>
+      <a href="../09-dashboard-layout/">09 — Dashboard Layout →</a>
     </nav>
-  </body>
+
+  </main>
+
+</body>
 </html>
