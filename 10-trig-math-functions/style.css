@@ -1,0 +1,237 @@
+/* =========================================================
+   Module 42 — CSS Trigonometric Functions
+   ========================================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  background-color: #080c16;
+  color: #f8fafc;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.page-container {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+}
+
+/* =========================================================
+   Page Header
+   ========================================================= */
+
+.page-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-badge {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  color: #a5b4fc;
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(2rem, 4vw + 1rem, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #ffffff 40%, #c7d2fe 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw + 0.5rem, 1.2rem);
+  max-width: 680px;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+.page-subtitle code {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  color: #f1f5f9;
+}
+
+/* =========================================================
+   Trig Orbit Stage
+   ========================================================= */
+
+.trig-stage {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.orbit-stage {
+  position: relative;
+  width: min(420px, 90vw);
+  aspect-ratio: 1 / 1;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.7), inset 0 0 40px rgba(99, 102, 241, 0.1);
+  display: grid;
+  place-items: center;
+}
+
+.orbit-core {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.875rem;
+  color: #ffffff;
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+  z-index: 10;
+}
+
+.orbit-nodes {
+  position: absolute;
+  inset: 0;
+}
+
+/* Trig formula: X = R * cos(angle), Y = R * sin(angle) */
+.trig-node {
+  --radius: 145px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0f172a;
+  border: 1px solid rgba(99, 102, 241, 0.5);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition: transform 0.25s ease, background 0.25s ease;
+
+  /* Native CSS Trig Coordinate Placement */
+  transform: translate(
+    calc(-50% + var(--radius) * cos(var(--angle))),
+    calc(-50% + var(--radius) * sin(var(--angle)))
+  );
+}
+
+.trig-node:hover {
+  background: #6366f1;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.8);
+  transform: translate(
+    calc(-50% + var(--radius) * cos(var(--angle))),
+    calc(-50% + var(--radius) * sin(var(--angle)))
+  ) scale(1.2);
+}
+
+.radar-beam {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg at 50% 50%, rgba(99, 102, 241, 0.25) 0deg, transparent 60deg, transparent 360deg);
+  pointer-events: none;
+  animation: radar-spin 6s linear infinite;
+}
+
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* =========================================================
+   Technical Cards
+   ========================================================= */
+
+.tech-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: #ffffff;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.glass-card {
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.25rem;
+  padding: 1.75rem;
+  backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card-icon {
+  font-size: 1.75rem;
+}
+
+.glass-card h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+.glass-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #94a3b8;
+  flex-grow: 1;
+}
+
+.code-pill {
+  margin-top: 0.5rem;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.75rem;
+}
+
+.code-pill code {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.8125rem;
+  color: #38bdf8;
+  display: block;
+  overflow-x: auto;
+}

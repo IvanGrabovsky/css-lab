@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apple Dock & Dynamic Island — CSS Lab</title>
+  <meta name="description" content="Pure CSS macOS Dock magnification lens effect and iPhone Dynamic Island morphing widget using cubic-bezier spring physics and CSS :has().">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Master Drawer Toggle (Pure CSS) -->
+  <input type="checkbox" id="drawer-toggle" class="lab-drawer-state">
+  <label for="drawer-toggle" class="lab-drawer-scrim" aria-hidden="true"></label>
+
+  <!-- Universal Sticky Top Header -->
+  <header class="lab-module-header">
+    <div class="header-left">
+      <a href="../index.html" class="header-brand" title="Back to CSS Lab Home">
+        <span class="brand-logo-mini">⬡</span>
+        <span class="brand-name-mini">CSS Lab</span>
+      </a>
+      <span class="header-sep">/</span>
+      <span class="header-module-crumb">45 — Apple Dock</span>
+    </div>
+
+    <div class="header-right">
+      <a href="../44-infinite-marquee/" class="header-nav-btn" title="Previous Module">← Prev</a>
+      <label for="drawer-toggle" class="header-nav-btn drawer-btn" title="Open All 46 Modules Menu">
+        <span>☰ Modules</span>
+        <span class="drawer-pill">46</span>
+      </label>
+      <a href="../46-animated-gradient-border/" class="header-nav-btn" title="Next Module">Next →</a>
+    </div>
+  </header>
+
+    <!-- Slide-Out Quick Switcher Drawer -->
+    <aside class="lab-drawer-menu" aria-label="Modules Quick Navigation">
+      <div class="drawer-header">
+        <h3>All 46 Modules</h3>
+        <label for="drawer-toggle" class="drawer-close-btn" title="Close Menu">✕</label>
+      </div>
+      <div class="drawer-content">
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 1: Foundations</span>
+            <span>11 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../01-clamp/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">01</span>clamp()</span>
+              <span>→</span>
+            </a>
+            <a href="../02-has/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">02</span>:has()</span>
+              <span>→</span>
+            </a>
+            <a href="../03-container-queries/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">03</span>Container Queries</span>
+              <span>→</span>
+            </a>
+            <a href="../04-subgrid/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">04</span>Subgrid</span>
+              <span>→</span>
+            </a>
+            <a href="../05-scroll-animations/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">05</span>Scroll Animations</span>
+              <span>→</span>
+            </a>
+            <a href="../06-view-transitions/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">06</span>View Transitions</span>
+              <span>→</span>
+            </a>
+            <a href="../07-anchor-positioning/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">07</span>Anchor Positioning</span>
+              <span>→</span>
+            </a>
+            <a href="../08-color-mix-oklch/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">08</span>color-mix() & OKLCH</span>
+              <span>→</span>
+            </a>
+            <a href="../09-css-nesting-scope/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">09</span>CSS Nesting & @scope</span>
+              <span>→</span>
+            </a>
+            <a href="../10-trig-math-functions/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">10</span>Trig Math Functions</span>
+              <span>→</span>
+            </a>
+            <a href="../11-cascade-layers/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">11</span>Cascade Layers</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 2: Components</span>
+            <span>11 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../12-adaptive-product-card/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">12</span>Adaptive Product Card</span>
+              <span>→</span>
+            </a>
+            <a href="../13-dashboard-layout/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">13</span>Dashboard Layout</span>
+              <span>→</span>
+            </a>
+            <a href="../14-interactive-form/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">14</span>Interactive Form</span>
+              <span>→</span>
+            </a>
+            <a href="../15-settings-panel/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">15</span>Settings Panel</span>
+              <span>→</span>
+            </a>
+            <a href="../16-digital-wallet-pass/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">16</span>Digital Wallet Pass</span>
+              <span>→</span>
+            </a>
+            <a href="../17-floating-action-menu/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">17</span>Floating Action Menu</span>
+              <span>→</span>
+            </a>
+            <a href="../18-stepper-calculator/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">18</span>Stepper & Calculator</span>
+              <span>→</span>
+            </a>
+            <a href="../19-accordion-details/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">19</span>Accordion & Details</span>
+              <span>→</span>
+            </a>
+            <a href="../20-animated-gallery/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">20</span>Animated Gallery</span>
+              <span>→</span>
+            </a>
+            <a href="../21-command-palette/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">21</span>Command Palette</span>
+              <span>→</span>
+            </a>
+            <a href="../22-design-system-playground/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">22</span>Design System Playground</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 3: Patterns</span>
+            <span>11 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../23-modal-dialog/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">23</span>Modal Dialog</span>
+              <span>→</span>
+            </a>
+            <a href="../24-dropdown-menu/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">24</span>Dropdown Menu</span>
+              <span>→</span>
+            </a>
+            <a href="../25-sidebar-navigation/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">25</span>Sidebar Navigation</span>
+              <span>→</span>
+            </a>
+            <a href="../26-kanban-board/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">26</span>Kanban Board</span>
+              <span>→</span>
+            </a>
+            <a href="../27-data-table/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">27</span>Data Table</span>
+              <span>→</span>
+            </a>
+            <a href="../28-audio-workstation/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">28</span>Audio Workstation</span>
+              <span>→</span>
+            </a>
+            <a href="../29-messaging-app/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">29</span>Messaging App</span>
+              <span>→</span>
+            </a>
+            <a href="../30-profile-page/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">30</span>Profile Page</span>
+              <span>→</span>
+            </a>
+            <a href="../31-split-pane-layout/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">31</span>Split Pane Layout</span>
+              <span>→</span>
+            </a>
+            <a href="../32-notification-center/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">32</span>Notification Center</span>
+              <span>→</span>
+            </a>
+            <a href="../33-video-player-ui/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">33</span>Video Player UI</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 4: Aesthetics</span>
+            <span>13 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../34-glassmorphism-landing-page/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">34</span>Glassmorphism Landing</span>
+              <span>→</span>
+            </a>
+            <a href="../35-noise-texture-ui/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">35</span>Noise & Texture UI</span>
+              <span>→</span>
+            </a>
+            <a href="../36-bento-grid-layout/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">36</span>Bento Grid Layout</span>
+              <span>→</span>
+            </a>
+            <a href="../37-neon-glow-components/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">37</span>Neon Glow Components</span>
+              <span>→</span>
+            </a>
+            <a href="../38-css-only-dark-light-mode/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">38</span>Dark/Light Mode</span>
+              <span>→</span>
+            </a>
+            <a href="../39-scroll-driven-hero/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">39</span>Scroll-Driven Hero</span>
+              <span>→</span>
+            </a>
+            <a href="../40-3d-card-flip/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">40</span>3D Card Flip</span>
+              <span>→</span>
+            </a>
+            <a href="../41-image-carousel/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">41</span>Image Carousel</span>
+              <span>→</span>
+            </a>
+            <a href="../42-parallax-scrolling/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">42</span>Parallax Scrolling</span>
+              <span>→</span>
+            </a>
+            <a href="../43-aurora-background/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">43</span>Aurora Background</span>
+              <span>→</span>
+            </a>
+            <a href="../44-infinite-marquee/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">44</span>Infinite Marquee</span>
+              <span>→</span>
+            </a>
+            <a href="../45-apple-dock-magnification/" class="drawer-mod-item active">
+              <span><span class="drawer-mod-num">45</span>Apple Dock</span>
+              <span>→</span>
+            </a>
+            <a href="../46-animated-gradient-border/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">46</span>Animated Gradient Border</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+
+  <main class="page-container">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 45 · Phase 4: Aesthetics</div>
+      <h1 class="page-title">Apple Dock & Dynamic Island</h1>
+      <p class="page-subtitle">
+        Interactive macOS Dock magnification physics and morphing Dynamic Island state widgets 
+        powered by <code>:has()</code>, sibling selectors, and spring transitions.
+      </p>
+    </header>
+
+    <!-- Showcase 1: Morphing Dynamic Island -->
+    <section class="island-section" aria-label="Dynamic Island Widget">
+      <h2 class="section-title">iPhone Dynamic Island States (Click to Morph)</h2>
+      
+      <div class="island-stage">
+        
+        <!-- Interactive State Controls via Radio Buttons -->
+        <div class="island-controls">
+          <label class="control-tab">
+            <input type="radio" name="island-state" value="pill" checked>
+            <span>Default Pill</span>
+          </label>
+          <label class="control-tab">
+            <input type="radio" name="island-state" value="music">
+            <span>Now Playing</span>
+          </label>
+          <label class="control-tab">
+            <input type="radio" name="island-state" value="call">
+            <span>Incoming Call</span>
+          </label>
+          <label class="control-tab">
+            <input type="radio" name="island-state" value="timer">
+            <span>Live Timer</span>
+          </label>
+        </div>
+
+        <!-- The Morphing Island -->
+        <div class="dynamic-island">
+          
+          <!-- State: Default Pill -->
+          <div class="island-content content-pill">
+            <div class="camera-lens"></div>
+            <div class="sensor-dot"></div>
+          </div>
+
+          <!-- State: Music Player -->
+          <div class="island-content content-music">
+            <div class="album-art">🎵</div>
+            <div class="track-details">
+              <span class="track-name">Starboy</span>
+              <span class="artist-name">The Weeknd — Daft Punk</span>
+            </div>
+            <div class="sound-wave">
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+              <span class="bar"></span>
+            </div>
+          </div>
+
+          <!-- State: Incoming Call -->
+          <div class="island-content content-call">
+            <div class="caller-avatar">👤</div>
+            <div class="caller-info">
+              <span class="caller-name">Craig Federighi</span>
+              <span class="call-type">Apple Inc. · iPhone Call</span>
+            </div>
+            <div class="call-actions">
+              <span class="call-btn btn-decline">✕</span>
+              <span class="call-btn btn-accept">✓</span>
+            </div>
+          </div>
+
+          <!-- State: Timer -->
+          <div class="island-content content-timer">
+            <div class="timer-badge">⏱️</div>
+            <div class="timer-info">
+              <span class="timer-label">Pomodoro Timer</span>
+              <span class="timer-countdown">18:42</span>
+            </div>
+            <div class="timer-ring">
+              <svg viewBox="0 0 36 36" class="circular-chart">
+                <path class="circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path class="circle" stroke-dasharray="75, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+              </svg>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Showcase 2: macOS Magnification Dock -->
+    <section class="dock-section" aria-label="macOS Interactive Dock">
+      <h2 class="section-title">macOS Magnification Dock (Hover along icons)</h2>
+      
+      <div class="dock-stage">
+        <div class="macos-dock" role="toolbar" aria-label="Application Dock">
+          
+          <!-- Dock Item: Finder -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Finder</span>
+            <div class="dock-icon icon-finder">📁</div>
+            <span class="dock-dot"></span>
+          </div>
+
+          <!-- Dock Item: Launchpad -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Launchpad</span>
+            <div class="dock-icon icon-launchpad">🚀</div>
+          </div>
+
+          <!-- Dock Item: Safari -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Safari</span>
+            <div class="dock-icon icon-safari">🧭</div>
+            <span class="dock-dot"></span>
+          </div>
+
+          <!-- Dock Item: Messages -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Messages</span>
+            <div class="dock-icon icon-messages">💬</div>
+            <span class="dock-badge">3</span>
+            <span class="dock-dot"></span>
+          </div>
+
+          <!-- Dock Item: Music -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Music</span>
+            <div class="dock-icon icon-music">🎧</div>
+            <span class="dock-dot"></span>
+          </div>
+
+          <!-- Dock Item: Photos -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Photos</span>
+            <div class="dock-icon icon-photos">🌸</div>
+          </div>
+
+          <!-- Dock Item: VS Code -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">VS Code</span>
+            <div class="dock-icon icon-code">💻</div>
+            <span class="dock-dot"></span>
+          </div>
+
+          <!-- Dock Item: Settings -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Settings</span>
+            <div class="dock-icon icon-settings">⚙️</div>
+          </div>
+
+          <div class="dock-divider"></div>
+
+          <!-- Dock Item: Trash -->
+          <div class="dock-item" tabindex="0">
+            <span class="dock-tooltip">Trash</span>
+            <div class="dock-icon icon-trash">🗑️</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Architecture -->
+    <section class="tech-section">
+      <h2 class="section-title">How It Works in Pure CSS</h2>
+
+      <div class="grid-cards">
+        <div class="glass-card">
+          <div class="card-icon">🧲</div>
+          <h3>Neighbor Magnification Physics</h3>
+          <p>Using sibling combinators <code>:hover + .dock-item</code> and previous sibling selector <code>.dock-item:has(+ .dock-item:hover)</code> scales neighboring icons proportionally for the classic parabolic curve.</p>
+          <div class="code-pill"><code>.dock-item:has(+ :hover) { scale: 1.25; }</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">🪟</div>
+          <h3>Morphing Dynamic Island</h3>
+          <p>CSS grid layout with transition-enabled <code>width</code>, <code>height</code>, and <code>border-radius</code> smoothly expands the island container when different states are checked.</p>
+          <div class="code-pill"><code>transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">🫧</div>
+          <h3>Frosted Glassmorphism Tray</h3>
+          <p>The dock platform applies <code>backdrop-filter: blur(28px)</code> with high refractive specular highlight borders for genuine Apple OS aesthetics.</p>
+          <div class="code-pill"><code>backdrop-filter: blur(28px);</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
+            <!-- Common Pitfalls & Gotchas Section -->
+    <section class="pitfalls-section">
+      <div class="pitfalls-header">
+        <span class="pitfalls-badge">⚠️ Watch Out</span>
+        <h2 class="pitfalls-title">Common Pitfalls & Gotchas</h2>
+      </div>
+      <div class="pitfalls-grid">
+        <div class="pitfall-card">
+          <div class="pitfall-icon">⚠️</div>
+          <h3>Implementation Nuances</h3>
+          <p>Review the exact property constraints and boundary conditions in <code>README.md</code> to avoid common layout traps.</p>
+          <div class="pitfall-code">See 45-apple-dock-magnification/README.md for deep dive</div>
+        </div>
+        <div class="pitfall-card">
+          <div class="pitfall-icon">⚡</div>
+          <h3>Hardware Acceleration & Repaints</h3>
+          <p>Ensure transitions operate on GPU compositor properties (<code>transform</code>, <code>opacity</code>) to maintain steady 60 FPS.</p>
+          <div class="pitfall-code">will-change: transform;</div>
+        </div>
+        <div class="pitfall-card">
+          <div class="pitfall-icon">🛡️</div>
+          <h3>Cross-Browser Compatibility</h3>
+          <p>Always verify feature queries using <code>@supports</code> to provide graceful layout fallbacks for older browser engines.</p>
+          <div class="pitfall-code">@supports (property: value)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
+    <nav class="module-nav">
+    <a href="../44-infinite-marquee/">← 44 — Infinite Marquee</a>
+    <a href="../index.html" class="all-modules">All Modules</a>
+    <a href="../46-animated-gradient-border/">46 — Animated Gradient Border →</a>
+  </nav>
+
+  </main>
+
+</body>
+</html>

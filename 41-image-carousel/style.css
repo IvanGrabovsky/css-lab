@@ -1,0 +1,479 @@
+/* =========================================================
+   Module 34 — Image Carousel & Slider
+   Zero-Jump GPU Transform Sliding Carousel
+   ========================================================= */
+
+:root {
+  --carousel-ratio: 16 / 9;
+  --carousel-radius: 1.5rem;
+  --accent-color: #38bdf8;
+  --glass-bg: rgba(15, 23, 42, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.15);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans, 'Inter', system-ui, sans-serif);
+  background-color: #0b0f19;
+  color: #f8fafc;
+  min-height: 100vh;
+}
+
+.page-layout {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* =========================================================
+   Page Header
+   ========================================================= */
+
+.page-header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-badge {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.35rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  color: #38bdf8;
+}
+
+.page-title {
+  margin: 0;
+  font-size: clamp(2.25rem, 5vw + 1rem, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, #ffffff 40%, rgba(255, 255, 255, 0.7) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.page-subtitle {
+  margin: 0;
+  font-size: clamp(1rem, 1.5vw + 0.5rem, 1.2rem);
+  max-width: 680px;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+.page-subtitle code {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  color: #f1f5f9;
+}
+
+/* =========================================================
+   Carousel Frame & Viewport
+   ========================================================= */
+
+.carousel-showcase {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.carousel-radio {
+  display: none;
+}
+
+.carousel-frame {
+  position: relative;
+  width: 100%;
+  border-radius: var(--carousel-radius);
+  overflow: hidden;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--glass-border);
+  background: #020617;
+}
+
+.carousel-viewport {
+  width: 100%;
+  aspect-ratio: var(--carousel-ratio);
+  min-height: 380px;
+  overflow: hidden;
+  position: relative;
+}
+
+.carousel-track {
+  display: flex;
+  width: 500%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.25, 1, 0.5, 1);
+  will-change: transform;
+}
+
+/* Track Slide Positions via :has() */
+.carousel-frame:has(#slide-1-radio:checked) .carousel-track { transform: translate3d(0%, 0, 0); }
+.carousel-frame:has(#slide-2-radio:checked) .carousel-track { transform: translate3d(-20%, 0, 0); }
+.carousel-frame:has(#slide-3-radio:checked) .carousel-track { transform: translate3d(-40%, 0, 0); }
+.carousel-frame:has(#slide-4-radio:checked) .carousel-track { transform: translate3d(-60%, 0, 0); }
+.carousel-frame:has(#slide-5-radio:checked) .carousel-track { transform: translate3d(-80%, 0, 0); }
+
+/* Individual Slide */
+.carousel-slide {
+  position: relative;
+  width: 20%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  user-select: none;
+  overflow: hidden;
+}
+
+.slide-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.carousel-slide:hover .slide-img {
+  transform: scale(1.03);
+}
+
+/* Glassmorphic Slide Overlay */
+.slide-overlay {
+  position: relative;
+  z-index: 2;
+  margin: 1.5rem;
+  padding: 1.5rem 2rem;
+  max-width: 600px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.45));
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 1rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.slide-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-color);
+}
+
+.slide-title {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+}
+
+.slide-caption {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+/* =========================================================
+   Arrows Layer
+   ========================================================= */
+
+.carousel-arrows {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.arrow-set {
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+
+.carousel-frame:has(#slide-1-radio:checked) .arrow-set-1,
+.carousel-frame:has(#slide-2-radio:checked) .arrow-set-2,
+.carousel-frame:has(#slide-3-radio:checked) .arrow-set-3,
+.carousel-frame:has(#slide-4-radio:checked) .arrow-set-4,
+.carousel-frame:has(#slide-5-radio:checked) .arrow-set-5 {
+  display: block;
+}
+
+.slide-nav-arrow {
+  pointer-events: auto;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  user-select: none;
+}
+
+.nav-prev {
+  left: 1.5rem;
+  padding-right: 3px;
+  padding-bottom: 2px;
+}
+
+.nav-next {
+  right: 1.5rem;
+  padding-left: 3px;
+  padding-bottom: 2px;
+}
+
+.slide-nav-arrow:hover {
+  background: rgba(255, 255, 255, 0.9);
+  color: #0b0f19;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.4);
+}
+
+/* =========================================================
+   Pagination Dots
+   ========================================================= */
+
+.carousel-dots {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.75rem;
+  z-index: 3;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 9999px;
+  backdrop-filter: blur(12px);
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transition: all 0.25s ease;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.carousel-frame:has(#slide-1-radio:checked) .dot-1,
+.carousel-frame:has(#slide-2-radio:checked) .dot-2,
+.carousel-frame:has(#slide-3-radio:checked) .dot-3,
+.carousel-frame:has(#slide-4-radio:checked) .dot-4,
+.carousel-frame:has(#slide-5-radio:checked) .dot-5 {
+  background: #38bdf8;
+  transform: scale(1.3);
+  box-shadow: 0 0 10px #38bdf8;
+}
+
+/* =========================================================
+   Thumbnail Navigation Strip
+   ========================================================= */
+
+.thumbnail-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.thumb-link {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.5rem;
+  background: rgba(15, 23, 42, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 0.75rem;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  user-select: none;
+}
+
+.thumb-link img {
+  width: 100%;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 0.4rem;
+  filter: brightness(0.8);
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+.thumb-link span {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+.thumb-link:hover {
+  transform: translateY(-3px);
+  border-color: rgba(56, 189, 248, 0.5);
+  background: rgba(15, 23, 42, 0.8);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+.carousel-showcase:has(#slide-1-radio:checked) .thumb-1,
+.carousel-showcase:has(#slide-2-radio:checked) .thumb-2,
+.carousel-showcase:has(#slide-3-radio:checked) .thumb-3,
+.carousel-showcase:has(#slide-4-radio:checked) .thumb-4,
+.carousel-showcase:has(#slide-5-radio:checked) .thumb-5 {
+  border-color: #38bdf8;
+  background: rgba(15, 23, 42, 0.85);
+  box-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+  transform: translateY(-2px);
+}
+
+.carousel-showcase:has(#slide-1-radio:checked) .thumb-1 img,
+.carousel-showcase:has(#slide-2-radio:checked) .thumb-2 img,
+.carousel-showcase:has(#slide-3-radio:checked) .thumb-3 img,
+.carousel-showcase:has(#slide-4-radio:checked) .thumb-4 img,
+.carousel-showcase:has(#slide-5-radio:checked) .thumb-5 img {
+  filter: brightness(1.1);
+}
+
+.carousel-showcase:has(#slide-1-radio:checked) .thumb-1 span,
+.carousel-showcase:has(#slide-2-radio:checked) .thumb-2 span,
+.carousel-showcase:has(#slide-3-radio:checked) .thumb-3 span,
+.carousel-showcase:has(#slide-4-radio:checked) .thumb-4 span,
+.carousel-showcase:has(#slide-5-radio:checked) .thumb-5 span {
+  color: #38bdf8;
+  font-weight: 700;
+}
+
+/* =========================================================
+   Technical Cards Grid
+   ========================================================= */
+
+.tech-breakdown {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.breakdown-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  text-align: center;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.tech-card {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  backdrop-filter: blur(12px);
+}
+
+.card-icon {
+  font-size: 1.75rem;
+}
+
+.tech-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.tech-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+.code-pill {
+  margin-top: 0.5rem;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  padding: 0.45rem 0.75rem;
+}
+
+.code-pill code {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.8125rem;
+  color: #38bdf8;
+  display: block;
+  overflow-x: auto;
+}
+
+/* =========================================================
+   Responsive
+   ========================================================= */
+
+@media (max-width: 768px) {
+  :root {
+    --carousel-ratio: 4 / 3;
+  }
+  
+  .slide-overlay {
+    margin: 1rem;
+    padding: 1rem 1.25rem;
+  }
+  
+  .slide-nav-arrow {
+    width: 42px;
+    height: 42px;
+    font-size: 1.5rem;
+  }
+  
+  .nav-prev { left: 0.75rem; }
+  .nav-next { right: 0.75rem; }
+
+  .thumbnail-strip {
+    display: none;
+  }
+}

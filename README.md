@@ -1,287 +1,81 @@
-# CSS Lab
+# 🧪 CSS Lab — Modern CSS Showcase & Laboratory
 
-> A practical collection of modern CSS features, real-world UI components, and production-ready patterns.
-
-CSS Lab is a hands-on learning repository focused on modern CSS. Each module demonstrates a practical use case rather than an isolated code snippet, making the repository both a learning resource and a reusable reference.
+A curated, interactive collection of **46 modern CSS modules**, production-ready interface patterns, and bleeding-edge visual experiments — structured across **4 thematic engineering phases (01–46)** with **100% Declarative Vanilla CSS** and zero JavaScript runtime dependencies.
 
 ---
 
-# 🎯 Goals
+## 🧭 Thematic Phase Architecture (46 Active Topics)
 
-- Learn modern CSS through practical examples
-- Understand how modern CSS features solve real UI problems
-- Build reusable UI patterns
-- Create a professional portfolio project
-- Develop a long-term CSS knowledge base
-
----
-
-# 📚 Learning Philosophy
-
-Every module follows the same approach.
-
-Instead of dozens of small snippets, each topic contains one polished demonstration that answers four questions:
-
-1. What problem does this feature solve?
-2. How does it work?
-3. When should it be used?
-4. How is it applied in real-world interfaces?
-
-The focus is not only on learning CSS syntax, but also on understanding design decisions and component architecture.
+| Phase | Topics | Status | Range | Focus Area |
+|:---|:---:|:---:|:---:|:---|
+| **Phase 1: Modern CSS Foundations** | **11** | ✅ Complete | `01–11` | Core Layout Primitives, Trig Math, OKLCH & Specificity |
+| **Phase 2: Modern CSS Components** | **11** | ✅ Complete | `12–22` | Steppers, Accordions, Design Tokens & Reusable Blocks |
+| **Phase 3: Production UI Patterns** | **11** | ✅ Complete | `23–33` | Off-canvas Drawers, Split-Panes, DAWs & Sticky Tables |
+| **Phase 4: Modern Aesthetics** | **13** | ✅ Complete | `34–46` | Bento Grids, 3D Parallax, Mesh Glows & Conic Borders |
+| **Phase 5: Next-Gen & Bleeding-Edge** | **Roadmap** | 🚀 Next Up | `—` | Houdini Paint Worklets, `interpolate-size` & `:state()` |
 
 ---
 
-# 🗺 Learning Roadmap
+## 📦 Complete Sequential Catalog (01–46)
 
-## Phase 1 — Modern CSS Foundations
+### Phase 1: Modern CSS Foundations (01–11)
+- [`01-clamp`](./01-clamp/) — Fluid typography, responsive spacing, and linear scaling without media queries.
+- [`02-has`](./02-has/) — State-driven parent styling, form validation feedback, and reactive sibling trees.
+- [`03-container-queries`](./03-container-queries/) — Component-level responsiveness adapting UI layouts to parent container width.
+- [`04-subgrid`](./04-subgrid/) — Nested grid track inheritance keeping headers, prices, and buttons aligned across cards.
+- [`05-scroll-animations`](./05-scroll-animations/) — Declarative scroll progress bars and element view reveals powered by the compositor.
+- [`06-view-transitions`](./06-view-transitions/) — Hardware-accelerated card morphing and shared element transitions across DOM states.
+- [`07-anchor-positioning`](./07-anchor-positioning/) — Tether floating context menus and tooltips directly to anchor elements.
+- [`08-color-mix-oklch`](./08-color-mix-oklch/) — Perceptually uniform dynamic palette generation and wide-gamut P3 color blending.
+- [`09-css-nesting-scope`](./09-css-nesting-scope/) — Modular component styles with native `&` nesting and donut scoping boundaries.
+- [`10-trig-math-functions`](./10-trig-math-functions/) — Procedural circular orbits, wave trajectories, and coordinate placement using `sin()` and `cos()`.
+- [`11-cascade-layers`](./11-cascade-layers/) — Explicit specificity management and architecture for scalable enterprise stylesheets.
 
-Learn individual CSS features and understand their purpose.
+### Phase 2: Modern CSS Components (12–22)
+- [`12-adaptive-product-card`](./12-adaptive-product-card/) — Synergy of `clamp()`, `@container` queries, and `:has()` for interactive e-commerce widgets.
+- [`13-dashboard-layout`](./13-dashboard-layout/) — Multi-column analytics dashboard layout with subgrid card alignment.
+- [`14-interactive-form`](./14-interactive-form/) — Real-time form validation UI with conditional state-driven input feedback.
+- [`15-settings-panel`](./15-settings-panel/) — Application preferences control panel with aligned toggle rows and nested sections.
+- [`16-digital-wallet-pass`](./16-digital-wallet-pass/) — Apple Wallet style boarding pass and event ticket with fluid geometry.
+- [`17-floating-action-menu`](./17-floating-action-menu/) — Radial spring-expanding FAB speed dial menu with backdrop scrim blur.
+- [`18-stepper-calculator`](./18-stepper-calculator/) — Multi-step form wizard and dynamic pricing calculator engine built with `:has()`.
+- [`19-accordion-details`](./19-accordion-details/) — Zero-JS disclosure accordion with native HTML5 name grouping and height interpolation.
+- [`20-animated-gallery`](./20-animated-gallery/) — Smooth expanding portfolio gallery with shared view transition animations.
+- [`21-command-palette`](./21-command-palette/) — Raycast/macOS style ⌘K quick launcher modal with fuzzy search highlights.
+- [`22-design-system-playground`](./22-design-system-playground/) — Unified design token explorer, fluid typography matrix, glassmorphic buttons, and toasts.
 
-| Module | Feature | Status |
-|--------|---------|--------|
-| 01 | clamp() | ✅ |
-| 02 | :has() | ✅ |
-| 03 | Container Queries | ✅ |
-| 04 | Subgrid | ✅ |
-| 05 | Scroll Animations | ✅ |
-| 06 | View Transitions | ✅ |
-| 07 | Anchor Positioning | ✅ |
+### Phase 3: Production UI Patterns (23–33)
+- [`23-modal-dialog`](./23-modal-dialog/) — Native HTML `<dialog>` animated into `display: none` with `@starting-style` and `::backdrop`.
+- [`24-dropdown-menu`](./24-dropdown-menu/) — Accessible floating action dropdown built with Popover API and anchor coordinates.
+- [`25-sidebar-navigation`](./25-sidebar-navigation/) — Production collapsible sidebar with badge counters, user profile menu, and smooth slide.
+- [`26-kanban-board`](./26-kanban-board/) — Multi-column task board with horizontal snap scrolling and subgrid card tracks.
+- [`27-data-table`](./27-data-table/) — High-density data table with sticky freeze headers, aligned columns, and hover rows.
+- [`28-audio-workstation`](./28-audio-workstation/) — Full digital audio workstation UI with multi-track sequencer, mixer faders, and VU meters.
+- [`29-messaging-app`](./29-messaging-app/) — Real-time chat interface with message bubbles, avatar stacks, and sticky composer bar.
+- [`30-profile-page`](./30-profile-page/) — Developer portfolio profile with activity heatmap, repository cards, and responsive tabs.
+- [`31-split-pane-layout`](./31-split-pane-layout/) — Native drag-to-resize split panes and IDE workspaces using `resize: horizontal`.
+- [`32-notification-center`](./32-notification-center/) — Slide-out drawer notification center with live badge counters and backdrop dismissal.
+- [`33-video-player-ui`](./33-video-player-ui/) — Frosted glass video player HUD with custom scrub sliders and control auto-hiding.
 
----
-
-## Phase 2 — Modern CSS Components
-
-Combine multiple CSS features into reusable UI components.
-
-| Module | Component | Features |
-|--------|-----------|----------|
-| 08 | Adaptive Product Card | clamp() + :has() + Container Queries |
-| 09 | Basic Dashboard Grid | Container Queries + Subgrid |
-| 10 | Interactive Form | :has() + Anchor Positioning |
-| 11 | Settings Panel | Subgrid + :has() |
-| 12 | Digital Wallet Pass | clamp() + Container Queries |
-| 13 | Floating Action Menu | Anchor Positioning + :has() |
-| 16 | Animated Gallery | View Transitions + :has() |
-| 17 | Command Palette | Anchor Positioning + View Transitions |
-| 18 | Design System Playground | All previously learned features |
-
----
-
-## Phase 3 — Production UI Patterns
-
-Build complete interfaces similar to those used in modern web applications.
-
-| Module | Pattern | Features | Status |
-|--------|---------|----------|--------|
-| 19 | Modal Dialog | `<dialog>` + `@starting-style` + `::backdrop` | ✅ |
-| 20 | Dropdown Menu | Anchor Positioning + `:has()` | ✅ |
-| 21 | Sidebar Navigation | Container Queries + Grid | ✅ |
-| 22 | Kanban Board | Subgrid + Scroll Snapping | ✅ |
-| 23 | Data Table | Subgrid + `position: sticky` | ✅ |
-| 24 | Audio Workstation | Container Queries + Subgrid + Grid | ✅ |
-| 25 | Messaging App UI | Flexbox constraints + `scroll-snap` + `clamp()` | ✅ |
-| 26 | Profile Page | View Transitions + Container Queries | ✅ |
-
----
-
-## Phase 4 — Modern Aesthetics
-
-Focus on visually stunning, modern design trends like Glassmorphism, Neon Glow, 3D Transforms, Mesh Gradients, Marquees, Dynamic Island, and Conic Gradient Borders.
-
-| Module | Theme | Features | Status |
-|--------|-------|----------|--------|
-| 27 | Glassmorphism Landing Page | `backdrop-filter` + Advanced Gradients | ✅ |
-| 28 | Noise & Texture UI | SVG Noise Filter + Blend Modes | ✅ |
-| 29 | Bento Grid Layout | CSS Grid + Fluid Cards | ✅ |
-| 30 | Neon Glow Components | `box-shadow` Glows + Text Effects | ✅ |
-| 31 | CSS-Only Dark/Light Mode | CSS Variables + `:has()` | ✅ |
-| 32 | Scroll-Driven Hero | `animation-timeline: scroll()` | ✅ |
-| 33 | 3D Card Flip Gallery | `perspective` + `transform-style: preserve-3d` | ✅ |
-| 34 | Image Carousel | `scroll-snap-type` + Flexbox | ✅ |
-| 35 | Parallax Scrolling | CSS 3D Transforms / `perspective` | ✅ |
-| 36 | Aurora Mesh Background | Mesh Gradients + GPU `@keyframes` + `filter: blur()` | ✅ |
-| 37 | Infinite Marquee & Ticker | CSS Keyframes + `mask-image` + `animation-play-state` | ✅ |
-| 38 | Apple Dock & Dynamic Island | `:has()` + Sibling Selectors + Spring Transitions | ✅ |
-| 39 | Animated Gradient Border | CSS `@property --angle` + `conic-gradient` | ✅ |
+### Phase 4: Modern Aesthetics (34–46)
+- [`34-glassmorphism-landing-page`](./34-glassmorphism-landing-page/) — Frosted glass landing page with layered glowing gradient orbs and backdrop blur.
+- [`35-noise-texture-ui`](./35-noise-texture-ui/) — Tactile grain surfaces powered by SVG `feTurbulence` filters and blend modes.
+- [`36-bento-grid-layout`](./36-bento-grid-layout/) — Asymmetric feature patchwork grid with aspect-ratio preservation and cell glows.
+- [`37-neon-glow-components`](./37-neon-glow-components/) — Multi-layer `box-shadow` chains, glowing text tubes, and pulsing status halos.
+- [`38-css-only-dark-light-mode`](./38-css-only-dark-light-mode/) — Zero-JS theme switcher using `color-scheme`, `prefers-color-scheme`, and `:has()`.
+- [`39-scroll-driven-hero`](./39-scroll-driven-hero/) — Cinematic hero section with parallax word reveals tied to `animation-timeline: scroll()`.
+- [`40-3d-card-flip`](./40-3d-card-flip/) — 3D card flips using `perspective`, `transform-style: preserve-3d`, and `backface-visibility`.
+- [`41-image-carousel`](./41-image-carousel/) — Hardware-accelerated touch slider with GPU transform sliding, zero page jump, and thumbnails.
+- [`42-parallax-scrolling`](./42-parallax-scrolling/) — 5-layer cinematic 3D parallax galaxy landscape using `perspective: 300px` and scale math.
+- [`43-aurora-background`](./43-aurora-background/) — Fluid organic glowing mesh gradients with 4 interactive palettes, blur filters, and blend modes.
+- [`44-infinite-marquee`](./44-infinite-marquee/) — Seamless 60fps logo and testimonial marquee ticker with edge gradient masks.
+- [`45-apple-dock-magnification`](./45-apple-dock-magnification/) — macOS Dock parabolic icon magnification and iPhone Dynamic Island morphing widget.
+- [`46-animated-gradient-border`](./46-animated-gradient-border/) — Rotating 360° neon beam borders on obsidian cards engineered with CSS `@property --angle`.
 
 ---
 
-# 🏗 Repository Structure
-
-```text
-css-lab/
-
-├── Phase 1 — Modern CSS Foundations
-│   ├── 01-clamp/
-│   ├── 02-has/
-│   ├── 03-container-queries/
-│   ├── 04-subgrid/
-│   ├── 05-scroll-animations/
-│   ├── 06-view-transitions/
-│   └── 07-anchor-positioning/
-│
-├── Phase 2 — Modern CSS Components
-│   ├── 08-adaptive-product-card/
-│   ├── 09-dashboard-layout/
-│   ├── 10-interactive-form/
-│   ├── 11-settings-panel/
-│   ├── 12-digital-wallet-pass/
-│   ├── 13-floating-action-menu/
-│   ├── 16-animated-gallery/
-│   ├── 17-command-palette/
-│   └── 18-design-system-playground/
-│
-├── Phase 3 — Production UI Patterns
-│   ├── 19-modal-dialog/
-│   ├── 20-dropdown-menu/
-│   ├── 21-sidebar-navigation/
-│   ├── 22-kanban-board/
-│   ├── 23-data-table/
-│   ├── 24-audio-workstation/
-│   ├── 25-messaging-app/
-│   └── 26-profile-page/
-│
-├── Phase 4 — Modern Aesthetics
-│   ├── 27-glassmorphism-landing-page/
-│   ├── 28-noise-texture-ui/
-│   ├── 29-bento-grid-layout/
-│   ├── 30-neon-glow-components/
-│   ├── 31-css-only-dark-light-mode/
-│   ├── 32-scroll-driven-hero/
-│   ├── 33-3d-card-flip/
-│   ├── 34-image-carousel/
-│   ├── 35-parallax-scrolling/
-│   ├── 36-aurora-background/
-│   ├── 37-infinite-marquee/
-│   ├── 38-apple-dock-magnification/
-│   └── 39-animated-gradient-border/
-│
-├── index.html
-├── shared.css
-├── style.css
-└── README.md
-```
-
----
-
-# 📖 Module Structure
-
-Every module contains:
-
-```
-README.md
-```
-
-- Feature overview
-- Problem statement
-- Syntax explanation
-- Browser support
-- Practical use cases
-- Best practices
-- Key takeaway
-- Official documentation
-
-```
-index.html
-```
-
-- Interactive demo
-
-```
-style.css
-```
-
-- Complete implementation
-
----
-
-# 🧩 Demo Principles
-
-Every example should be:
-
-- Practical
-- Interactive
-- Self-contained
-- Easy to understand
-- Production-oriented
-- Focused on one concept
-- Written with minimal or no JavaScript
-
----
-
-# 🚀 Learning Progress
-
-```
-Modern CSS Foundations
-████████████████████████ 100%
-
-Modern CSS Components
-████████████████████████ 100%
-
-Production UI Patterns
-████████████████████████ 100%
-
-Modern Aesthetics
-████████████████████████ 100%
-```
-
----
-
-# 📈 Repository Metrics
-
-| Metric | Value |
-|---------|------:|
-| Completed Modules | 37 |
-| Repository Phases | 4 |
-| Practical Demos | 37+ |
-| Real UI Components | 25+ |
-
----
-
-# 🧠 Skills Covered
-
-- Responsive Design
-- Component-Based Layout
-- State Management with CSS
-- Modern Grid
-- Fluid Typography
-- Adaptive Components
-- Native Animations
-- Page Transitions
-- Floating UI
-- Design Systems
-- Progressive Enhancement
-- Production UI Patterns
-
----
-
-# 📚 Resources
-
-- MDN Web Docs  
-  https://developer.mozilla.org/en-US/docs/Web/CSS
-
-- CSS Specifications  
-  https://www.w3.org/Style/CSS/
-
-- Can I Use  
-  https://caniuse.com/
-
----
-
-# ⭐ Purpose
-
-This repository is designed to evolve from learning individual CSS features into building complete production-ready user interfaces.
-
-By the end of the project, CSS Lab will serve as:
-
-- a personal knowledge base
-- a practical CSS reference
-- a UI component collection
-- a portfolio project
-- a showcase of modern CSS techniques
-
----
-
-## 📄 License
-
-This project is intended for educational purposes and continuous learning.
+## 🚀 Upcoming: Phase 5 — Next-Gen & Bleeding-Edge CSS
+- CSS Houdini Paint Worklets (`CSS.paintWorklet.addModule()`)
+- Dynamic Intrinsic Sizing (`interpolate-size: allow-keywords`)
+- CSS Custom State Pseudo-Classes (`:state()`)
+- DOM Virtualization & Layout Containment (`content-visibility: auto`)

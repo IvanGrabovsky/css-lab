@@ -1,58 +1,59 @@
-# View Transitions
+# 06 — View Transitions
 
-## 🧠 What is it?
-
-View Transitions is a modern web API that enables smooth visual transitions between different UI states or pages.
-
-It automatically animates changes in the DOM, creating seamless navigation and interface updates.
+> Smooth visual morphing and shared element transitions across DOM state updates.
 
 ---
 
-## 🧩 Basic Syntax
+## 🎯 Overview
+
+The View Transitions API creates animated transitions between different DOM states or pages by capturing visual snapshots and interpolating position, size, and opacity changes.
+
+---
+
+## 💡 How It Works
+
+- **Document Snapshots**: When `document.startViewTransition()` is called, the browser captures the outgoing state (`::view-transition-old`) and incoming state (`::view-transition-new`).
+- **Named Elements (`view-transition-name`)**: By assigning matching `view-transition-name: hero-image;` to elements across two states, the browser smoothly morphs and resizes the element across states.
+- **Declarative Navigation**: In modern MPA browsers, `@view-transition { navigation: auto; }` enables cross-page transitions automatically.
+
+---
+
+## ⚠️ Common Pitfalls & Gotchas (Поширені підводні камені)
+
+1. **Duplicate `view-transition-name` Conflict**:
+   - Each `view-transition-name` must be **globally unique** in the rendered DOM at any given moment. If two visible elements share the same transition name simultaneously, the entire view transition is aborted immediately!
+2. **Text Morphing Artifacts**:
+   - Assigning `view-transition-name` to a text container causes the text to stretch and distort during the transition as a raster snapshot.
+   - **Fix**: Apply `view-transition-name` to wrapper boxes rather than typography lines, or use `contain: layout` to protect aspect ratio.
+3. **Z-Index Layer Inversion**:
+   - The pseudo-element tree (`::view-transition`) sits in the top layer above the `<html>` root. Standard page `z-index` properties will NOT reorder view transition pseudo-elements. Style the pseudo-elements directly (e.g. `::view-transition-group(my-card) { z-index: 10; }`).
+
+---
+
+## 💻 Syntax Reference
 
 ```css
-::view-transition-old(root) {
-  animation: fade-out 0.3s ease;
+/* Declarative Cross-Page Transition */
+@view-transition {
+  navigation: auto;
 }
 
-::view-transition-new(root) {
-  animation: fade-in 0.3s ease;
+/* Morphing Shared Card Element */
+.gallery-card.active {
+  view-transition-name: selected-card;
+}
+
+/* Custom Transition Animation */
+::view-transition-old(selected-card),
+::view-transition-new(selected-card) {
+  animation-duration: 0.4s;
+  animation-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 ```
 
 ---
 
-## 💡 Example
+## 🌐 Browser Support
 
-A page smoothly fades between two states instead of changing instantly.
-
----
-
-## 📖 Explanation
-
-Normally, when the DOM changes, the browser immediately replaces the old content with the new one.
-
-View Transitions capture the old and new states, then animate between them automatically.
-
----
-
-## 🚀 Use Cases
-
-- Single Page Applications (SPA)
-- Multi-page websites
-- Theme switching
-- Gallery navigation
-- Card expansion animations
-
----
-
-## 📚 Official Documentation
-
-MDN:
-https://developer.mozilla.org/en-US/docs/Web/API/View_Transitions_API
-
----
-
-## 🎯 Key Takeaway
-
-View Transitions make UI changes feel smooth by animating between the old and new interface states.
+- View Transitions (SPA): ✅ 90%+ (Chrome 111+, Safari 18+, Edge 111+)
+- View Transitions (Cross-document MPA): ✅ 80%+ (Chrome 126+, Safari TP)

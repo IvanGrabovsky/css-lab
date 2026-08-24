@@ -1,133 +1,964 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Lab — Modern CSS Engineering & UI Architecture</title>
+  <meta name="description" content="Interactive laboratory of 46 modern CSS modules structured across 4 phases: Foundations, Components, Patterns, and Aesthetics.">
+  <link rel="stylesheet" href="shared.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
 
-    <title>CSS Lab</title>
+  <div class="lab-ambient-bg" aria-hidden="true">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
 
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <main class="container">
-      <header class="hero">
-        <h1>CSS Lab</h1>
+  <div class="page-wrapper">
+    
+    <!-- Top Navbar -->
+    <header class="top-nav">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <span class="brand-name">CSS Lab</span>
+        <span class="brand-version">v3.0</span>
+      </div>
 
-        <p class="subtitle">
-          A practical collection of modern CSS features, reusable UI components,
-          and production-ready interface patterns.
-        </p>
-      </header>
+      <div class="nav-metrics">
+        <span class="metric-badge">
+          <span class="pulse-dot"></span>
+          46 Sequenced Modules (01–46)
+        </span>
+        <a href="https://github.com/IvanGrabovsky/css-lab" target="_blank" rel="noopener noreferrer" class="nav-link github-link" aria-label="GitHub Repository">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </header>
 
-      <section>
-        <h2>🚀 Phase 1 — Modern CSS Foundations</h2>
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-tag">
+        <span class="sparkle">✨</span>
+        <span>Interactive CSS Engineering Showcase</span>
+      </div>
+      <h1 class="hero-title">
+        Master Modern CSS <br>
+        <span class="gradient-text">Structured Curriculum & Lab</span>
+      </h1>
+      <p class="hero-lead">
+        46 hands-on modules in strict sequential order (01–46) across 4 engineering phases. Select a thematic phase below to drill down into its curriculum.
+      </p>
 
-        <ul class="topics">
-          <li><a href="./01-clamp/index.html">✅ 01 — clamp()</a></li>
-          <li><a href="./02-has/index.html">✅ 02 — :has()</a></li>
-          <li>
-            <a href="./03-container-queries/index.html">✅ 03 — Container Queries</a>
-          </li>
-          <li><a href="./04-subgrid/index.html">✅ 04 — Subgrid</a></li>
-          <li>
-            <a href="./05-scroll-animations/index.html">✅ 05 — Scroll Animations</a>
-          </li>
-          <li><a href="./06-view-transitions/index.html">✅ 06 — View Transitions</a></li>
-          <li>
-            <a href="./07-anchor-positioning/index.html">✅ 07 — Anchor Positioning</a>
-          </li>
-        </ul>
+      <!-- Thematic Phase Portals Grid (Drill-down triggers) -->
+      <div class="phase-portals-grid" role="region" aria-label="Thematic Phase Portals">
+        
+        <div class="phase-portal portal-p1" data-target-phase="phase-1" role="button" tabindex="0">
+          <div class="portal-header">
+            <span class="portal-badge">Phase 1 · 01–11</span>
+            <span class="portal-count">11 Topics</span>
+          </div>
+          <h3 class="portal-title">Modern CSS Foundations</h3>
+          <p class="portal-desc">Core layout primitives, mathematical functions, OKLCH color spaces, and cascade layers.</p>
+          <div class="portal-footer">
+            <span class="portal-link-text">Explore Foundations ↓</span>
+          </div>
+        </div>
+
+        <div class="phase-portal portal-p2" data-target-phase="phase-2" role="button" tabindex="0">
+          <div class="portal-header">
+            <span class="portal-badge">Phase 2 · 12–22</span>
+            <span class="portal-count">11 Topics</span>
+          </div>
+          <h3 class="portal-title">Modern CSS Components</h3>
+          <p class="portal-desc">Reusable interface building blocks: adaptive cards, steppers, accordions, and token systems.</p>
+          <div class="portal-footer">
+            <span class="portal-link-text">Explore Components ↓</span>
+          </div>
+        </div>
+
+        <div class="phase-portal portal-p3" data-target-phase="phase-3" role="button" tabindex="0">
+          <div class="portal-header">
+            <span class="portal-badge">Phase 3 · 23–33</span>
+            <span class="portal-count">11 Topics</span>
+          </div>
+          <h3 class="portal-title">Production UI Patterns</h3>
+          <p class="portal-desc">Full-scale application architecture: split-panes, notification flyouts, DAWs, and data tables.</p>
+          <div class="portal-footer">
+            <span class="portal-link-text">Explore Patterns ↓</span>
+          </div>
+        </div>
+
+        <div class="phase-portal portal-p4" data-target-phase="phase-4" role="button" tabindex="0">
+          <div class="portal-header">
+            <span class="portal-badge">Phase 4 · 34–46</span>
+            <span class="portal-count">13 Topics</span>
+          </div>
+          <h3 class="portal-title">Modern Aesthetics</h3>
+          <p class="portal-desc">State-of-the-art visual trends: glassmorphism, 3D parallax, mesh auroras, and conic borders.</p>
+          <div class="portal-footer">
+            <span class="portal-link-text">Explore Aesthetics ↓</span>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Global Search & Filter Bar -->
+      <div class="search-toolbar" id="search-toolbar">
+        <div class="search-input-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input 
+            type="search" 
+            id="search-input" 
+            placeholder="Search 46 modules by number, title, or feature (e.g. 08, subgrid, oklch, clamp)..." 
+            aria-label="Search modules"
+            autocomplete="off"
+          >
+          <kbd class="search-kbd">/</kbd>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-pills" role="tablist" aria-label="Filter modules by phase">
+          <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">
+            All <span class="count">46</span>
+          </button>
+          <button class="filter-btn" data-filter="phase-1" role="tab" aria-selected="false">
+            Phase 1: Foundations <span class="count">01–11</span>
+          </button>
+          <button class="filter-btn" data-filter="phase-2" role="tab" aria-selected="false">
+            Phase 2: Components <span class="count">12–22</span>
+          </button>
+          <button class="filter-btn" data-filter="phase-3" role="tab" aria-selected="false">
+            Phase 3: Patterns <span class="count">23–33</span>
+          </button>
+          <button class="filter-btn" data-filter="phase-4" role="tab" aria-selected="false">
+            Phase 4: Aesthetics <span class="count">34–46</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modules Container -->
+    <main class="modules-container" id="modules-container">
+
+      <!-- =========================================================
+           PHASE 1: Modern CSS Foundations (01–11)
+           ========================================================= -->
+      <section class="phase-group" id="phase-1" data-phase="phase-1">
+        <div class="phase-header">
+          <div class="phase-badge badge-p1">Phase 1 · Modules 01–11</div>
+          <h2 class="phase-title">Modern CSS Foundations</h2>
+          <p class="phase-desc">Core language primitives, mathematical expressions, color spaces, and cascade specificity.</p>
+        </div>
+
+        <div class="modules-grid">
+          
+          <a href="./01-clamp/index.html" class="module-card" data-title="01 clamp fluid typography math" data-tags="typography responsive clamp math">
+            <div class="card-top">
+              <span class="mod-num">01</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">clamp()</h3>
+            <p class="mod-desc">Fluid typography, responsive spacing, and smooth linear scaling without media queries.</p>
+            <div class="mod-tags">
+              <span class="tag">clamp()</span>
+              <span class="tag">Fluid Math</span>
+            </div>
+          </a>
+
+          <a href="./02-has/index.html" class="module-card" data-title="02 :has parent relational selector" data-tags="selector has parent reactive">
+            <div class="card-top">
+              <span class="mod-num">02</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">:has()</h3>
+            <p class="mod-desc">State-driven parent styling, form validation feedback, and reactive sibling trees.</p>
+            <div class="mod-tags">
+              <span class="tag">:has()</span>
+              <span class="tag">Parent Selector</span>
+            </div>
+          </a>
+
+          <a href="./03-container-queries/index.html" class="module-card" data-title="03 container queries cq inline-size" data-tags="container-queries responsive cqi">
+            <div class="card-top">
+              <span class="mod-num">03</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Container Queries</h3>
+            <p class="mod-desc">Component-level responsiveness adapting UI layouts to parent container width.</p>
+            <div class="mod-tags">
+              <span class="tag">@container</span>
+              <span class="tag">inline-size</span>
+            </div>
+          </a>
+
+          <a href="./04-subgrid/index.html" class="module-card" data-title="04 subgrid grid-template-rows" data-tags="subgrid grid layout">
+            <div class="card-top">
+              <span class="mod-num">04</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Subgrid</h3>
+            <p class="mod-desc">Nested grid track inheritance keeping headers, prices, and buttons aligned across cards.</p>
+            <div class="mod-tags">
+              <span class="tag">subgrid</span>
+              <span class="tag">Grid Level 2</span>
+            </div>
+          </a>
+
+          <a href="./05-scroll-animations/index.html" class="module-card" data-title="05 scroll animations animation-timeline" data-tags="scroll-timeline view keyframes">
+            <div class="card-top">
+              <span class="mod-num">05</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Scroll Animations</h3>
+            <p class="mod-desc">Declarative scroll progress bars and element view reveals powered by the compositor.</p>
+            <div class="mod-tags">
+              <span class="tag">scroll()</span>
+              <span class="tag">view()</span>
+            </div>
+          </a>
+
+          <a href="./06-view-transitions/index.html" class="module-card" data-title="06 view transitions api morphing" data-tags="view-transitions morphing animation">
+            <div class="card-top">
+              <span class="mod-num">06</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">View Transitions</h3>
+            <p class="mod-desc">Hardware-accelerated card morphing and shared element transitions across DOM states.</p>
+            <div class="mod-tags">
+              <span class="tag">view-transition-name</span>
+              <span class="tag">Morph</span>
+            </div>
+          </a>
+
+          <a href="./07-anchor-positioning/index.html" class="module-card" data-title="07 anchor positioning tooltips popovers" data-tags="anchor-name position-anchor popover">
+            <div class="card-top">
+              <span class="mod-num">07</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Anchor Positioning</h3>
+            <p class="mod-desc">Tether floating context menus and tooltips directly to anchor elements without JS coordinates.</p>
+            <div class="mod-tags">
+              <span class="tag">anchor()</span>
+              <span class="tag">position-try</span>
+            </div>
+          </a>
+
+          <a href="./08-color-mix-oklch/index.html" class="module-card" data-title="08 color-mix oklch color spaces gamut" data-tags="color-mix oklch oklab palette">
+            <div class="card-top">
+              <span class="mod-num">08</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">color-mix() & OKLCH</h3>
+            <p class="mod-desc">Perceptually uniform dynamic palette generation and wide-gamut P3 color blending.</p>
+            <div class="mod-tags">
+              <span class="tag">color-mix()</span>
+              <span class="tag">OKLCH</span>
+            </div>
+          </a>
+
+          <a href="./09-css-nesting-scope/index.html" class="module-card" data-title="09 css nesting scope donut scoping" data-tags="nesting scope encapsulation">
+            <div class="card-top">
+              <span class="mod-num">09</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">CSS Nesting & @scope</h3>
+            <p class="mod-desc">Modular component styles with native & nesting and donut scoping boundaries.</p>
+            <div class="mod-tags">
+              <span class="tag">CSS Nesting</span>
+              <span class="tag">@scope</span>
+            </div>
+          </a>
+
+          <a href="./10-trig-math-functions/index.html" class="module-card" data-title="10 trig math functions sin cos tan round mod" data-tags="sin cos round mod trig">
+            <div class="card-top">
+              <span class="mod-num">10</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Trig Math Functions</h3>
+            <p class="mod-desc">Procedural circular orbits, wave trajectories, and coordinate placement using sin() and cos().</p>
+            <div class="mod-tags">
+              <span class="tag">sin() / cos()</span>
+              <span class="tag">round() / mod()</span>
+            </div>
+          </a>
+
+          <a href="./11-cascade-layers/index.html" class="module-card" data-title="11 cascade layers layer specificity architecture" data-tags="layer specificity architecture">
+            <div class="card-top">
+              <span class="mod-num">11</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Cascade Layers (@layer)</h3>
+            <p class="mod-desc">Explicit specificity management and architecture for scalable enterprise stylesheets.</p>
+            <div class="mod-tags">
+              <span class="tag">@layer</span>
+              <span class="tag">Specificity</span>
+            </div>
+          </a>
+
+        </div>
       </section>
 
-      <section>
-        <h2>🧩 Phase 2 — Modern CSS Components</h2>
+      <!-- =========================================================
+           PHASE 2: Modern CSS Components (12–22)
+           ========================================================= -->
+      <section class="phase-group" id="phase-2" data-phase="phase-2">
+        <div class="phase-header">
+          <div class="phase-badge badge-p2">Phase 2 · Modules 12–22</div>
+          <h2 class="phase-title">Modern CSS Components</h2>
+          <p class="phase-desc">Combining foundational primitives into reusable, adaptive UI building blocks.</p>
+        </div>
 
-        <ul class="topics">
-          <li>
-            <a href="./08-adaptive-product-card/index.html">✅ 08 — Adaptive Product Card</a>
-          </li>
+        <div class="modules-grid">
+          
+          <a href="./12-adaptive-product-card/index.html" class="module-card" data-title="12 adaptive product card ecommerce" data-tags="clamp has container-queries">
+            <div class="card-top">
+              <span class="mod-num">12</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Adaptive Product Card</h3>
+            <p class="mod-desc">Synergy of clamp(), @container queries, and :has() for interactive e-commerce widgets.</p>
+            <div class="mod-tags">
+              <span class="tag">E-Commerce</span>
+              <span class="tag">Composite</span>
+            </div>
+          </a>
 
-          <li>
-            <a href="./09-dashboard-layout/index.html">✅ 09 — Basic Dashboard Grid</a>
-          </li>
+          <a href="./13-dashboard-layout/index.html" class="module-card" data-title="13 basic dashboard layout grid" data-tags="grid subgrid layout">
+            <div class="card-top">
+              <span class="mod-num">13</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Basic Dashboard Grid</h3>
+            <p class="mod-desc">Multi-column analytics dashboard layout with subgrid card alignment.</p>
+            <div class="mod-tags">
+              <span class="tag">Dashboard</span>
+              <span class="tag">Grid</span>
+            </div>
+          </a>
 
-          <li>
-            <a href="./10-interactive-form/index.html">✅ 10 — Interactive Form</a>
-          </li>
+          <a href="./14-interactive-form/index.html" class="module-card" data-title="14 interactive form validation states" data-tags="form validation has">
+            <div class="card-top">
+              <span class="mod-num">14</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Interactive Form</h3>
+            <p class="mod-desc">Real-time form validation UI with conditional state-driven input feedback.</p>
+            <div class="mod-tags">
+              <span class="tag">Forms</span>
+              <span class="tag">:has(:valid)</span>
+            </div>
+          </a>
 
-          <li><a href="./11-settings-panel/index.html">✅ 11 — Settings Panel</a></li>
+          <a href="./15-settings-panel/index.html" class="module-card" data-title="15 settings panel preferences" data-tags="settings subgrid toggles">
+            <div class="card-top">
+              <span class="mod-num">15</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Settings Panel</h3>
+            <p class="mod-desc">Application preferences control panel with aligned toggle rows and nested sections.</p>
+            <div class="mod-tags">
+              <span class="tag">Settings</span>
+              <span class="tag">UI Controls</span>
+            </div>
+          </a>
 
-          <li><a href="./12-digital-wallet-pass/index.html">✅ 12 — Digital Wallet Pass</a></li>
+          <a href="./16-digital-wallet-pass/index.html" class="module-card" data-title="16 digital wallet pass card apple" data-tags="wallet pass container-queries">
+            <div class="card-top">
+              <span class="mod-num">16</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Digital Wallet Pass</h3>
+            <p class="mod-desc">Apple Wallet style boarding pass and event ticket with fluid geometry.</p>
+            <div class="mod-tags">
+              <span class="tag">Pass UI</span>
+              <span class="tag">Fluid Card</span>
+            </div>
+          </a>
 
-          <li><a href="./13-floating-action-menu/index.html">✅ 13 — Floating Action Menu</a></li>
+          <a href="./17-floating-action-menu/index.html" class="module-card" data-title="17 floating action menu fab speed dial" data-tags="fab menu spring">
+            <div class="card-top">
+              <span class="mod-num">17</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Floating Action Menu</h3>
+            <p class="mod-desc">Radial spring-expanding FAB speed dial menu with backdrop scrim blur.</p>
+            <div class="mod-tags">
+              <span class="tag">FAB</span>
+              <span class="tag">Spring Physics</span>
+            </div>
+          </a>
 
-          <li>
-            <a href="./16-animated-gallery/index.html">✅ 16 — Animated Gallery</a>
-          </li>
+          <a href="./18-stepper-calculator/index.html" class="module-card" data-title="18 stepper calculator wizard pricing" data-tags="stepper calculator wizard has">
+            <div class="card-top">
+              <span class="mod-num">18</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Stepper & Calculator</h3>
+            <p class="mod-desc">Multi-step form wizard and dynamic pricing calculator engine built with :has().</p>
+            <div class="mod-tags">
+              <span class="tag">Stepper</span>
+              <span class="tag">Pricing Wizard</span>
+            </div>
+          </a>
 
-          <li>
-            <a href="./17-command-palette/index.html">✅ 17 — Command Palette</a>
-          </li>
+          <a href="./19-accordion-details/index.html" class="module-card" data-title="19 accordion details summary faq disclosure" data-tags="details summary accordion interpolate-size">
+            <div class="card-top">
+              <span class="mod-num">19</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Native Accordion & &lt;details&gt;</h3>
+            <p class="mod-desc">Zero-JS disclosure accordion with native HTML5 name grouping and height interpolation.</p>
+            <div class="mod-tags">
+              <span class="tag">&lt;details&gt;</span>
+              <span class="tag">name="group"</span>
+            </div>
+          </a>
 
-          <li>
-            <a href="./18-design-system-playground/index.html">✅ 18 — Design System Playground</a>
-          </li>
-        </ul>
+          <a href="./20-animated-gallery/index.html" class="module-card" data-title="20 animated gallery masonry" data-tags="gallery view-transitions flex">
+            <div class="card-top">
+              <span class="mod-num">20</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Animated Gallery</h3>
+            <p class="mod-desc">Smooth expanding portfolio gallery with shared view transition animations.</p>
+            <div class="mod-tags">
+              <span class="tag">Gallery</span>
+              <span class="tag">Transitions</span>
+            </div>
+          </a>
+
+          <a href="./21-command-palette/index.html" class="module-card" data-title="21 command palette spotlight search" data-tags="spotlight cmd-k popover">
+            <div class="card-top">
+              <span class="mod-num">21</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Command Palette</h3>
+            <p class="mod-desc">Raycast/macOS style ⌘K quick launcher modal with fuzzy search highlights.</p>
+            <div class="mod-tags">
+              <span class="tag">⌘K Palette</span>
+              <span class="tag">Modal</span>
+            </div>
+          </a>
+
+          <a href="./22-design-system-playground/index.html" class="module-card" data-title="22 design system playground tokens" data-tags="design-system tokens buttons">
+            <div class="card-top">
+              <span class="mod-num">22</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Design System Playground</h3>
+            <p class="mod-desc">Unified design token explorer, fluid typography matrix, glassmorphic buttons, and toasts.</p>
+            <div class="mod-tags">
+              <span class="tag">Design Tokens</span>
+              <span class="tag">Components</span>
+            </div>
+          </a>
+
+        </div>
       </section>
 
-      <section>
-        <h2>🏗 Phase 3 — Production UI Patterns</h2>
+      <!-- =========================================================
+           PHASE 3: Production UI Patterns (23–33)
+           ========================================================= -->
+      <section class="phase-group" id="phase-3" data-phase="phase-3">
+        <div class="phase-header">
+          <div class="phase-badge badge-p3">Phase 3 · Modules 23–33</div>
+          <h2 class="phase-title">Production UI Patterns</h2>
+          <p class="phase-desc">Complete, robust interfaces for real-world production web applications.</p>
+        </div>
 
-        <ul class="topics">
-          <li><a href="./19-modal-dialog/index.html">✅ 19 — Modal Dialog</a></li>
+        <div class="modules-grid">
+          
+          <a href="./23-modal-dialog/index.html" class="module-card" data-title="23 modal dialog dialog starting-style" data-tags="dialog backdrop starting-style">
+            <div class="card-top">
+              <span class="mod-num">23</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Modal Dialog</h3>
+            <p class="mod-desc">Native HTML &lt;dialog&gt; animated into display: none with @starting-style and ::backdrop.</p>
+            <div class="mod-tags">
+              <span class="tag">&lt;dialog&gt;</span>
+              <span class="tag">@starting-style</span>
+            </div>
+          </a>
 
-          <li><a href="./20-dropdown-menu/index.html">✅ 20 — Dropdown Menu</a></li>
+          <a href="./24-dropdown-menu/index.html" class="module-card" data-title="24 dropdown menu popover api" data-tags="dropdown popover anchor">
+            <div class="card-top">
+              <span class="mod-num">24</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Dropdown Menu</h3>
+            <p class="mod-desc">Accessible floating action dropdown built with Popover API and anchor coordinates.</p>
+            <div class="mod-tags">
+              <span class="tag">Popover API</span>
+              <span class="tag">Dropdown</span>
+            </div>
+          </a>
 
-          <li><a href="./21-sidebar-navigation/index.html">✅ 21 — Sidebar Navigation</a></li>
+          <a href="./25-sidebar-navigation/index.html" class="module-card" data-title="25 sidebar navigation collapsible" data-tags="sidebar navigation grid">
+            <div class="card-top">
+              <span class="mod-num">25</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Sidebar Navigation</h3>
+            <p class="mod-desc">Production collapsible sidebar with badge counters, user profile menu, and smooth slide.</p>
+            <div class="mod-tags">
+              <span class="tag">Sidebar</span>
+              <span class="tag">App Shell</span>
+            </div>
+          </a>
 
-          <li><a href="./22-kanban-board/index.html">✅ 22 — Kanban Board</a></li>
+          <a href="./26-kanban-board/index.html" class="module-card" data-title="26 kanban board task manager" data-tags="kanban subgrid scroll-snap">
+            <div class="card-top">
+              <span class="mod-num">26</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Kanban Board</h3>
+            <p class="mod-desc">Multi-column task board with horizontal snap scrolling and subgrid card tracks.</p>
+            <div class="mod-tags">
+              <span class="tag">Kanban</span>
+              <span class="tag">Productivity</span>
+            </div>
+          </a>
 
-          <li><a href="./23-data-table/index.html">✅ 23 — Data Table</a></li>
+          <a href="./27-data-table/index.html" class="module-card" data-title="27 data table sticky header subgrid" data-tags="table sticky subgrid">
+            <div class="card-top">
+              <span class="mod-num">27</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Data Table</h3>
+            <p class="mod-desc">High-density data table with sticky freeze headers, aligned columns, and hover rows.</p>
+            <div class="mod-tags">
+              <span class="tag">Data Table</span>
+              <span class="tag">Sticky Rows</span>
+            </div>
+          </a>
 
-          <li><a href="./24-audio-workstation/index.html">✅ 24 — Audio Workstation DAW</a></li>
+          <a href="./28-audio-workstation/index.html" class="module-card" data-title="28 audio workstation daw audio mixer" data-tags="daw audio grid dark">
+            <div class="card-top">
+              <span class="mod-num">28</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Audio Workstation DAW</h3>
+            <p class="mod-desc">Full digital audio workstation UI with multi-track sequencer, mixer faders, and VU meters.</p>
+            <div class="mod-tags">
+              <span class="tag">DAW / Pro Audio</span>
+              <span class="tag">Dense Grid</span>
+            </div>
+          </a>
 
-          <li><a href="./25-messaging-app/index.html">✅ 25 — Messaging App UI</a></li>
+          <a href="./29-messaging-app/index.html" class="module-card" data-title="29 messaging app chat ui" data-tags="chat messaging flexbox">
+            <div class="card-top">
+              <span class="mod-num">29</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Messaging App UI</h3>
+            <p class="mod-desc">Real-time chat interface with message bubbles, avatar stacks, and sticky composer bar.</p>
+            <div class="mod-tags">
+              <span class="tag">Chat UI</span>
+              <span class="tag">Flex Layout</span>
+            </div>
+          </a>
 
-          <li><a href="./26-profile-page/index.html">✅ 26 — Profile Page</a></li>
-        </ul>
+          <a href="./30-profile-page/index.html" class="module-card" data-title="30 profile page user account" data-tags="profile user tabs">
+            <div class="card-top">
+              <span class="mod-num">30</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Profile Page</h3>
+            <p class="mod-desc">Developer portfolio profile with activity heatmap, repository cards, and responsive tabs.</p>
+            <div class="mod-tags">
+              <span class="tag">Profile</span>
+              <span class="tag">Portfolio</span>
+            </div>
+          </a>
+
+          <a href="./31-split-pane-layout/index.html" class="module-card" data-title="31 split pane layout resizable editor" data-tags="split-pane resize flex layout">
+            <div class="card-top">
+              <span class="mod-num">31</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Resizable Split Panes</h3>
+            <p class="mod-desc">Native drag-to-resize split panes and IDE workspaces using resize: horizontal.</p>
+            <div class="mod-tags">
+              <span class="tag">Split Panes</span>
+              <span class="tag">resize: horizontal</span>
+            </div>
+          </a>
+
+          <a href="./32-notification-center/index.html" class="module-card" data-title="32 notification center flyout drawer badge" data-tags="notification drawer flyout badge">
+            <div class="card-top">
+              <span class="mod-num">32</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Notification Center</h3>
+            <p class="mod-desc">Slide-out drawer notification center with live badge counters and backdrop dismissal.</p>
+            <div class="mod-tags">
+              <span class="tag">Notification Flyout</span>
+              <span class="tag">Drawer UI</span>
+            </div>
+          </a>
+
+          <a href="./33-video-player-ui/index.html" class="module-card" data-title="33 video player custom controls scrubber hud" data-tags="video player accent-color controls">
+            <div class="card-top">
+              <span class="mod-num">33</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Modern Video Player UI</h3>
+            <p class="mod-desc">Frosted glass video player HUD with custom scrub sliders and control auto-hiding.</p>
+            <div class="mod-tags">
+              <span class="tag">Video Player</span>
+              <span class="tag">accent-color</span>
+            </div>
+          </a>
+
+        </div>
       </section>
 
-      <section>
-        <h2>✨ Phase 4 — Modern Aesthetics</h2>
+      <!-- =========================================================
+           PHASE 4: Modern Aesthetics (34–46)
+           ========================================================= -->
+      <section class="phase-group" id="phase-4" data-phase="phase-4">
+        <div class="phase-header">
+          <div class="phase-badge badge-p4">Phase 4 · Modules 34–46</div>
+          <h2 class="phase-title">Modern Aesthetics</h2>
+          <p class="phase-desc">State-of-the-art visual trends: Glassmorphism, 3D depth, Mesh glows, and Conic borders.</p>
+        </div>
 
-        <ul class="topics">
-          <li><a href="./27-glassmorphism-landing-page/index.html">✅ 27 — Glassmorphism Landing Page</a></li>
-          <li><a href="./28-noise-texture-ui/index.html">✅ 28 — Noise &amp; Texture UI</a></li>
-          <li><a href="./29-bento-grid-layout/index.html">✅ 29 — Bento Grid Layout</a></li>
-          <li><a href="./30-neon-glow-components/index.html">✅ 30 — Neon Glow Components</a></li>
-          <li><a href="./31-css-only-dark-light-mode/index.html">✅ 31 — CSS-Only Dark/Light Mode</a></li>
-          <li><a href="./32-scroll-driven-hero/index.html">✅ 32 — Scroll-Driven Hero</a></li>
-          <li><a href="./33-3d-card-flip/index.html">✅ 33 — 3D Card Flip Gallery</a></li>
-          <li><a href="./34-image-carousel/index.html">✅ 34 — Image Carousel</a></li>
-          <li><a href="./35-parallax-scrolling/index.html">✅ 35 — Parallax Scrolling</a></li>
-          <li><a href="./36-aurora-background/index.html">✅ 36 — Aurora Mesh Background</a></li>
-          <li><a href="./37-infinite-marquee/index.html">✅ 37 — Infinite Marquee &amp; Ticker</a></li>
-          <li><a href="./38-apple-dock-magnification/index.html">✅ 38 — Apple Dock &amp; Dynamic Island</a></li>
-          <li><a href="./39-animated-gradient-border/index.html">✅ 39 — Animated Gradient Border</a></li>
-        </ul>
+        <div class="modules-grid">
+          
+          <a href="./34-glassmorphism-landing-page/index.html" class="module-card" data-title="34 glassmorphism landing page frosted glass" data-tags="glassmorphism backdrop-filter gradients">
+            <div class="card-top">
+              <span class="mod-num">34</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Glassmorphism Landing</h3>
+            <p class="mod-desc">Frosted glass landing page with layered glowing gradient orbs and backdrop blur.</p>
+            <div class="mod-tags">
+              <span class="tag">Glassmorphism</span>
+              <span class="tag">Landing</span>
+            </div>
+          </a>
+
+          <a href="./35-noise-texture-ui/index.html" class="module-card" data-title="35 noise texture ui grain feturbulence" data-tags="noise texture grain svg">
+            <div class="card-top">
+              <span class="mod-num">35</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Noise & Texture UI</h3>
+            <p class="mod-desc">Tactile grain surfaces powered by SVG feTurbulence filters and blend modes.</p>
+            <div class="mod-tags">
+              <span class="tag">feTurbulence</span>
+              <span class="tag">Grain Mask</span>
+            </div>
+          </a>
+
+          <a href="./36-bento-grid-layout/index.html" class="module-card" data-title="36 bento grid layout asymmetric" data-tags="bento grid cards">
+            <div class="card-top">
+              <span class="mod-num">36</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Bento Grid Layout</h3>
+            <p class="mod-desc">Asymmetric feature patchwork grid with aspect-ratio preservation and cell glows.</p>
+            <div class="mod-tags">
+              <span class="tag">Bento Grid</span>
+              <span class="tag">Visual Hierarchy</span>
+            </div>
+          </a>
+
+          <a href="./37-neon-glow-components/index.html" class="module-card" data-title="37 neon glow components box-shadow" data-tags="neon glow box-shadow text-shadow">
+            <div class="card-top">
+              <span class="mod-num">37</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Neon Glow Components</h3>
+            <p class="mod-desc">Multi-layer box-shadow chains, glowing text tubes, and pulsing status halos.</p>
+            <div class="mod-tags">
+              <span class="tag">Neon Glow</span>
+              <span class="tag">Cyberpunk</span>
+            </div>
+          </a>
+
+          <a href="./38-css-only-dark-light-mode/index.html" class="module-card" data-title="38 css only dark light mode color-scheme" data-tags="dark-mode color-scheme prefers-color-scheme">
+            <div class="card-top">
+              <span class="mod-num">38</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">CSS-Only Dark/Light Mode</h3>
+            <p class="mod-desc">Zero-JS theme switcher using color-scheme, prefers-color-scheme, and :has().</p>
+            <div class="mod-tags">
+              <span class="tag">Theming</span>
+              <span class="tag">color-scheme</span>
+            </div>
+          </a>
+
+          <a href="./39-scroll-driven-hero/index.html" class="module-card" data-title="39 scroll driven hero animation-timeline" data-tags="hero parallax scroll-timeline">
+            <div class="card-top">
+              <span class="mod-num">39</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Scroll-Driven Hero</h3>
+            <p class="mod-desc">Cinematic hero section with parallax word reveals tied to animation-timeline: scroll().</p>
+            <div class="mod-tags">
+              <span class="tag">Hero Parallax</span>
+              <span class="tag">Scroll Timeline</span>
+            </div>
+          </a>
+
+          <a href="./40-3d-card-flip/index.html" class="module-card" data-title="40 3d card flip gallery preserve-3d" data-tags="3d-flip perspective rotateY">
+            <div class="card-top">
+              <span class="mod-num">40</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">3D Card Flip Gallery</h3>
+            <p class="mod-desc">3D card flips using perspective, transform-style: preserve-3d, and backface-visibility.</p>
+            <div class="mod-tags">
+              <span class="tag">3D Transforms</span>
+              <span class="tag">Flip Card</span>
+            </div>
+          </a>
+
+          <a href="./41-image-carousel/index.html" class="module-card" data-title="41 image carousel slider scroll-snap" data-tags="carousel scroll-snap slider">
+            <div class="card-top">
+              <span class="mod-num">41</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Image Carousel</h3>
+            <p class="mod-desc">Hardware-accelerated touch slider with GPU transform sliding, zero page jump, and thumbnails.</p>
+            <div class="mod-tags">
+              <span class="tag">Carousel</span>
+              <span class="tag">Zero-Jump</span>
+            </div>
+          </a>
+
+          <a href="./42-parallax-scrolling/index.html" class="module-card" data-title="42 parallax scrolling 3d depth translatez" data-tags="parallax 3d translateZ">
+            <div class="card-top">
+              <span class="mod-num">42</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Parallax Scrolling</h3>
+            <p class="mod-desc">5-layer cinematic 3D parallax galaxy landscape using perspective and scale math.</p>
+            <div class="mod-tags">
+              <span class="tag">3D Parallax</span>
+              <span class="tag">Scale Math</span>
+            </div>
+          </a>
+
+          <a href="./43-aurora-background/index.html" class="module-card" data-title="43 aurora mesh background glow blend-mode" data-tags="aurora mesh-gradient blur">
+            <div class="card-top">
+              <span class="mod-num">43</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Aurora Mesh Background</h3>
+            <p class="mod-desc">Fluid organic glowing mesh gradients with 4 interactive palettes, blur filters, and blend modes.</p>
+            <div class="mod-tags">
+              <span class="tag">Aurora Glow</span>
+              <span class="tag">Mesh Gradient</span>
+            </div>
+          </a>
+
+          <a href="./44-infinite-marquee/index.html" class="module-card" data-title="44 infinite marquee ticker logo wall" data-tags="marquee ticker mask-image">
+            <div class="card-top">
+              <span class="mod-num">44</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Infinite Marquee & Ticker</h3>
+            <p class="mod-desc">Seamless 60fps logo and testimonial marquee ticker with edge gradient masks and pause on hover.</p>
+            <div class="mod-tags">
+              <span class="tag">Marquee</span>
+              <span class="tag">mask-image</span>
+            </div>
+          </a>
+
+          <a href="./45-apple-dock-magnification/index.html" class="module-card" data-title="45 apple dock magnification dynamic island" data-tags="apple-dock dynamic-island has">
+            <div class="card-top">
+              <span class="mod-num">45</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Apple Dock & Dynamic Island</h3>
+            <p class="mod-desc">macOS Dock parabolic icon magnification and iPhone Dynamic Island morphing state widget.</p>
+            <div class="mod-tags">
+              <span class="tag">macOS Dock</span>
+              <span class="tag">Dynamic Island</span>
+            </div>
+          </a>
+
+          <a href="./46-animated-gradient-border/index.html" class="module-card" data-title="46 animated gradient border spotlight conic" data-tags="property conic-gradient angle">
+            <div class="card-top">
+              <span class="mod-num">46</span>
+              <span class="mod-status">✅ Ready</span>
+            </div>
+            <h3 class="mod-title">Animated Gradient Border</h3>
+            <p class="mod-desc">Rotating 360° neon beam borders on obsidian cards engineered with CSS @property --angle.</p>
+            <div class="mod-tags">
+              <span class="tag">@property</span>
+              <span class="tag">conic-gradient</span>
+            </div>
+          </a>
+
+        </div>
       </section>
 
-      <section class="progress-card">
-        <h2>📈 Progress</h2>
-
-        <p><strong>Completed:</strong> 37 / 37 modules</p>
-
-        <progress value="37" max="37"></progress>
-      </section>
-
-      <footer>
-        <p>Learn → Combine → Build → Master Modern CSS</p>
-      </footer>
     </main>
-  </body>
+
+    <!-- Empty State for Search -->
+    <div class="empty-state" id="empty-state" hidden>
+      <div class="empty-icon">🔍</div>
+      <h3>No modules match your query</h3>
+      <p>Try searching for a number (<code>08</code>), feature (<code>grid</code>, <code>clamp</code>), or keyword (<code>oklch</code>).</p>
+      <button class="clear-search-btn" id="clear-search-btn">Clear Search</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="page-footer">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <strong>CSS Lab</strong>
+          <span>A practical reference and modern interface laboratory.</span>
+        </div>
+        <div class="footer-links">
+          <a href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a>
+          <a href="https://caniuse.com" target="_blank" rel="noopener noreferrer">Can I Use</a>
+          <a href="https://www.w3.org/Style/CSS/" target="_blank" rel="noopener noreferrer">W3C Specs</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Built with 100% Declarative CSS · Zero Framework Dependencies</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Client-side Portal Drill-down & Fast Search Script -->
+  <script>
+    const searchInput = document.getElementById('search-input');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const phasePortals = document.querySelectorAll('.phase-portal');
+    const phaseGroups = document.querySelectorAll('.phase-group');
+    const emptyState = document.getElementById('empty-state');
+    const clearBtn = document.getElementById('clear-search-btn');
+    const modulesContainer = document.getElementById('modules-container');
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+
+    function filterModules() {
+      let visibleCount = 0;
+
+      phaseGroups.forEach(group => {
+        const groupPhase = group.dataset.phase;
+        const matchesPhase = (activeFilter === 'all' || activeFilter === groupPhase);
+        let groupHasVisibleCards = false;
+
+        const cards = group.querySelectorAll('.module-card');
+        cards.forEach(card => {
+          const title = (card.dataset.title || '').toLowerCase();
+          const tags = (card.dataset.tags || '').toLowerCase();
+          const text = card.textContent.toLowerCase();
+          const matchesSearch = !searchQuery || title.includes(searchQuery) || tags.includes(searchQuery) || text.includes(searchQuery);
+
+          if (matchesPhase && matchesSearch) {
+            card.style.display = 'flex';
+            groupHasVisibleCards = true;
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        group.style.display = groupHasVisibleCards ? 'flex' : 'none';
+      });
+
+      emptyState.hidden = (visibleCount > 0);
+    }
+
+    // Portal Click -> Drill down to that phase with smooth scroll
+    phasePortals.forEach(portal => {
+      portal.addEventListener('click', () => {
+        const targetPhase = portal.dataset.targetPhase;
+        activeFilter = targetPhase;
+        
+        // Update filter tabs UI
+        filterButtons.forEach(b => {
+          const isMatch = b.dataset.filter === targetPhase;
+          b.classList.toggle('active', isMatch);
+          b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+
+        filterModules();
+
+        // Smoothly scroll down to the targeted phase section
+        const targetSection = document.getElementById(targetPhase);
+        if (targetSection) {
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      portal.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          portal.click();
+        }
+      });
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      filterModules();
+    });
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        activeFilter = btn.dataset.filter;
+        filterModules();
+      });
+    });
+
+    clearBtn.addEventListener('click', () => {
+      searchInput.value = '';
+      searchQuery = '';
+      activeFilter = 'all';
+      filterButtons.forEach(b => {
+        b.classList.toggle('active', b.dataset.filter === 'all');
+        b.setAttribute('aria-selected', b.dataset.filter === 'all' ? 'true' : 'false');
+      });
+      filterModules();
+      searchInput.focus();
+    });
+
+    // Keyboard shortcut "/" or "Cmd+K" to focus search
+    window.addEventListener('keydown', (e) => {
+      if ((e.key === '/' || (e.key === 'k' && (e.metaKey || e.ctrlKey))) && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+        searchInput.select();
+      } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.blur();
+      }
+    });
+  </script>
+
+</body>
 </html>

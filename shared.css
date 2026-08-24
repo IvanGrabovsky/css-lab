@@ -1,109 +1,432 @@
 /* =========================
    SHARED — CSS Lab
    Imported by all modules
-========================= */
+   ========================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 /* =========================
-   BACK LINK
-========================= */
+   TOP STICKY MODULE HEADER
+   ========================= */
 
-.back-link {
-  text-align: center;
-  padding: 1.5rem 1rem 0.5rem;
+.lab-drawer-state {
+  display: none;
 }
 
-.back-link a {
-  color: inherit;
-  opacity: 0.6;
+.lab-module-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(6, 9, 17, 0.82);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   text-decoration: none;
-  font-weight: 500;
-  font-size: 0.875rem;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.95rem;
   transition: opacity 0.2s ease;
 }
 
-.back-link a:hover {
+.header-brand:hover {
+  opacity: 0.85;
+}
+
+.brand-logo-mini {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #6366f1, #06b6d4);
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-size: 0.85rem;
+}
+
+.header-sep {
+  color: rgba(255, 255, 255, 0.2);
+  font-size: 0.85rem;
+}
+
+.header-module-crumb {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #94a3b8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.header-nav-btn {
+  text-decoration: none;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+}
+
+.header-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.header-nav-btn.drawer-btn {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.35);
+  color: #a5b4fc;
+}
+
+.header-nav-btn.drawer-btn:hover {
+  background: rgba(99, 102, 241, 0.25);
+  color: #ffffff;
+}
+
+.drawer-pill {
+  font-size: 0.7rem;
+  font-family: var(--font-mono, monospace);
+  background: #6366f1;
+  color: #ffffff;
+  padding: 0.1rem 0.4rem;
+  border-radius: 9999px;
+}
+
+/* =========================
+   SLIDE-OUT MODULE DRAWER
+   ========================= */
+
+.lab-drawer-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 7, 18, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 200;
+}
+
+/* Lock background scrolling when drawer is open */
+html:has(.lab-drawer-state:checked),
+body:has(.lab-drawer-state:checked) {
+  overflow: hidden !important;
+  touch-action: none;
+}
+
+body:has(.lab-drawer-state:checked) .lab-drawer-scrim {
   opacity: 1;
+  pointer-events: auto;
+}
+
+.lab-drawer-menu {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: min(420px, 92vw);
+  background: #0b0f19;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: -20px 0 50px rgba(0, 0, 0, 0.85);
+  transform: translateX(100%);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  z-index: 210;
+  display: flex;
+  flex-direction: column;
+  overscroll-behavior: contain;
+}
+
+body:has(.lab-drawer-state:checked) .lab-drawer-menu {
+  transform: translateX(0);
+}
+
+.drawer-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-header h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.drawer-close-btn {
+  font-size: 1.25rem;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  transition: color 0.2s ease;
+}
+
+.drawer-close-btn:hover {
+  color: #ffffff;
+}
+
+.drawer-content {
+  flex-grow: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  scrollbar-width: thin;
+}
+
+.drawer-phase-title {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #64748b;
+  margin-bottom: 0.6rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.drawer-module-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.drawer-mod-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.65rem;
+  text-decoration: none;
+  color: #cbd5e1;
+  font-size: 0.85rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.drawer-mod-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.12);
+  transform: translateX(3px);
+}
+
+.drawer-mod-item.active {
+  background: rgba(99, 102, 241, 0.18);
+  color: #a5b4fc;
+  border-color: rgba(99, 102, 241, 0.4);
+  font-weight: 700;
+}
+
+.drawer-mod-num {
+  font-family: var(--font-mono, monospace);
+  font-size: 0.75rem;
+  color: #06b6d4;
+  margin-right: 0.5rem;
 }
 
 /* =========================
    MODULE NAV (Prev / All / Next)
-========================= */
+   ========================= */
 
 .module-nav {
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
-  gap: 1.5rem;
-  padding: 1.5rem 1rem 2rem;
+  gap: 1rem;
+  padding: 2.5rem 1rem 2rem;
   flex-wrap: wrap;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  margin-top: 1.5rem;
 }
 
 .module-nav a {
   color: inherit;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 0.875rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid currentColor;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 9999px;
-  opacity: 0.5;
-  transition: opacity 0.2s ease, background-color 0.2s ease;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.2s ease;
 }
 
 .module-nav a:hover {
-  opacity: 1;
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px);
 }
 
 .module-nav a.all-modules {
   font-size: 0.75rem;
-  opacity: 0.4;
-  border-color: transparent;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  border-color: rgba(255, 255, 255, 0.1);
 }
 
 .module-nav a.all-modules:hover {
-  opacity: 0.8;
-  background-color: transparent;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* =========================
+   COMMON PITFALLS & GOTCHAS
+   ========================= */
+
+.pitfalls-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.pitfalls-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  text-align: center;
+}
+
+.pitfalls-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+}
+
+.pitfalls-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.pitfalls-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.pitfall-card {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.pitfall-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.15);
+}
+
+.pitfall-icon {
+  font-size: 1.5rem;
+}
+
+.pitfall-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fbbf24;
+}
+
+.pitfall-card p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #cbd5e1;
+  flex-grow: 1;
+}
+
+.pitfall-code {
+  margin-top: 0.4rem;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.5rem;
+  padding: 0.4rem 0.65rem;
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 0.8rem;
+  color: #f87171;
 }
 
 /* =========================
    DESIGN TOKENS (Variables)
-========================= */
+   ========================= */
 
 :root {
-  /* Base Colors (Dark Theme Default) */
   --bg-color: #0f172a;
   --surface-color: #1e293b;
   --border-color: rgba(255, 255, 255, 0.1);
   --text-main: #f8fafc;
   --text-muted: #94a3b8;
   
-  /* Brand/Accent Colors */
   --primary: #6366f1;
   --primary-hover: #4f46e5;
   --accent: #ec4899;
   
-  /* Semantic Colors */
-  --success: #10b981;
-  --danger: #ef4444;
-  --danger-hover: #dc2626;
-
-  /* Typography */
   --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-
-  /* Radii */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
-
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }

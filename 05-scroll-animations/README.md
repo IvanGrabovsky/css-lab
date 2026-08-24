@@ -1,54 +1,53 @@
-# Scroll Animations
+# 05 — Scroll Animations
 
-## 🧠 What is it?
-
-Scroll-driven Animations allow CSS animations to be controlled by the scroll position.
-
-Instead of running over time, the animation progresses as the user scrolls.
+> Hardware-accelerated animations linked directly to scroll progress via `animation-timeline: scroll()` and `view()` — zero JavaScript.
 
 ---
 
-## 🧩 Syntax
+## 🎯 Overview
+
+CSS Scroll-Driven Animations link keyframe progression to the scroll distance of a container (`scroll()`) or the intersection visibility of an element within the viewport (`view()`).
+
+---
+
+## 💡 How It Works
+
+- **Scroll Timeline (`scroll()`)**: Tracks the scrollbar offset from 0% to 100% of the scroll container (ideal for top reading progress bars).
+- **View Timeline (`view()`)**: Tracks when an element enters and exits the viewport (ideal for reveal-on-scroll cards).
+- **Animation Range (`animation-range`)**: Fine-tunes start and end points using `entry`, `exit`, `cover`, and `contain` keywords.
+
+---
+
+## ⚠️ Common Pitfalls & Gotchas (Поширені підводні камені)
+
+1. **The `overflow: hidden` Parent Isolation**:
+   - `animation-timeline: scroll(nearest)` searches up the DOM tree for the nearest scroll container. If an intermediate parent has `overflow: hidden` or `overflow: clip`, the scroll timeline gets trapped on a non-scrolling ancestor and fails to trigger!
+2. **Missing `animation-fill-mode: both`**:
+   - In standard time-based animations, elements revert when finished. For scroll animations, always ensure `animation-fill-mode: both` (or use the animation shorthand) so elements stay in their final transformed state after scrolling past.
+3. **Browser Compatibility Check (`@supports`)**:
+   - `animation-timeline: scroll()` is fully supported in Chrome/Edge 115+, but currently experimental or behind flags in Safari and Firefox. Always provide graceful non-animated or standard layout fallbacks inside `@supports not (animation-timeline: scroll())`.
+
+---
+
+## 💻 Syntax Reference
 
 ```css
-animation-timeline: scroll();
+/* Reading Progress Bar */
+.progress-bar {
+  animation: progress-grow linear;
+  animation-timeline: scroll();
+}
+
+/* Card Reveal on Scroll */
+.feature-card {
+  animation: card-reveal ease-out both;
+  animation-timeline: view();
+  animation-range: entry 20% cover 40%;
+}
 ```
 
 ---
 
-## 💡 Example
+## 🌐 Browser Support
 
-An element fades in and moves upward while the page scrolls.
-
----
-
-## 📖 Explanation
-
-Traditional animations are based on time.
-
-Scroll animations are based on scroll progress.
-
-This enables smooth, interactive experiences without JavaScript.
-
----
-
-## 🚀 Use Cases
-
-- Reading progress indicators
-- Reveal-on-scroll effects
-- Interactive storytelling
-- Product landing pages
-- Portfolio websites
-
----
-
-## 📚 Official Documentation
-
-MDN:
-https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations
-
----
-
-## 🎯 Key Takeaway
-
-Scroll position becomes the animation timeline.
+- `animation-timeline`: ✅ 86%+ (Chrome 115+, Edge 115+, Safari TP)

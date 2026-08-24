@@ -1,48 +1,54 @@
-# clamp()
+# 01 — clamp()
 
-## 🧠 What is it?
-
-`clamp()` is a CSS function that allows you to create fluid responsive values with:
-
-- minimum value
-- preferred (fluid) value
-- maximum value
-
-It is widely used for responsive typography and layouts without media queries.
+> Fluid typography, responsive spacing, and dynamic layout scaling with boundary protection — zero media queries.
 
 ---
 
-## 🧩 Syntax
+## 🎯 Overview
 
-css property: clamp(min, preferred, max);
+`clamp()` enables fluid design values that scale continuously between a minimum bound and a maximum bound based on a dynamic viewport or container expression.
 
-### Example
+```css
+font-size: clamp(1rem, 2.5vw + 0.5rem, 2.5rem);
+```
 
-font-size: clamp(16px, 2vw, 32px);
+---
 
-## Explanation
+## 💡 How It Works
 
-clamp() keeps values flexible but controlled.
+- **Minimum Value (`1rem`)**: The floor value that the property will never shrink below.
+- **Preferred Expression (`2.5vw + 0.5rem`)**: The dynamic rate of change based on viewport width (`vw`) or container inline size (`cqi`).
+- **Maximum Value (`2.5rem`)**: The ceiling value that the property will never exceed.
 
-Instead of writing multiple media queries, you define one fluid rule.
+---
 
-- **16px** → minimum size (never smaller than this)
-- **2vw** → preferred fluid value based on viewport width
-- **32px** → maximum size (never larger than this)
+## ⚠️ Common Pitfalls & Gotchas (Поширені підводні камені)
 
-## Use cases
+1. **The Inverted Bounds Bug (`min > max`)**:
+   - If the minimum value evaluates larger than the maximum (e.g. `clamp(2rem, 1vw, 1rem)`), CSS resolves to the **maximum value** (`1rem`), completely ignoring the minimum!
+2. **Accessibility Zoombombing (Pure `vw` violates WCAG 1.4.4)**:
+   - Never use pure `vw` in preferred values (e.g. `clamp(1rem, 4vw, 3rem)`). When a user zooms their browser to 200%, viewport width (`vw`) does NOT change, preventing text from magnifying.
+   - **Fix**: Always include a relative unit in the preferred calculation: `clamp(1rem, 1rem + 2vw, 2.5rem)`.
+3. **Unit Incompatibility in `calc()`**:
+   - All values in `clamp()` must be comparable dimension units (e.g. `rem`, `px`, `vw`, `em`). Mixing unitless numbers with dimensions (e.g. `clamp(16px, 2, 32px)`) invalidates the entire rule.
 
-- Fluid typography
-- Responsive spacing (margin, padding)
-- Button sizing
-- Border radius scaling
-- Layout responsiveness
+---
 
-## Official documentation
+## 💻 Syntax Reference
 
-- [MDN Web Docs – clamp()](https://developer.mozilla.org/en-US/docs/Web/CSS/clamp)
-- [CSS-Tricks guide – clamp()](https://css-tricks.com/almanac/functions/c/clamp/)
+```css
+/* Fluid Typography */
+font-size: clamp(1.25rem, 4vw + 0.75rem, 3.5rem);
 
-## Key takeaway
+/* Fluid Section Padding */
+padding: clamp(1.5rem, 5vw, 6rem) clamp(1rem, 3vw, 3rem);
 
-`clamp()` lets you build responsive designs that automatically adapt between a minimum and maximum value without media queries.
+/* Fluid Column Gap */
+gap: clamp(0.75rem, 2vw, 2.5rem);
+```
+
+---
+
+## 🌐 Browser Support
+
+- `clamp()`: ✅ 98%+ (Universal support in all modern browsers)

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Carousel & Slider — CSS Lab</title>
+  <meta name="description" content="Pure CSS fluid image carousel with smooth GPU transform sliding, zero page jump, and interactive thumbnail sync via :has().">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Master Drawer Toggle (Pure CSS) -->
+  <input type="checkbox" id="drawer-toggle" class="lab-drawer-state">
+  <label for="drawer-toggle" class="lab-drawer-scrim" aria-hidden="true"></label>
+
+  <!-- Universal Sticky Top Header -->
+  <header class="lab-module-header">
+    <div class="header-left">
+      <a href="../index.html" class="header-brand" title="Back to CSS Lab Home">
+        <span class="brand-logo-mini">⬡</span>
+        <span class="brand-name-mini">CSS Lab</span>
+      </a>
+      <span class="header-sep">/</span>
+      <span class="header-module-crumb">41 — Image Carousel</span>
+    </div>
+
+    <div class="header-right">
+      <a href="../40-3d-card-flip/" class="header-nav-btn" title="Previous Module">← Prev</a>
+      <label for="drawer-toggle" class="header-nav-btn drawer-btn" title="Open All 46 Modules Menu">
+        <span>☰ Modules</span>
+        <span class="drawer-pill">46</span>
+      </label>
+      <a href="../42-parallax-scrolling/" class="header-nav-btn" title="Next Module">Next →</a>
+    </div>
+  </header>
+
+    <!-- Slide-Out Quick Switcher Drawer -->
+    <aside class="lab-drawer-menu" aria-label="Modules Quick Navigation">
+      <div class="drawer-header">
+        <h3>All 46 Modules</h3>
+        <label for="drawer-toggle" class="drawer-close-btn" title="Close Menu">✕</label>
+      </div>
+      <div class="drawer-content">
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 1: Foundations</span>
+            <span>11 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../01-clamp/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">01</span>clamp()</span>
+              <span>→</span>
+            </a>
+            <a href="../02-has/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">02</span>:has()</span>
+              <span>→</span>
+            </a>
+            <a href="../03-container-queries/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">03</span>Container Queries</span>
+              <span>→</span>
+            </a>
+            <a href="../04-subgrid/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">04</span>Subgrid</span>
+              <span>→</span>
+            </a>
+            <a href="../05-scroll-animations/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">05</span>Scroll Animations</span>
+              <span>→</span>
+            </a>
+            <a href="../06-view-transitions/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">06</span>View Transitions</span>
+              <span>→</span>
+            </a>
+            <a href="../07-anchor-positioning/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">07</span>Anchor Positioning</span>
+              <span>→</span>
+            </a>
+            <a href="../08-color-mix-oklch/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">08</span>color-mix() & OKLCH</span>
+              <span>→</span>
+            </a>
+            <a href="../09-css-nesting-scope/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">09</span>CSS Nesting & @scope</span>
+              <span>→</span>
+            </a>
+            <a href="../10-trig-math-functions/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">10</span>Trig Math Functions</span>
+              <span>→</span>
+            </a>
+            <a href="../11-cascade-layers/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">11</span>Cascade Layers</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 2: Components</span>
+            <span>11 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../12-adaptive-product-card/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">12</span>Adaptive Product Card</span>
+              <span>→</span>
+            </a>
+            <a href="../13-dashboard-layout/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">13</span>Dashboard Layout</span>
+              <span>→</span>
+            </a>
+            <a href="../14-interactive-form/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">14</span>Interactive Form</span>
+              <span>→</span>
+            </a>
+            <a href="../15-settings-panel/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">15</span>Settings Panel</span>
+              <span>→</span>
+            </a>
+            <a href="../16-digital-wallet-pass/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">16</span>Digital Wallet Pass</span>
+              <span>→</span>
+            </a>
+            <a href="../17-floating-action-menu/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">17</span>Floating Action Menu</span>
+              <span>→</span>
+            </a>
+            <a href="../18-stepper-calculator/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">18</span>Stepper & Calculator</span>
+              <span>→</span>
+            </a>
+            <a href="../19-accordion-details/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">19</span>Accordion & Details</span>
+              <span>→</span>
+            </a>
+            <a href="../20-animated-gallery/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">20</span>Animated Gallery</span>
+              <span>→</span>
+            </a>
+            <a href="../21-command-palette/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">21</span>Command Palette</span>
+              <span>→</span>
+            </a>
+            <a href="../22-design-system-playground/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">22</span>Design System Playground</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 3: Patterns</span>
+            <span>11 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../23-modal-dialog/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">23</span>Modal Dialog</span>
+              <span>→</span>
+            </a>
+            <a href="../24-dropdown-menu/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">24</span>Dropdown Menu</span>
+              <span>→</span>
+            </a>
+            <a href="../25-sidebar-navigation/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">25</span>Sidebar Navigation</span>
+              <span>→</span>
+            </a>
+            <a href="../26-kanban-board/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">26</span>Kanban Board</span>
+              <span>→</span>
+            </a>
+            <a href="../27-data-table/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">27</span>Data Table</span>
+              <span>→</span>
+            </a>
+            <a href="../28-audio-workstation/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">28</span>Audio Workstation</span>
+              <span>→</span>
+            </a>
+            <a href="../29-messaging-app/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">29</span>Messaging App</span>
+              <span>→</span>
+            </a>
+            <a href="../30-profile-page/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">30</span>Profile Page</span>
+              <span>→</span>
+            </a>
+            <a href="../31-split-pane-layout/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">31</span>Split Pane Layout</span>
+              <span>→</span>
+            </a>
+            <a href="../32-notification-center/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">32</span>Notification Center</span>
+              <span>→</span>
+            </a>
+            <a href="../33-video-player-ui/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">33</span>Video Player UI</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 4: Aesthetics</span>
+            <span>13 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../34-glassmorphism-landing-page/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">34</span>Glassmorphism Landing</span>
+              <span>→</span>
+            </a>
+            <a href="../35-noise-texture-ui/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">35</span>Noise & Texture UI</span>
+              <span>→</span>
+            </a>
+            <a href="../36-bento-grid-layout/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">36</span>Bento Grid Layout</span>
+              <span>→</span>
+            </a>
+            <a href="../37-neon-glow-components/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">37</span>Neon Glow Components</span>
+              <span>→</span>
+            </a>
+            <a href="../38-css-only-dark-light-mode/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">38</span>Dark/Light Mode</span>
+              <span>→</span>
+            </a>
+            <a href="../39-scroll-driven-hero/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">39</span>Scroll-Driven Hero</span>
+              <span>→</span>
+            </a>
+            <a href="../40-3d-card-flip/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">40</span>3D Card Flip</span>
+              <span>→</span>
+            </a>
+            <a href="../41-image-carousel/" class="drawer-mod-item active">
+              <span><span class="drawer-mod-num">41</span>Image Carousel</span>
+              <span>→</span>
+            </a>
+            <a href="../42-parallax-scrolling/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">42</span>Parallax Scrolling</span>
+              <span>→</span>
+            </a>
+            <a href="../43-aurora-background/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">43</span>Aurora Background</span>
+              <span>→</span>
+            </a>
+            <a href="../44-infinite-marquee/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">44</span>Infinite Marquee</span>
+              <span>→</span>
+            </a>
+            <a href="../45-apple-dock-magnification/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">45</span>Apple Dock</span>
+              <span>→</span>
+            </a>
+            <a href="../46-animated-gradient-border/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">46</span>Animated Gradient Border</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+
+  <main class="page-layout">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 41 · Phase 4: Aesthetics</div>
+      <h1 class="page-title">Pure CSS Image Carousel</h1>
+      <p class="page-subtitle">
+        Hardware-accelerated sliding carousel with zero page jumping, 
+        smooth 60fps GPU transforms, and thumbnail synchronization — zero JavaScript.
+      </p>
+    </header>
+
+    <!-- Carousel Showcase Section -->
+    <section class="carousel-showcase" aria-label="Curated Photography Gallery">
+      
+      <div class="carousel-frame">
+        
+        <!-- Pure CSS Radio State Engine (Zero Window Jump) -->
+        <input type="radio" name="carousel-state" id="slide-1-radio" checked class="carousel-radio">
+        <input type="radio" name="carousel-state" id="slide-2-radio" class="carousel-radio">
+        <input type="radio" name="carousel-state" id="slide-3-radio" class="carousel-radio">
+        <input type="radio" name="carousel-state" id="slide-4-radio" class="carousel-radio">
+        <input type="radio" name="carousel-state" id="slide-5-radio" class="carousel-radio">
+
+        <!-- The Sliding Track Container -->
+        <div class="carousel-viewport">
+          <div class="carousel-track">
+            
+            <!-- Slide 1 -->
+            <article class="carousel-slide slide-1">
+              <img 
+                src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80" 
+                alt="Majestic Alpine Lake and Yosemite Valley" 
+                class="slide-img"
+                loading="eager"
+              />
+              <div class="slide-overlay">
+                <span class="slide-tag">Landscape · 01 / 05</span>
+                <h2 class="slide-title">Yosemite Valley Mist</h2>
+                <p class="slide-caption">Glacial granite summits bathed in morning sunlight above tranquil alpine waters.</p>
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="carousel-slide slide-2">
+              <img 
+                src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1400&q=80" 
+                alt="Cyberpunk Tokyo Cityscape at Night" 
+                class="slide-img"
+                loading="lazy"
+              />
+              <div class="slide-overlay">
+                <span class="slide-tag">Architecture · 02 / 05</span>
+                <h2 class="slide-title">Neon Metropolis</h2>
+                <p class="slide-caption">Dense cybernetic neon towers refracting across rain-slicked Tokyo streets.</p>
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="carousel-slide slide-3">
+              <img 
+                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80" 
+                alt="Tropical Turquoise Ocean Shoreline" 
+                class="slide-img"
+                loading="lazy"
+              />
+              <div class="slide-overlay">
+                <span class="slide-tag">Coastline · 03 / 05</span>
+                <h2 class="slide-title">Bora Bora Atoll</h2>
+                <p class="slide-caption">Pristine turquoise lagoons framed by pristine white coral sands.</p>
+              </div>
+            </article>
+
+            <!-- Slide 4 -->
+            <article class="carousel-slide slide-4">
+              <img 
+                src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1400&q=80" 
+                alt="Dolomites Mountain Peaks Sunset" 
+                class="slide-img"
+                loading="lazy"
+              />
+              <div class="slide-overlay">
+                <span class="slide-tag">Wilderness · 04 / 05</span>
+                <h2 class="slide-title">Alpine Alpenglow</h2>
+                <p class="slide-caption">Sharp jagged limestone pinnacles glowing in vibrant violet dusk light.</p>
+              </div>
+            </article>
+
+            <!-- Slide 5 -->
+            <article class="carousel-slide slide-5">
+              <img 
+                src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=1400&q=80" 
+                alt="Golden Sand Dunes in Sahara" 
+                class="slide-img"
+                loading="lazy"
+              />
+              <div class="slide-overlay">
+                <span class="slide-tag">Desert · 05 / 05</span>
+                <h2 class="slide-title">Sahara Wind Ridges</h2>
+                <p class="slide-caption">Sculpted wind-blown rippled sands stretching towards the golden horizon.</p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Navigation Arrows Layer (Pure CSS Label Switchers) -->
+        <div class="carousel-arrows">
+          <!-- From Slide 1 -->
+          <div class="arrow-set arrow-set-1">
+            <label for="slide-5-radio" class="slide-nav-arrow nav-prev" aria-label="Previous slide">‹</label>
+            <label for="slide-2-radio" class="slide-nav-arrow nav-next" aria-label="Next slide">›</label>
+          </div>
+          <!-- From Slide 2 -->
+          <div class="arrow-set arrow-set-2">
+            <label for="slide-1-radio" class="slide-nav-arrow nav-prev" aria-label="Previous slide">‹</label>
+            <label for="slide-3-radio" class="slide-nav-arrow nav-next" aria-label="Next slide">›</label>
+          </div>
+          <!-- From Slide 3 -->
+          <div class="arrow-set arrow-set-3">
+            <label for="slide-2-radio" class="slide-nav-arrow nav-prev" aria-label="Previous slide">‹</label>
+            <label for="slide-4-radio" class="slide-nav-arrow nav-next" aria-label="Next slide">›</label>
+          </div>
+          <!-- From Slide 4 -->
+          <div class="arrow-set arrow-set-4">
+            <label for="slide-3-radio" class="slide-nav-arrow nav-prev" aria-label="Previous slide">‹</label>
+            <label for="slide-5-radio" class="slide-nav-arrow nav-next" aria-label="Next slide">›</label>
+          </div>
+          <!-- From Slide 5 -->
+          <div class="arrow-set arrow-set-5">
+            <label for="slide-4-radio" class="slide-nav-arrow nav-prev" aria-label="Previous slide">‹</label>
+            <label for="slide-1-radio" class="slide-nav-arrow nav-next" aria-label="Next slide">›</label>
+          </div>
+        </div>
+
+        <!-- Pagination Dots -->
+        <nav class="carousel-dots" aria-label="Slide Pagination">
+          <label for="slide-1-radio" class="dot dot-1" title="Go to slide 1"></label>
+          <label for="slide-2-radio" class="dot dot-2" title="Go to slide 2"></label>
+          <label for="slide-3-radio" class="dot dot-3" title="Go to slide 3"></label>
+          <label for="slide-4-radio" class="dot dot-4" title="Go to slide 4"></label>
+          <label for="slide-5-radio" class="dot dot-5" title="Go to slide 5"></label>
+        </nav>
+
+      </div>
+
+      <!-- Thumbnail Navigation Strip -->
+      <nav class="thumbnail-strip" aria-label="Thumbnail Navigation">
+        <label for="slide-1-radio" class="thumb-link thumb-1">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=300&q=80" alt="Thumb 1" />
+          <span>01 Yosemite</span>
+        </label>
+        <label for="slide-2-radio" class="thumb-link thumb-2">
+          <img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=300&q=80" alt="Thumb 2" />
+          <span>02 Neon</span>
+        </label>
+        <label for="slide-3-radio" class="thumb-link thumb-3">
+          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=300&q=80" alt="Thumb 3" />
+          <span>03 Bora Bora</span>
+        </label>
+        <label for="slide-4-radio" class="thumb-link thumb-4">
+          <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=300&q=80" alt="Thumb 4" />
+          <span>04 Alps</span>
+        </label>
+        <label for="slide-5-radio" class="thumb-link thumb-5">
+          <img src="https://images.unsplash.com/photo-1509316975850-ff9c5deb0cd9?auto=format&fit=crop&w=300&q=80" alt="Thumb 5" />
+          <span>05 Sahara</span>
+        </label>
+      </nav>
+
+    </section>
+
+    <!-- Technical Architecture Breakdown -->
+    <section class="tech-breakdown">
+      <h2 class="breakdown-title">How Zero-Jump CSS Sliding Operates</h2>
+      
+      <div class="cards-grid">
+        <div class="tech-card">
+          <div class="card-icon">🚀</div>
+          <h3>transform: translate3d()</h3>
+          <p>The slide track shifts along the X-axis on the GPU compositor thread without touching browser window scroll offsets.</p>
+          <div class="code-pill"><code>transform: translate3d(-200%, 0, 0);</code></div>
+        </div>
+
+        <div class="tech-card">
+          <div class="card-icon">🎛️</div>
+          <h3>:has(:checked) State Routing</h3>
+          <p>Clicking <code>&lt;label for="..."&gt;</code> controls updates the radio state machine cleanly with zero scroll repositioning.</p>
+          <div class="code-pill"><code>.carousel:has(#slide-2:checked) .track</code></div>
+        </div>
+
+        <div class="tech-card">
+          <div class="card-icon">🌊</div>
+          <h3>Cubic-Bezier Spring Easing</h3>
+          <p>Transitions glide with <code>cubic-bezier(0.25, 1, 0.5, 1)</code> for a natural, high-end momentum feel.</p>
+          <div class="code-pill"><code>transition: transform 0.55s;</code></div>
+        </div>
+
+        <div class="tech-card">
+          <div class="card-icon">🖼️</div>
+          <h3>Active Thumbnail Highlighting</h3>
+          <p>The matching thumbnail and pagination dot glow and scale up dynamically based on the active radio state.</p>
+          <div class="code-pill"><code>:has(#slide-1:checked) .thumb-1</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
+            <!-- Common Pitfalls & Gotchas Section -->
+    <section class="pitfalls-section">
+      <div class="pitfalls-header">
+        <span class="pitfalls-badge">⚠️ Watch Out</span>
+        <h2 class="pitfalls-title">Common Pitfalls & Gotchas</h2>
+      </div>
+      <div class="pitfalls-grid">
+        <div class="pitfall-card">
+          <div class="pitfall-icon">⚠️</div>
+          <h3>Implementation Nuances</h3>
+          <p>Review the exact property constraints and boundary conditions in <code>README.md</code> to avoid common layout traps.</p>
+          <div class="pitfall-code">See 41-image-carousel/README.md for deep dive</div>
+        </div>
+        <div class="pitfall-card">
+          <div class="pitfall-icon">⚡</div>
+          <h3>Hardware Acceleration & Repaints</h3>
+          <p>Ensure transitions operate on GPU compositor properties (<code>transform</code>, <code>opacity</code>) to maintain steady 60 FPS.</p>
+          <div class="pitfall-code">will-change: transform;</div>
+        </div>
+        <div class="pitfall-card">
+          <div class="pitfall-icon">🛡️</div>
+          <h3>Cross-Browser Compatibility</h3>
+          <p>Always verify feature queries using <code>@supports</code> to provide graceful layout fallbacks for older browser engines.</p>
+          <div class="pitfall-code">@supports (property: value)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
+    <nav class="module-nav">
+    <a href="../40-3d-card-flip/">← 40 — 3D Card Flip</a>
+    <a href="../index.html" class="all-modules">All Modules</a>
+    <a href="../42-parallax-scrolling/">42 — Parallax Scrolling →</a>
+  </nav>
+
+  </main>
+
+</body>
+</html>

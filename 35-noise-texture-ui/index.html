@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noise & Texture UI — CSS Lab</title>
+  <meta name="description" content="Grain overlays, SVG feTurbulence noise filter, and CSS mask techniques for modern textured UI.">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Master Drawer Toggle (Pure CSS) -->
+  <input type="checkbox" id="drawer-toggle" class="lab-drawer-state">
+  <label for="drawer-toggle" class="lab-drawer-scrim" aria-hidden="true"></label>
+
+  <!-- Universal Sticky Top Header -->
+  <header class="lab-module-header">
+    <div class="header-left">
+      <a href="../index.html" class="header-brand" title="Back to CSS Lab Home">
+        <span class="brand-logo-mini">⬡</span>
+        <span class="brand-name-mini">CSS Lab</span>
+      </a>
+      <span class="header-sep">/</span>
+      <span class="header-module-crumb">35 — Noise & Texture UI</span>
+    </div>
+
+    <div class="header-right">
+      <a href="../34-glassmorphism-landing-page/" class="header-nav-btn" title="Previous Module">← Prev</a>
+      <label for="drawer-toggle" class="header-nav-btn drawer-btn" title="Open All 46 Modules Menu">
+        <span>☰ Modules</span>
+        <span class="drawer-pill">46</span>
+      </label>
+      <a href="../36-bento-grid-layout/" class="header-nav-btn" title="Next Module">Next →</a>
+    </div>
+  </header>
+
+    <!-- Slide-Out Quick Switcher Drawer -->
+    <aside class="lab-drawer-menu" aria-label="Modules Quick Navigation">
+      <div class="drawer-header">
+        <h3>All 46 Modules</h3>
+        <label for="drawer-toggle" class="drawer-close-btn" title="Close Menu">✕</label>
+      </div>
+      <div class="drawer-content">
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 1: Foundations</span>
+            <span>11 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../01-clamp/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">01</span>clamp()</span>
+              <span>→</span>
+            </a>
+            <a href="../02-has/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">02</span>:has()</span>
+              <span>→</span>
+            </a>
+            <a href="../03-container-queries/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">03</span>Container Queries</span>
+              <span>→</span>
+            </a>
+            <a href="../04-subgrid/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">04</span>Subgrid</span>
+              <span>→</span>
+            </a>
+            <a href="../05-scroll-animations/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">05</span>Scroll Animations</span>
+              <span>→</span>
+            </a>
+            <a href="../06-view-transitions/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">06</span>View Transitions</span>
+              <span>→</span>
+            </a>
+            <a href="../07-anchor-positioning/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">07</span>Anchor Positioning</span>
+              <span>→</span>
+            </a>
+            <a href="../08-color-mix-oklch/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">08</span>color-mix() & OKLCH</span>
+              <span>→</span>
+            </a>
+            <a href="../09-css-nesting-scope/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">09</span>CSS Nesting & @scope</span>
+              <span>→</span>
+            </a>
+            <a href="../10-trig-math-functions/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">10</span>Trig Math Functions</span>
+              <span>→</span>
+            </a>
+            <a href="../11-cascade-layers/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">11</span>Cascade Layers</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 2: Components</span>
+            <span>11 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../12-adaptive-product-card/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">12</span>Adaptive Product Card</span>
+              <span>→</span>
+            </a>
+            <a href="../13-dashboard-layout/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">13</span>Dashboard Layout</span>
+              <span>→</span>
+            </a>
+            <a href="../14-interactive-form/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">14</span>Interactive Form</span>
+              <span>→</span>
+            </a>
+            <a href="../15-settings-panel/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">15</span>Settings Panel</span>
+              <span>→</span>
+            </a>
+            <a href="../16-digital-wallet-pass/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">16</span>Digital Wallet Pass</span>
+              <span>→</span>
+            </a>
+            <a href="../17-floating-action-menu/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">17</span>Floating Action Menu</span>
+              <span>→</span>
+            </a>
+            <a href="../18-stepper-calculator/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">18</span>Stepper & Calculator</span>
+              <span>→</span>
+            </a>
+            <a href="../19-accordion-details/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">19</span>Accordion & Details</span>
+              <span>→</span>
+            </a>
+            <a href="../20-animated-gallery/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">20</span>Animated Gallery</span>
+              <span>→</span>
+            </a>
+            <a href="../21-command-palette/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">21</span>Command Palette</span>
+              <span>→</span>
+            </a>
+            <a href="../22-design-system-playground/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">22</span>Design System Playground</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 3: Patterns</span>
+            <span>11 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../23-modal-dialog/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">23</span>Modal Dialog</span>
+              <span>→</span>
+            </a>
+            <a href="../24-dropdown-menu/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">24</span>Dropdown Menu</span>
+              <span>→</span>
+            </a>
+            <a href="../25-sidebar-navigation/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">25</span>Sidebar Navigation</span>
+              <span>→</span>
+            </a>
+            <a href="../26-kanban-board/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">26</span>Kanban Board</span>
+              <span>→</span>
+            </a>
+            <a href="../27-data-table/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">27</span>Data Table</span>
+              <span>→</span>
+            </a>
+            <a href="../28-audio-workstation/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">28</span>Audio Workstation</span>
+              <span>→</span>
+            </a>
+            <a href="../29-messaging-app/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">29</span>Messaging App</span>
+              <span>→</span>
+            </a>
+            <a href="../30-profile-page/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">30</span>Profile Page</span>
+              <span>→</span>
+            </a>
+            <a href="../31-split-pane-layout/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">31</span>Split Pane Layout</span>
+              <span>→</span>
+            </a>
+            <a href="../32-notification-center/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">32</span>Notification Center</span>
+              <span>→</span>
+            </a>
+            <a href="../33-video-player-ui/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">33</span>Video Player UI</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 4: Aesthetics</span>
+            <span>13 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../34-glassmorphism-landing-page/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">34</span>Glassmorphism Landing</span>
+              <span>→</span>
+            </a>
+            <a href="../35-noise-texture-ui/" class="drawer-mod-item active">
+              <span><span class="drawer-mod-num">35</span>Noise & Texture UI</span>
+              <span>→</span>
+            </a>
+            <a href="../36-bento-grid-layout/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">36</span>Bento Grid Layout</span>
+              <span>→</span>
+            </a>
+            <a href="../37-neon-glow-components/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">37</span>Neon Glow Components</span>
+              <span>→</span>
+            </a>
+            <a href="../38-css-only-dark-light-mode/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">38</span>Dark/Light Mode</span>
+              <span>→</span>
+            </a>
+            <a href="../39-scroll-driven-hero/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">39</span>Scroll-Driven Hero</span>
+              <span>→</span>
+            </a>
+            <a href="../40-3d-card-flip/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">40</span>3D Card Flip</span>
+              <span>→</span>
+            </a>
+            <a href="../41-image-carousel/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">41</span>Image Carousel</span>
+              <span>→</span>
+            </a>
+            <a href="../42-parallax-scrolling/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">42</span>Parallax Scrolling</span>
+              <span>→</span>
+            </a>
+            <a href="../43-aurora-background/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">43</span>Aurora Background</span>
+              <span>→</span>
+            </a>
+            <a href="../44-infinite-marquee/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">44</span>Infinite Marquee</span>
+              <span>→</span>
+            </a>
+            <a href="../45-apple-dock-magnification/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">45</span>Apple Dock</span>
+              <span>→</span>
+            </a>
+            <a href="../46-animated-gradient-border/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">46</span>Animated Gradient Border</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="grain-filter" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noiseOut"/>
+      <feColorMatrix type="saturate" values="0" in="noiseOut" result="grayNoise"/>
+      <feBlend in="SourceGraphic" in2="grayNoise" mode="overlay" result="blended"/>
+      <feComposite in="blended" in2="SourceGraphic" operator="in"/>
+    </filter>
+  </svg>
+
+  <div class="page">
+    <header class="page-header">
+      <div class="header-badge">Module 35 · Phase 4: Aesthetics</div>
+      <h1>Noise &amp; Texture UI</h1>
+      <p class="page-subtitle">SVG feTurbulence grain, CSS noise overlays, and textured surfaces</p>
+    </header>
+
+    <section class="demo-section">
+      <h2 class="section-title">Grain Overlay Cards</h2>
+      <p class="section-desc">Using <code>::after</code> pseudo-element with SVG noise as <code>background-image</code>.</p>
+      <div class="cards-row">
+        <div class="grain-card card-violet">
+          <span class="card-label">Violet Grain</span>
+          <p class="card-text">Subtle noise texture adds depth and breaks up flat surfaces.</p>
+          <button class="card-btn">Explore →</button>
+        </div>
+        <div class="grain-card card-teal">
+          <span class="card-label">Teal Grain</span>
+          <p class="card-text">Works great for hero sections, cards, and UI surfaces.</p>
+          <button class="card-btn">Explore →</button>
+        </div>
+        <div class="grain-card card-amber">
+          <span class="card-label">Amber Grain</span>
+          <p class="card-text">Pairs beautifully with warm gradients for a rich look.</p>
+          <button class="card-btn">Explore →</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2 class="section-title">SVG feTurbulence Filter</h2>
+      <p class="section-desc">Applied via <code>filter: url(#grain-filter)</code> — live, vector, resolution-independent.</p>
+      <div class="filter-demo">
+        <div class="filtered-box">
+          <div class="grain-filter-layer"></div>
+          <div class="filter-content">
+            <div class="filter-icon">◈</div>
+            <strong>Frosted Grain</strong>
+            <p>Combines noise with backdrop blur for a premium textured glass look.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2 class="section-title">Textured Buttons &amp; Badges</h2>
+      <p class="section-desc">Grain on interactive elements gives them a tactile, physical feel.</p>
+      <div class="buttons-row">
+        <button class="texture-btn btn-primary">Primary</button>
+        <button class="texture-btn btn-success">Success</button>
+        <button class="texture-btn btn-ghost">Ghost</button>
+        <span class="texture-badge badge-violet">Beta</span>
+        <span class="texture-badge badge-red">New</span>
+      </div>
+    </section>
+
+    <section class="demo-section">
+      <h2 class="section-title">Paper &amp; Linen Textures</h2>
+      <p class="section-desc">High-frequency noise mimics paper and fabric — purely in CSS.</p>
+      <div class="texture-grid">
+        <div class="texture-swatch swatch-paper"><span>Paper</span><code>baseFrequency: 0.9</code></div>
+        <div class="texture-swatch swatch-linen"><span>Linen</span><code>baseFrequency: 0.7 0.1</code></div>
+        <div class="texture-swatch swatch-brushed"><span>Brushed Metal</span><code>type: turbulence</code></div>
+        <div class="texture-swatch swatch-subtle"><span>Subtle Grain</span><code>opacity: 0.04</code></div>
+      </div>
+    </section>
+  </div>
+
+          <!-- Common Pitfalls & Gotchas Section -->
+    <section class="pitfalls-section">
+      <div class="pitfalls-header">
+        <span class="pitfalls-badge">⚠️ Watch Out</span>
+        <h2 class="pitfalls-title">Common Pitfalls & Gotchas</h2>
+      </div>
+      <div class="pitfalls-grid">
+        <div class="pitfall-card">
+          <div class="pitfall-icon">⚠️</div>
+          <h3>Implementation Nuances</h3>
+          <p>Review the exact property constraints and boundary conditions in <code>README.md</code> to avoid common layout traps.</p>
+          <div class="pitfall-code">See 35-noise-texture-ui/README.md for deep dive</div>
+        </div>
+        <div class="pitfall-card">
+          <div class="pitfall-icon">⚡</div>
+          <h3>Hardware Acceleration & Repaints</h3>
+          <p>Ensure transitions operate on GPU compositor properties (<code>transform</code>, <code>opacity</code>) to maintain steady 60 FPS.</p>
+          <div class="pitfall-code">will-change: transform;</div>
+        </div>
+        <div class="pitfall-card">
+          <div class="pitfall-icon">🛡️</div>
+          <h3>Cross-Browser Compatibility</h3>
+          <p>Always verify feature queries using <code>@supports</code> to provide graceful layout fallbacks for older browser engines.</p>
+          <div class="pitfall-code">@supports (property: value)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
+    <nav class="module-nav">
+    <a href="../34-glassmorphism-landing-page/">← 34 — Glassmorphism Landing</a>
+    <a href="../index.html" class="all-modules">All Modules</a>
+    <a href="../36-bento-grid-layout/">36 — Bento Grid Layout →</a>
+  </nav>
+</body>
+</html>

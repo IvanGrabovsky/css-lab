@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Stepper & Calculator — CSS Lab</title>
+  <meta name="description" content="Multi-step pricing calculator and interactive wizard interface with zero-JS state machines via CSS :has().">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Master Drawer Toggle (Pure CSS) -->
+  <input type="checkbox" id="drawer-toggle" class="lab-drawer-state">
+  <label for="drawer-toggle" class="lab-drawer-scrim" aria-hidden="true"></label>
+
+  <!-- Universal Sticky Top Header -->
+  <header class="lab-module-header">
+    <div class="header-left">
+      <a href="../index.html" class="header-brand" title="Back to CSS Lab Home">
+        <span class="brand-logo-mini">⬡</span>
+        <span class="brand-name-mini">CSS Lab</span>
+      </a>
+      <span class="header-sep">/</span>
+      <span class="header-module-crumb">18 — Stepper & Calculator</span>
+    </div>
+
+    <div class="header-right">
+      <a href="../17-floating-action-menu/" class="header-nav-btn" title="Previous Module">← Prev</a>
+      <label for="drawer-toggle" class="header-nav-btn drawer-btn" title="Open All 46 Modules Menu">
+        <span>☰ Modules</span>
+        <span class="drawer-pill">46</span>
+      </label>
+      <a href="../19-accordion-details/" class="header-nav-btn" title="Next Module">Next →</a>
+    </div>
+  </header>
+
+    <!-- Slide-Out Quick Switcher Drawer -->
+    <aside class="lab-drawer-menu" aria-label="Modules Quick Navigation">
+      <div class="drawer-header">
+        <h3>All 46 Modules</h3>
+        <label for="drawer-toggle" class="drawer-close-btn" title="Close Menu">✕</label>
+      </div>
+      <div class="drawer-content">
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 1: Foundations</span>
+            <span>11 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../01-clamp/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">01</span>clamp()</span>
+              <span>→</span>
+            </a>
+            <a href="../02-has/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">02</span>:has()</span>
+              <span>→</span>
+            </a>
+            <a href="../03-container-queries/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">03</span>Container Queries</span>
+              <span>→</span>
+            </a>
+            <a href="../04-subgrid/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">04</span>Subgrid</span>
+              <span>→</span>
+            </a>
+            <a href="../05-scroll-animations/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">05</span>Scroll Animations</span>
+              <span>→</span>
+            </a>
+            <a href="../06-view-transitions/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">06</span>View Transitions</span>
+              <span>→</span>
+            </a>
+            <a href="../07-anchor-positioning/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">07</span>Anchor Positioning</span>
+              <span>→</span>
+            </a>
+            <a href="../08-color-mix-oklch/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">08</span>color-mix() & OKLCH</span>
+              <span>→</span>
+            </a>
+            <a href="../09-css-nesting-scope/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">09</span>CSS Nesting & @scope</span>
+              <span>→</span>
+            </a>
+            <a href="../10-trig-math-functions/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">10</span>Trig Math Functions</span>
+              <span>→</span>
+            </a>
+            <a href="../11-cascade-layers/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">11</span>Cascade Layers</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 2: Components</span>
+            <span>11 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../12-adaptive-product-card/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">12</span>Adaptive Product Card</span>
+              <span>→</span>
+            </a>
+            <a href="../13-dashboard-layout/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">13</span>Dashboard Layout</span>
+              <span>→</span>
+            </a>
+            <a href="../14-interactive-form/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">14</span>Interactive Form</span>
+              <span>→</span>
+            </a>
+            <a href="../15-settings-panel/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">15</span>Settings Panel</span>
+              <span>→</span>
+            </a>
+            <a href="../16-digital-wallet-pass/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">16</span>Digital Wallet Pass</span>
+              <span>→</span>
+            </a>
+            <a href="../17-floating-action-menu/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">17</span>Floating Action Menu</span>
+              <span>→</span>
+            </a>
+            <a href="../18-stepper-calculator/" class="drawer-mod-item active">
+              <span><span class="drawer-mod-num">18</span>Stepper & Calculator</span>
+              <span>→</span>
+            </a>
+            <a href="../19-accordion-details/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">19</span>Accordion & Details</span>
+              <span>→</span>
+            </a>
+            <a href="../20-animated-gallery/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">20</span>Animated Gallery</span>
+              <span>→</span>
+            </a>
+            <a href="../21-command-palette/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">21</span>Command Palette</span>
+              <span>→</span>
+            </a>
+            <a href="../22-design-system-playground/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">22</span>Design System Playground</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 3: Patterns</span>
+            <span>11 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../23-modal-dialog/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">23</span>Modal Dialog</span>
+              <span>→</span>
+            </a>
+            <a href="../24-dropdown-menu/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">24</span>Dropdown Menu</span>
+              <span>→</span>
+            </a>
+            <a href="../25-sidebar-navigation/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">25</span>Sidebar Navigation</span>
+              <span>→</span>
+            </a>
+            <a href="../26-kanban-board/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">26</span>Kanban Board</span>
+              <span>→</span>
+            </a>
+            <a href="../27-data-table/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">27</span>Data Table</span>
+              <span>→</span>
+            </a>
+            <a href="../28-audio-workstation/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">28</span>Audio Workstation</span>
+              <span>→</span>
+            </a>
+            <a href="../29-messaging-app/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">29</span>Messaging App</span>
+              <span>→</span>
+            </a>
+            <a href="../30-profile-page/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">30</span>Profile Page</span>
+              <span>→</span>
+            </a>
+            <a href="../31-split-pane-layout/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">31</span>Split Pane Layout</span>
+              <span>→</span>
+            </a>
+            <a href="../32-notification-center/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">32</span>Notification Center</span>
+              <span>→</span>
+            </a>
+            <a href="../33-video-player-ui/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">33</span>Video Player UI</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 4: Aesthetics</span>
+            <span>13 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../34-glassmorphism-landing-page/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">34</span>Glassmorphism Landing</span>
+              <span>→</span>
+            </a>
+            <a href="../35-noise-texture-ui/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">35</span>Noise & Texture UI</span>
+              <span>→</span>
+            </a>
+            <a href="../36-bento-grid-layout/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">36</span>Bento Grid Layout</span>
+              <span>→</span>
+            </a>
+            <a href="../37-neon-glow-components/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">37</span>Neon Glow Components</span>
+              <span>→</span>
+            </a>
+            <a href="../38-css-only-dark-light-mode/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">38</span>Dark/Light Mode</span>
+              <span>→</span>
+            </a>
+            <a href="../39-scroll-driven-hero/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">39</span>Scroll-Driven Hero</span>
+              <span>→</span>
+            </a>
+            <a href="../40-3d-card-flip/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">40</span>3D Card Flip</span>
+              <span>→</span>
+            </a>
+            <a href="../41-image-carousel/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">41</span>Image Carousel</span>
+              <span>→</span>
+            </a>
+            <a href="../42-parallax-scrolling/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">42</span>Parallax Scrolling</span>
+              <span>→</span>
+            </a>
+            <a href="../43-aurora-background/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">43</span>Aurora Background</span>
+              <span>→</span>
+            </a>
+            <a href="../44-infinite-marquee/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">44</span>Infinite Marquee</span>
+              <span>→</span>
+            </a>
+            <a href="../45-apple-dock-magnification/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">45</span>Apple Dock</span>
+              <span>→</span>
+            </a>
+            <a href="../46-animated-gradient-border/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">46</span>Animated Gradient Border</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+
+  <main class="page-container">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 18 · Phase 2: Components</div>
+      <h1 class="page-title">Interactive Stepper & Calculator</h1>
+      <p class="page-subtitle">
+        Multi-step form wizard and dynamic pricing matrix built entirely with 
+        <code>:has(:checked)</code> and CSS math — zero JavaScript dependencies.
+      </p>
+    </header>
+
+    <!-- Interactive Stepper Wizard -->
+    <section class="wizard-stage">
+      <form class="stepper-form" onsubmit="return false;">
+        
+        <!-- Step 1 Radio -->
+        <input type="radio" name="wizard-step" id="step-1-radio" value="1" checked class="step-radio">
+        <!-- Step 2 Radio -->
+        <input type="radio" name="wizard-step" id="step-2-radio" value="2" class="step-radio">
+        <!-- Step 3 Radio -->
+        <input type="radio" name="wizard-step" id="step-3-radio" value="3" class="step-radio">
+
+        <!-- Progress Tracker Bar -->
+        <div class="stepper-progress">
+          <div class="progress-line"></div>
+          <label for="step-1-radio" class="step-node node-1">
+            <span class="node-num">1</span>
+            <span class="node-label">Plan Tier</span>
+          </label>
+          <label for="step-2-radio" class="step-node node-2">
+            <span class="node-num">2</span>
+            <span class="node-label">Compute Scale</span>
+          </label>
+          <label for="step-3-radio" class="step-node node-3">
+            <span class="node-num">3</span>
+            <span class="node-label">Confirmation</span>
+          </label>
+        </div>
+
+        <!-- Wizard Panes -->
+        <div class="wizard-panes">
+          
+          <!-- STEP 1 PANE -->
+          <div class="pane pane-1">
+            <h2 class="pane-title">Choose Your Architecture Tier</h2>
+            <p class="pane-desc">Select the workload profile that matches your deployment traffic.</p>
+            
+            <div class="tier-cards">
+              <label class="tier-card">
+                <input type="radio" name="tier-choice" value="starter" checked>
+                <div class="tier-box">
+                  <span class="tier-icon">⚡</span>
+                  <h3>Starter Core</h3>
+                  <p>2 vCPU · 4GB RAM · 100GB SSD</p>
+                  <span class="tier-price">$29/mo</span>
+                </div>
+              </label>
+
+              <label class="tier-card">
+                <input type="radio" name="tier-choice" value="pro">
+                <div class="tier-box">
+                  <span class="tier-icon">🚀</span>
+                  <h3>Pro Cluster</h3>
+                  <p>8 vCPU · 32GB RAM · 1TB NVMe</p>
+                  <span class="tier-price">$99/mo</span>
+                </div>
+              </label>
+
+              <label class="tier-card">
+                <input type="radio" name="tier-choice" value="enterprise">
+                <div class="tier-box">
+                  <span class="tier-icon">🏢</span>
+                  <h3>Enterprise Mesh</h3>
+                  <p>Dedicated Hardware & SLA</p>
+                  <span class="tier-price">$299/mo</span>
+                </div>
+              </label>
+            </div>
+
+            <div class="wizard-actions">
+              <span></span>
+              <label for="step-2-radio" class="next-btn">Continue to Step 2 →</label>
+            </div>
+          </div>
+
+          <!-- STEP 2 PANE -->
+          <div class="pane pane-2">
+            <h2 class="pane-title">Configure Dedicated Edge Regions</h2>
+            <p class="pane-desc">Enable geo-redundancy and high availability clustering.</p>
+
+            <div class="addons-list">
+              <label class="addon-row">
+                <input type="checkbox" checked>
+                <span class="addon-check">✓</span>
+                <div class="addon-info">
+                  <strong>Global Anycast CDN</strong>
+                  <span>Sub-10ms routing across 300+ PoPs worldwide</span>
+                </div>
+                <span class="addon-cost">+$15/mo</span>
+              </label>
+
+              <label class="addon-row">
+                <input type="checkbox">
+                <span class="addon-check">✓</span>
+                <div class="addon-info">
+                  <strong>Automated Snapshot Backups</strong>
+                  <span>Continuous point-in-time state recovery</span>
+                </div>
+                <span class="addon-cost">+$20/mo</span>
+              </label>
+
+              <label class="addon-row">
+                <input type="checkbox">
+                <span class="addon-check">✓</span>
+                <div class="addon-info">
+                  <strong>DDoS Shield & WAF v2</strong>
+                  <span>Layer 7 AI bot filtering and rate-limiting</span>
+                </div>
+                <span class="addon-cost">+$40/mo</span>
+              </label>
+            </div>
+
+            <div class="wizard-actions">
+              <label for="step-1-radio" class="prev-btn">← Back to Step 1</label>
+              <label for="step-3-radio" class="next-btn">Review Order →</label>
+            </div>
+          </div>
+
+          <!-- STEP 3 PANE -->
+          <div class="pane pane-3">
+            <h2 class="pane-title">Deployment Summary & Verification</h2>
+            <p class="pane-desc">Review your selected cloud infrastructure blueprint.</p>
+
+            <div class="summary-card">
+              <div class="summary-row">
+                <span>Infrastructure Tier</span>
+                <strong class="text-indigo">Configured</strong>
+              </div>
+              <div class="summary-row">
+                <span>Provisioning Time</span>
+                <span>~ 45 Seconds</span>
+              </div>
+              <div class="summary-row">
+                <span>SLA Uptime</span>
+                <span class="text-green">99.99%</span>
+              </div>
+              <div class="summary-divider"></div>
+              <div class="summary-row total-row">
+                <span>Estimated Monthly Cost</span>
+                <strong class="total-price">$114.00</strong>
+              </div>
+            </div>
+
+            <div class="wizard-actions">
+              <label for="step-2-radio" class="prev-btn">← Edit Addons</label>
+              <button type="submit" class="confirm-btn">Deploy Cluster 🚀</button>
+            </div>
+          </div>
+
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Technical Architecture -->
+    <section class="tech-section">
+      <h2 class="section-title">Stepper Mechanical Architecture</h2>
+
+      <div class="cards-grid">
+        <div class="glass-card">
+          <div class="card-icon">🎛️</div>
+          <h3>Radio State Routing</h3>
+          <p>Hidden radio inputs paired with <code>&lt;label for="..."&gt;</code> controls act as the routing engine, switching panes without page reloads.</p>
+          <div class="code-pill"><code>form:has(#step-2:checked) .pane-2</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">📏</div>
+          <h3>Synchronized Progress Line</h3>
+          <p>The timeline track highlights node numbers, border rings, and progress width based on the active step selector.</p>
+          <div class="code-pill"><code>.stepper:has(#step-2:checked) .node-2</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">✨</div>
+          <h3>Zero JS Validation</h3>
+          <p>Form submission buttons and validation flags transition their interactive states purely through CSS pseudo-classes.</p>
+          <div class="code-pill"><code>:valid, :has(:checked)</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
+            <!-- Common Pitfalls & Gotchas Section -->
+    <section class="pitfalls-section">
+      <div class="pitfalls-header">
+        <span class="pitfalls-badge">⚠️ Watch Out</span>
+        <h2 class="pitfalls-title">Common Pitfalls & Gotchas</h2>
+      </div>
+      <div class="pitfalls-grid">
+        <div class="pitfall-card">
+          <div class="pitfall-icon">⚠️</div>
+          <h3>Implementation Nuances</h3>
+          <p>Review the exact property constraints and boundary conditions in <code>README.md</code> to avoid common layout traps.</p>
+          <div class="pitfall-code">See 18-stepper-calculator/README.md for deep dive</div>
+        </div>
+        <div class="pitfall-card">
+          <div class="pitfall-icon">⚡</div>
+          <h3>Hardware Acceleration & Repaints</h3>
+          <p>Ensure transitions operate on GPU compositor properties (<code>transform</code>, <code>opacity</code>) to maintain steady 60 FPS.</p>
+          <div class="pitfall-code">will-change: transform;</div>
+        </div>
+        <div class="pitfall-card">
+          <div class="pitfall-icon">🛡️</div>
+          <h3>Cross-Browser Compatibility</h3>
+          <p>Always verify feature queries using <code>@supports</code> to provide graceful layout fallbacks for older browser engines.</p>
+          <div class="pitfall-code">@supports (property: value)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
+    <nav class="module-nav">
+    <a href="../17-floating-action-menu/">← 17 — Floating Action Menu</a>
+    <a href="../index.html" class="all-modules">All Modules</a>
+    <a href="../19-accordion-details/">19 — Accordion & Details →</a>
+  </nav>
+
+  </main>
+
+</body>
+</html>

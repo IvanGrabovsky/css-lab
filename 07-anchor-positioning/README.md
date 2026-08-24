@@ -1,78 +1,56 @@
 # 07 — Anchor Positioning
 
-## 🧠 Concept
-
-This module explores **CSS Anchor Positioning**, a modern layout system that allows elements to be positioned relative to other elements using **semantic relationships instead of coordinates**.
-
-Instead of:
-
-- ❌ `position: absolute`
-- ❌ manual `top / left calculations`
-- ❌ JavaScript positioning logic
-
-We use:
-
-- ✅ `anchor-name`
-- ✅ `position-anchor`
-- ✅ `anchor()` functions
+> Tether floating tooltips, popovers, and contextual flyouts directly to anchor elements — zero JavaScript math.
 
 ---
 
-## 🎯 Goal
+## 🎯 Overview
 
-Build a UI system where elements:
-
-- attach to other elements
-- follow their position automatically
-- adapt without JS or manual math
+CSS Anchor Positioning allows elements to be tethered and aligned relative to arbitrary reference elements in the DOM without requiring wrapping container hierarchy or JavaScript `getBoundingClientRect()` calculations.
 
 ---
 
-## 🧩 Demo Structure
+## 💡 How It Works
 
-This lab includes 3 anchor-based UI patterns:
-
-### 1. Button → Tooltip
-
-A tooltip is automatically positioned under a button.
-
-### 2. Input → Helper Hint
-
-A hint label follows the input field dynamically.
-
-### 3. Card → Floating Actions
-
-A contextual action bar is anchored to a card.
+1. **Define Anchor**: Assign a dashed identifier to the anchor element (`anchor-name: --submit-btn`).
+2. **Connect Tethered Element**: Use `position-anchor: --submit-btn` on an absolute or fixed element.
+3. **Anchor Functions**: Use `anchor(bottom)`, `anchor(center)`, `anchor(right)` to place edges.
+4. **Collision Fallbacks**: Use `position-try-fallbacks: flip-block, flip-inline` to flip tooltips when close to viewport edges.
 
 ---
 
-## 🔥 Key Idea
+## ⚠️ Common Pitfalls & Gotchas (Поширені підводні камені)
 
-Anchor Positioning replaces coordinate-based UI with **relationship-based UI**.
-
-> UI elements are no longer placed — they are connected.
-
----
-
-## 🧪 What You Learn
-
-- CSS Anchor API basics
-- Relationship-based layout design
-- Floating UI without JS
-- Native tooltip/popover positioning logic
+1. **Missing Double Dash (`--`) Prefix**:
+   - `anchor-name` **MUST** begin with two dashes (e.g. `anchor-name: --my-trigger;`). Writing `anchor-name: my-trigger` without `--` is invalid CSS syntax and silently fails.
+2. **Containing Block / Stacking Context Isolation**:
+   - If an anchor is inside an ancestor with `transform`, `filter`, or `contain: paint`, it creates a new containing block. Fixed-position popovers tethered across different stacking contexts may experience coordinate misalignment unless using the native Popover API (`popover="auto"`).
+3. **Implicit Default Sides in `anchor()`**:
+   - When writing `top: anchor(bottom)`, you must specify the corresponding reference edge. Writing `top: anchor()` without an edge argument defaults to `top: anchor(top)`, which places the element directly on top of the anchor rather than below it.
 
 ---
 
-## 🚀 Outcome
+## 💻 Syntax Reference
 
-After this module, you understand:
+```css
+/* Anchor Trigger */
+.trigger-btn {
+  anchor-name: --trigger-btn;
+}
 
-- how modern CSS handles contextual UI
-- how to eliminate manual positioning hacks
-- how to build Figma-like floating systems in CSS
+/* Tethered Floating Popover */
+.tooltip {
+  position: fixed;
+  position-anchor: --trigger-btn;
+  top: anchor(bottom);
+  left: anchor(center);
+  transform: translateX(-50%);
+  position-try-fallbacks: flip-block;
+}
+```
 
 ---
 
-## 📌 Key Takeaway
+## 🌐 Browser Support
 
-> Anchor Positioning = UI as a graph of relationships, not pixels
+- Anchor Positioning: ✅ 85%+ (Chrome 125+, Edge 125+, Safari Technology Preview)

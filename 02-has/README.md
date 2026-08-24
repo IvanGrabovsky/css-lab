@@ -1,80 +1,65 @@
-# :has()
+# 02 — :has()
 
-## 🧠 What is it?
-
-`:has()` is a relational CSS pseudo-class that allows you to style an element based on its descendants, siblings, or contained state.
-
-It is often called the "parent selector" because it enables styling a parent when a child matches a condition.
+> Parent selection, state-driven sibling interactions, and declarative reactive DOM styling — zero JavaScript.
 
 ---
 
-## 🧩 Syntax
+## 🎯 Overview
 
-```css
-selector:has(condition) {
-  /* styles */
-}
-```
-
----
-
-## 💡 Example
-
-```css
-.card:has(img) {
-  border: 2px solid green;
-}
-```
-
-Any `.card` containing an image will receive the border.
-
----
-
-## 📖 Explanation
-
-Normally CSS selects elements from parent → child.
-
-`:has()` allows CSS to look inside an element and apply styles based on what it contains.
-
-This makes many JavaScript-based UI interactions possible with pure CSS.
-
----
-
-## 🚀 Use Cases
-
-### Form Validation
-
-```css
-.form-group:has(input:invalid) {
-  border-color: red;
-}
-```
-
-### Highlight Selected Card
+`:has()` is a relational pseudo-class that enables selecting and styling an element based on its descendants, direct children, or adjacent siblings.
 
 ```css
 .card:has(input:checked) {
-  background: lightgreen;
+  border-color: #6366f1;
+  box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
 }
 ```
 
-### Navigation Menus
+---
+
+## 💡 How It Works
+
+- **Parent Styling**: Styles a container when a specific child is present (`.card:has(img)`).
+- **Form State Machine**: Reacts to validity or checked states (`.field:has(:invalid:not(:placeholder-shown))`).
+- **Previous Sibling Selection**: Styles preceding siblings (`li:has(+ li:hover)` styles the element directly *before* the hovered one).
+
+---
+
+## ⚠️ Common Pitfalls & Gotchas (Поширені підводні камені)
+
+1. **Nested `:has()` is Illegal (`:has(:has())`)**:
+   - The CSS specification explicitly prohibits nesting `:has()` inside `:has()` (e.g. `article:has(section:has(p))`). The selector engine rejects the rule as invalid.
+   - **Fix**: Combine selector chains directly: `article:has(section p)` or `article:has(> section > p)`.
+2. **Pseudo-Elements are Forbidden Inside `:has()`**:
+   - You cannot target pseudo-elements inside `:has()` (e.g. `.card:has(::before)` or `.card:has(::after)` will fail). Pseudo-elements exist only in the render tree, not the DOM tree.
+3. **Specificity Inheritance**:
+   - The specificity of `:has()` is determined by its **most specific argument** inside parentheses. For example, `:has(#id)` gives the entire selector ID-level specificity!
+4. **Performance Overhead on Universal Selectors**:
+   - Writing `*:has(...)` forces the browser to evaluate the condition for every single DOM node on every DOM mutation. Always prefix `:has()` with a concrete class or tag name (e.g. `.form-group:has(...)`).
+
+---
+
+## 💻 Syntax Reference
 
 ```css
-li:has(ul) {
-  font-weight: bold;
+/* Reactive Form Group */
+.form-group:has(input:focus) {
+  border-color: #6366f1;
+}
+
+/* Previous Sibling Targeting */
+.nav-item:has(+ .nav-item:hover) {
+  opacity: 0.7;
+}
+
+/* Card Selection */
+.pricing-card:has(input:checked) {
+  transform: scale(1.05);
 }
 ```
 
 ---
 
-## 📚 Official Documentation
+## 🌐 Browser Support
 
-- MDN:
-  https://developer.mozilla.org/en-US/docs/Web/CSS/:has
-
----
-
-## 🎯 Key Takeaway
-
-`:has()` allows CSS to react to content and state inside an element, making complex UI interactions possible without JavaScript.
+- `:has()`: ✅ 93%+ (Chrome 105+, Safari 15.4+, Firefox 121+)
