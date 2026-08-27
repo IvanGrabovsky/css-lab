@@ -1,22 +1,22 @@
 # 🧪 CSS Lab — Modern CSS Showcase & Laboratory
 
-A curated, interactive collection of **46 modern CSS modules**, production-ready interface patterns, and bleeding-edge visual experiments — structured across **4 thematic engineering phases (01–46)** with **100% Declarative Vanilla CSS** and zero JavaScript runtime dependencies.
+A curated, interactive collection of **47 modern CSS modules**, production-ready interface patterns, and bleeding-edge visual experiments — structured across **4 thematic engineering phases (01–47)** with **100% Declarative Vanilla CSS** and zero JavaScript runtime dependencies.
 
 ---
 
-## 🧭 Thematic Phase Architecture (46 Active Topics)
+## 🧭 Thematic Phase Architecture (47 Active Topics)
 
 | Phase | Topics | Status | Range | Focus Area |
 |:---|:---:|:---:|:---:|:---|
 | **Phase 1: Modern CSS Foundations** | **11** | ✅ Complete | `01–11` | Core Layout Primitives, Trig Math, OKLCH & Specificity |
 | **Phase 2: Modern CSS Components** | **11** | ✅ Complete | `12–22` | Steppers, Accordions, Design Tokens & Reusable Blocks |
 | **Phase 3: Production UI Patterns** | **11** | ✅ Complete | `23–33` | Off-canvas Drawers, Split-Panes, DAWs & Sticky Tables |
-| **Phase 4: Modern Aesthetics** | **13** | ✅ Complete | `34–46` | Bento Grids, 3D Parallax, Mesh Glows & Conic Borders |
-| **Phase 5: Next-Gen & Bleeding-Edge** | **Roadmap** | 🚀 Next Up | `—` | Houdini Paint Worklets, `interpolate-size` & `:state()` |
+| **Phase 4: Modern Aesthetics & Next-Gen** | **14** | ✅ Complete | `34–47` | Bento Grids, 3D Parallax, Conic Borders & `interpolate-size` |
+| **Phase 5: Future & Bleeding-Edge** | **Roadmap** | 🚀 Next Up | `—` | Houdini Paint Worklets, `:state()` & Element Internals |
 
 ---
 
-## 📦 Complete Sequential Catalog (01–46)
+## 📦 Complete Sequential Catalog (01–47)
 
 ### Phase 1: Modern CSS Foundations (01–11)
 - [`01-clamp`](./01-clamp/) — Fluid typography, responsive spacing, and linear scaling without media queries.
@@ -57,7 +57,7 @@ A curated, interactive collection of **46 modern CSS modules**, production-ready
 - [`32-notification-center`](./32-notification-center/) — Slide-out drawer notification center with live badge counters and backdrop dismissal.
 - [`33-video-player-ui`](./33-video-player-ui/) — Frosted glass video player HUD with custom scrub sliders and control auto-hiding.
 
-### Phase 4: Modern Aesthetics (34–46)
+### Phase 4: Modern Aesthetics & Next-Gen (34–47)
 - [`34-glassmorphism-landing-page`](./34-glassmorphism-landing-page/) — Frosted glass landing page with layered glowing gradient orbs and backdrop blur.
 - [`35-noise-texture-ui`](./35-noise-texture-ui/) — Tactile grain surfaces powered by SVG `feTurbulence` filters and blend modes.
 - [`36-bento-grid-layout`](./36-bento-grid-layout/) — Asymmetric feature patchwork grid with aspect-ratio preservation and cell glows.
@@ -71,11 +71,11 @@ A curated, interactive collection of **46 modern CSS modules**, production-ready
 - [`44-infinite-marquee`](./44-infinite-marquee/) — Seamless 60fps logo and testimonial marquee ticker with edge gradient masks.
 - [`45-apple-dock-magnification`](./45-apple-dock-magnification/) — macOS Dock parabolic icon magnification and iPhone Dynamic Island morphing widget.
 - [`46-animated-gradient-border`](./46-animated-gradient-border/) — Rotating 360° neon beam borders on obsidian cards engineered with CSS `@property --angle`.
+- [`47-interpolate-size-height-auto`](./47-interpolate-size-height-auto/) — Smooth transitions from `height: 0` to `height: auto` using `interpolate-size: allow-keywords` and `calc-size()`.
 
 ---
 
-## 🚀 Upcoming: Phase 5 — Next-Gen & Bleeding-Edge CSS
+## 🚀 Upcoming: Phase 5 — Future & Bleeding-Edge CSS
 - CSS Houdini Paint Worklets (`CSS.paintWorklet.addModule()`)
-- Dynamic Intrinsic Sizing (`interpolate-size: allow-keywords`)
-- CSS Custom State Pseudo-Classes (`:state()`)
+- CSS Custom State Pseudo-Classes (`:state()`) & Element Internals
 - DOM Virtualization & Layout Containment (`content-visibility: auto`)
