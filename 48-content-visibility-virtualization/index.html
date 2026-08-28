@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>content-visibility & DOM Virtualization — CSS Lab</title>
+  <meta name="description" content="Boost rendering performance by 10x with pure CSS DOM virtualization using content-visibility: auto and contain-intrinsic-size.">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Master Drawer Toggle (Pure CSS) -->
+  <input type="checkbox" id="drawer-toggle" class="lab-drawer-state">
+  <label for="drawer-toggle" class="lab-drawer-scrim" aria-hidden="true"></label>
+
+  <!-- Universal Sticky Top Header -->
+  <header class="lab-module-header">
+    <div class="header-left">
+      <a href="../index.html" class="header-brand" title="Back to CSS Lab Home">
+        <span class="brand-logo-mini">⬡</span>
+        <span class="brand-name-mini">CSS Lab</span>
+      </a>
+      <span class="header-sep">/</span>
+      <span class="header-module-crumb">48 — content-visibility & Virtualization</span>
+    </div>
+
+    <div class="header-right">
+      <a href="../47-interpolate-size-height-auto/" class="header-nav-btn" title="Previous Module">← Prev</a>
+      <label for="drawer-toggle" class="header-nav-btn drawer-btn" title="Open All 48 Modules Menu">
+        <span>☰ Modules</span>
+        <span class="drawer-pill">48</span>
+      </label>
+      <a href="../index.html" class="header-nav-btn">Home ↗</a>
+    </div>
+  </header>
+
+    <!-- Slide-Out Quick Switcher Drawer -->
+    <aside class="lab-drawer-menu" aria-label="Modules Quick Navigation">
+      <div class="drawer-header">
+        <h3>All 48 Modules</h3>
+        <label for="drawer-toggle" class="drawer-close-btn" title="Close Menu">✕</label>
+      </div>
+      <div class="drawer-content">
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 1: Foundations</span>
+            <span>11 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../01-clamp/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">01</span>clamp()</span>
+              <span>→</span>
+            </a>
+            <a href="../02-has/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">02</span>:has()</span>
+              <span>→</span>
+            </a>
+            <a href="../03-container-queries/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">03</span>Container Queries</span>
+              <span>→</span>
+            </a>
+            <a href="../04-subgrid/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">04</span>Subgrid</span>
+              <span>→</span>
+            </a>
+            <a href="../05-scroll-animations/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">05</span>Scroll Animations</span>
+              <span>→</span>
+            </a>
+            <a href="../06-view-transitions/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">06</span>View Transitions</span>
+              <span>→</span>
+            </a>
+            <a href="../07-anchor-positioning/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">07</span>Anchor Positioning</span>
+              <span>→</span>
+            </a>
+            <a href="../08-color-mix-oklch/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">08</span>color-mix() & OKLCH</span>
+              <span>→</span>
+            </a>
+            <a href="../09-css-nesting-scope/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">09</span>CSS Nesting & @scope</span>
+              <span>→</span>
+            </a>
+            <a href="../10-trig-math-functions/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">10</span>Trig Math Functions</span>
+              <span>→</span>
+            </a>
+            <a href="../11-cascade-layers/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">11</span>Cascade Layers</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 2: Components</span>
+            <span>11 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../12-adaptive-product-card/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">12</span>Adaptive Product Card</span>
+              <span>→</span>
+            </a>
+            <a href="../13-dashboard-layout/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">13</span>Dashboard Layout</span>
+              <span>→</span>
+            </a>
+            <a href="../14-interactive-form/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">14</span>Interactive Form</span>
+              <span>→</span>
+            </a>
+            <a href="../15-settings-panel/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">15</span>Settings Panel</span>
+              <span>→</span>
+            </a>
+            <a href="../16-digital-wallet-pass/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">16</span>Digital Wallet Pass</span>
+              <span>→</span>
+            </a>
+            <a href="../17-floating-action-menu/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">17</span>Floating Action Menu</span>
+              <span>→</span>
+            </a>
+            <a href="../18-stepper-calculator/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">18</span>Stepper & Calculator</span>
+              <span>→</span>
+            </a>
+            <a href="../19-accordion-details/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">19</span>Accordion & Details</span>
+              <span>→</span>
+            </a>
+            <a href="../20-animated-gallery/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">20</span>Animated Gallery</span>
+              <span>→</span>
+            </a>
+            <a href="../21-command-palette/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">21</span>Command Palette</span>
+              <span>→</span>
+            </a>
+            <a href="../22-design-system-playground/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">22</span>Design System Playground</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 3: Patterns</span>
+            <span>11 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../23-modal-dialog/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">23</span>Modal Dialog</span>
+              <span>→</span>
+            </a>
+            <a href="../24-dropdown-menu/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">24</span>Dropdown Menu</span>
+              <span>→</span>
+            </a>
+            <a href="../25-sidebar-navigation/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">25</span>Sidebar Navigation</span>
+              <span>→</span>
+            </a>
+            <a href="../26-kanban-board/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">26</span>Kanban Board</span>
+              <span>→</span>
+            </a>
+            <a href="../27-data-table/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">27</span>Data Table</span>
+              <span>→</span>
+            </a>
+            <a href="../28-audio-workstation/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">28</span>Audio Workstation</span>
+              <span>→</span>
+            </a>
+            <a href="../29-messaging-app/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">29</span>Messaging App</span>
+              <span>→</span>
+            </a>
+            <a href="../30-profile-page/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">30</span>Profile Page</span>
+              <span>→</span>
+            </a>
+            <a href="../31-split-pane-layout/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">31</span>Split Pane Layout</span>
+              <span>→</span>
+            </a>
+            <a href="../32-notification-center/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">32</span>Notification Center</span>
+              <span>→</span>
+            </a>
+            <a href="../33-video-player-ui/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">33</span>Video Player UI</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="drawer-phase-group">
+          <div class="drawer-phase-title">
+            <span>Phase 4: Aesthetics & Next-Gen</span>
+            <span>15 topics</span>
+          </div>
+          <div class="drawer-module-list">
+            <a href="../34-glassmorphism-landing-page/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">34</span>Glassmorphism Landing</span>
+              <span>→</span>
+            </a>
+            <a href="../35-noise-texture-ui/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">35</span>Noise & Texture UI</span>
+              <span>→</span>
+            </a>
+            <a href="../36-bento-grid-layout/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">36</span>Bento Grid Layout</span>
+              <span>→</span>
+            </a>
+            <a href="../37-neon-glow-components/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">37</span>Neon Glow Components</span>
+              <span>→</span>
+            </a>
+            <a href="../38-css-only-dark-light-mode/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">38</span>Dark/Light Mode</span>
+              <span>→</span>
+            </a>
+            <a href="../39-scroll-driven-hero/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">39</span>Scroll-Driven Hero</span>
+              <span>→</span>
+            </a>
+            <a href="../40-3d-card-flip/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">40</span>3D Card Flip</span>
+              <span>→</span>
+            </a>
+            <a href="../41-image-carousel/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">41</span>Image Carousel</span>
+              <span>→</span>
+            </a>
+            <a href="../42-parallax-scrolling/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">42</span>Parallax Scrolling</span>
+              <span>→</span>
+            </a>
+            <a href="../43-aurora-background/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">43</span>Aurora Background</span>
+              <span>→</span>
+            </a>
+            <a href="../44-infinite-marquee/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">44</span>Infinite Marquee</span>
+              <span>→</span>
+            </a>
+            <a href="../45-apple-dock-magnification/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">45</span>Apple Dock</span>
+              <span>→</span>
+            </a>
+            <a href="../46-animated-gradient-border/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">46</span>Animated Gradient Border</span>
+              <span>→</span>
+            </a>
+            <a href="../47-interpolate-size-height-auto/" class="drawer-mod-item">
+              <span><span class="drawer-mod-num">47</span>interpolate-size: allow-keywords</span>
+              <span>→</span>
+            </a>
+            <a href="../48-content-visibility-virtualization/" class="drawer-mod-item active">
+              <span><span class="drawer-mod-num">48</span>content-visibility & Virtualization</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  <main class="page-container">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 48 · Next-Gen Performance</div>
+      <h1 class="page-title">content-visibility & Virtualization</h1>
+      <p class="page-subtitle">
+        Accelerate rendering performance by up to <strong>10x</strong> with declarative CSS DOM virtualization: 
+        <code>content-visibility: auto</code> and <code>contain-intrinsic-size</code>.
+      </p>
+    </header>
+
+    <!-- Performance Dashboard Controller -->
+    <section class="perf-controller">
+      
+      <div class="control-panel">
+        <div class="mode-selector">
+          <label class="mode-label">Virtualization Mode:</label>
+          <div class="toggle-group">
+            <input type="radio" name="perf-mode" id="mode-auto" value="auto" checked>
+            <label for="mode-auto" class="mode-btn">
+              <span class="dot-active"></span>
+              <code>content-visibility: auto</code> (Optimized)
+            </label>
+
+            <input type="radio" name="perf-mode" id="mode-visible" value="visible">
+            <label for="mode-visible" class="mode-btn">
+              <span></span>
+              <code>content-visibility: visible</code> (Unoptimized)
+            </label>
+          </div>
+        </div>
+
+        <div class="metrics-display">
+          <div class="metric-item">
+            <span class="metric-label">Initial Render Time</span>
+            <span class="metric-val text-green" id="render-metric">~4.2ms</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Layout Computations</span>
+            <span class="metric-val text-blue" id="layout-metric">Skipped (Off-screen)</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Scrollbar Stability</span>
+            <span class="metric-val text-amber">contain-intrinsic-size: auto 260px</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Simulated High-Density Virtualized Feed -->
+    <section class="virtual-feed-section" aria-label="High Density Virtualized Feed">
+      <div class="feed-header">
+        <h2>Live High-Density Feed (Virtualized Feed Stream)</h2>
+        <span class="feed-count">Scroll down to see off-screen cards render on-demand with zero jank</span>
+      </div>
+
+      <div class="virtual-feed-grid">
+        
+        <!-- Feed Card Item 1 -->
+        <article class="feed-card">
+          <div class="card-badge">Node #01 · High-Throughput</div>
+          <h3>Global Event Bus Stream</h3>
+          <p>Real-time telemetry event processor distributing 2.4 million binary JSON events per second across multi-region Kubernetes clusters.</p>
+          <div class="feed-footer">
+            <span class="feed-tag">Kafka Native</span>
+            <span class="feed-stat">99.999% SLA</span>
+          </div>
+        </article>
+
+        <!-- Feed Card Item 2 -->
+        <article class="feed-card">
+          <div class="card-badge">Node #02 · GPU Cluster</div>
+          <h3>Distributed Neural Weights</h3>
+          <p>Sharded tensor parameter servers with direct RoCEv2 memory transfers for large language model inference pipelines.</p>
+          <div class="feed-footer">
+            <span class="feed-tag">NVLink Mesh</span>
+            <span class="feed-stat">3.2 TB/s</span>
+          </div>
+        </article>
+
+        <!-- Feed Card Item 3 -->
+        <article class="feed-card">
+          <div class="card-badge">Node #03 · Edge Ingress</div>
+          <h3>WASM Gateway Filter</h3>
+          <p>Zero-allocation rate limiting, HMAC request verification, and Geo-DNS routing compiled to WebAssembly micro-sandboxes.</p>
+          <div class="feed-footer">
+            <span class="feed-tag">Rust / WASI</span>
+            <span class="feed-stat">0.4ms TTFB</span>
+          </div>
+        </article>
+
+        <!-- Feed Card Item 4 -->
+        <article class="feed-card">
+          <div class="card-badge">Node #04 · Vector Store</div>
+          <h3>HNSW Semantic Index</h3>
+          <p>Hierarchical Navigable Small World vector search graph indexing 500 million embeddings with sub-10ms approximate nearest neighbor query latency.</p>
+          <div class="feed-footer">
+            <span class="feed-tag">Cosine Space</span>
+            <span class="feed-stat">768 Dim</span>
+          </div>
+        </article>
+
+        <!-- Feed Card Item 5 -->
+        <article class="feed-card">
+          <div class="card-badge">Node #05 · Storage Tier</div>
+          <h3>Columnar Parquet Lakehouse</h3>
+          <p>Zero-copy Arrow flight streaming directly from encrypted S3 buckets with partition pruning and Bloom filter acceleration.</p>
+          <div class="feed-footer">
+            <span class="feed-tag">DuckDB Core</span>
+            <span class="feed-stat">14.8 GB/s Read</span>
+          </div>
+        </article>
+
+        <!-- Feed Card Item 6 -->
+        <article class="feed-card">
+          <div class="card-badge">Node #06 · Observability</div>
+          <h3>OpenTelemetry Trace Collector</h3>
+          <p>Distributed tracing collector correlating eBPF kernel probes, database spans, and client-side web vitals in unified time series.</p>
+          <div class="feed-footer">
+            <span class="feed-tag">eBPF Probes</span>
+            <span class="feed-stat">100k Spans/s</span>
+          </div>
+        </article>
+
+        <!-- Feed Card Item 7 -->
+        <article class="feed-card">
+          <div class="card-badge">Node #07 · Cryptography</div>
+          <h3>Post-Quantum Kyber Key Exchange</h3>
+          <p>Lattice-based ML-KEM cryptographic key encapsulation defending TLS sessions against retrospective harvest-now-decrypt-later attacks.</p>
+          <div class="feed-footer">
+            <span class="feed-tag">NIST Standard</span>
+            <span class="feed-stat">Quantum Safe</span>
+          </div>
+        </article>
+
+        <!-- Feed Card Item 8 -->
+        <article class="feed-card">
+          <div class="card-badge">Node #08 · Cache Engine</div>
+          <h3>Tiered RAM/NVMe Redis Ring</h3>
+          <p>Consistent hash ring with automated failover, active-active geo-replication, and lock-free read replicas for session states.</p>
+          <div class="feed-footer">
+            <span class="feed-tag">Consistent Hash</span>
+            <span class="feed-stat">250k IOPS</span>
+          </div>
+        </article>
+
+        <!-- Feed Card Item 9 -->
+        <article class="feed-card">
+          <div class="card-badge">Node #09 · CDN Purge</div>
+          <h3>Surrogate Key Cache Invalidation</h3>
+          <p>Global instantaneous cache purging propagating purge requests across 350+ Points of Presence in under 150 milliseconds.</p>
+          <div class="feed-footer">
+            <span class="feed-tag">Anycast POPs</span>
+            <span class="feed-stat">150ms Purge</span>
+          </div>
+        </article>
+
+        <!-- Feed Card Item 10 -->
+        <article class="feed-card">
+          <div class="card-badge">Node #10 · Zero Trust</div>
+          <h3>WireGuard Mesh Overlay</h3>
+          <p>Peer-to-peer kernel encrypted mesh network providing continuous identity-aware microsegmentation across multi-cloud instances.</p>
+          <div class="feed-footer">
+            <span class="feed-tag">Noise Protocol</span>
+            <span class="feed-stat">Kernel WireGuard</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Technical Architecture Breakdown -->
+    <section class="tech-section">
+      <h2 class="section-title">How CSS Virtualization Operates</h2>
+
+      <div class="cards-grid">
+        <div class="glass-card">
+          <div class="card-icon">⚡</div>
+          <h3>content-visibility: auto</h3>
+          <p>Instructs the browser rendering engine to skip layout, paint, and style calculations for off-screen elements until they approach the viewport.</p>
+          <div class="code-pill"><code>content-visibility: auto;</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">📏</div>
+          <h3>contain-intrinsic-size</h3>
+          <p>Acts as a placeholder height/width reservation so the browser scrollbar doesn't jump or jitter when elements are virtualized.</p>
+          <div class="code-pill"><code>contain-intrinsic-size: auto 260px;</code></div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-icon">🔍</div>
+          <h3>In-Page Search Accessible</h3>
+          <p>Unlike JavaScript virtualization that deletes DOM nodes, <code>content-visibility: auto</code> keeps all elements in the DOM, making <code>Ctrl+F</code> work flawlessly!</p>
+          <div class="code-pill"><code>DOM Nodes Preserved</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Common Pitfalls & Gotchas Section -->
+    <section class="pitfalls-section">
+      <div class="pitfalls-header">
+        <span class="pitfalls-badge">⚠️ Watch Out</span>
+        <h2 class="pitfalls-title">Common Pitfalls & Gotchas</h2>
+      </div>
+
+      <div class="pitfalls-grid">
+        <div class="pitfall-card">
+          <div class="pitfall-icon">🎢</div>
+          <h3>The Scrollbar Jumping Trap</h3>
+          <p>Omitting <code>contain-intrinsic-size</code> causes the browser to estimate off-screen element heights as <code>0px</code>, resulting in wild scrollbar jitter and jumping during scrolling!</p>
+          <div class="pitfall-code">❌ content-visibility: auto; (Missing contain-intrinsic-size)</div>
+        </div>
+
+        <div class="pitfall-card">
+          <div class="pitfall-icon">📐</div>
+          <h3>The `auto <length>` Keyword Power</h3>
+          <p>Using <code>contain-intrinsic-size: auto 250px</code> tells the browser to remember the element's actual rendered size once scrolled into view, preventing layout shifts on re-scroll.</p>
+          <div class="pitfall-code">✅ contain-intrinsic-size: auto 250px;</div>
+        </div>
+
+        <div class="pitfall-card">
+          <div class="pitfall-icon">🪟</div>
+          <h3>Virtualizing Top-Level Layout Containers</h3>
+          <p>Applying <code>content-visibility: auto</code> directly to parent containers like <code>&lt;body&gt;</code> or main grid wrappers can break page layout calculation. Apply it strictly to repeated individual list/feed items.</p>
+          <div class="pitfall-code">✅ .feed-card { content-visibility: auto; }</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Module Navigation -->
+    <nav class="module-nav">
+      <a href="../47-interpolate-size-height-auto/">← 47 — interpolate-size</a>
+      <a href="../index.html" class="all-modules">All Modules</a>
+      <a href="../index.html" class="all-modules-btn">All Modules (Home) →</a>
+    </nav>
+
+  </main>
+
+</body>
+</html>
