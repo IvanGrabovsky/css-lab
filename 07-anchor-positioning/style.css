@@ -267,6 +267,7 @@ body {
     left: anchor(center);
     transform: translateX(-50%);
     position-try-options: flip-block;
+    position-try-fallbacks: flip-block;
   }
   .anchored-hint {
     top: anchor(bottom);

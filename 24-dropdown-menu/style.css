@@ -94,6 +94,7 @@ body:has(#dropdown-menu:popover-open) .dropdown-btn svg {
   position: absolute;
   position-area: bottom center;
   position-try-options: flip-block;
+  position-try-fallbacks: flip-block;
   margin-top: 0.5rem;
   
   /* Animation setup */
