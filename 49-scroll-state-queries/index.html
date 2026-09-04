@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Scroll-State Queries — CSS Lab</title>
+  <meta name="description" content="Pure declarative CSS scroll detection with @container scroll-state(stuck: top), snapped, and overflowing — zero JavaScript scroll listeners.">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Interactive Cosmic Star Sky Canvas (Cursor-Sensitive) -->
+  <canvas id="star-sky-canvas" class="star-sky-canvas" aria-hidden="true"></canvas>
+  <div id="cursor-star-glow" class="cursor-star-glow" aria-hidden="true"></div>
+
+  <!-- Master Drawer Toggle (Pure CSS) -->
+  <input type="checkbox" id="drawer-toggle" class="lab-drawer-state">
+  <label for="drawer-toggle" class="lab-drawer-scrim" aria-hidden="true"></label>
+
+  <!-- Universal Sticky Top Header -->
+  <header class="lab-module-header">
+    <div class="header-left">
+      <a href="../index.html" class="header-brand" title="Back to CSS Lab Home">
+        <span class="brand-logo-mini">⬡</span>
+        <span class="brand-name-mini">CSS Lab</span>
+      </a>
+      <span class="header-sep">/</span>
+      <span class="header-module-crumb">49 — Scroll-State Queries</span>
+    </div>
+
+    <div class="header-right">
+      <a href="../48-content-visibility-virtualization/" class="header-nav-btn" title="Previous Module">← Prev</a>
+      <label for="drawer-toggle" class="header-nav-btn drawer-btn" title="Open All 49 Modules Menu">
+        <span>☰ Modules</span>
+        <span class="drawer-pill">49</span>
+      </label>
+      <a href="../index.html" class="header-nav-btn">Home ↗</a>
+    </div>
+  </header>
+
+  <!-- Slide-Out Quick Switcher Drawer -->
+  <aside class="lab-drawer-menu" aria-label="Modules Quick Navigation">
+    <div class="drawer-header">
+      <h3>All 49 Modules</h3>
+      <label for="drawer-toggle" class="drawer-close-btn" title="Close Menu">✕</label>
+    </div>
+    <div class="drawer-content">
+      <div class="drawer-phase-group">
+        <div class="drawer-phase-title">
+          <span>Phase 1: Foundations</span>
+          <span>11 topics</span>
+        </div>
+        <div class="drawer-module-list">
+          <a href="../01-clamp/" class="drawer-mod-item"><span><span class="drawer-mod-num">01</span>clamp()</span><span>→</span></a>
+          <a href="../02-has/" class="drawer-mod-item"><span><span class="drawer-mod-num">02</span>:has()</span><span>→</span></a>
+          <a href="../03-container-queries/" class="drawer-mod-item"><span><span class="drawer-mod-num">03</span>Container Queries</span><span>→</span></a>
+          <a href="../04-subgrid/" class="drawer-mod-item"><span><span class="drawer-mod-num">04</span>Subgrid</span><span>→</span></a>
+          <a href="../05-scroll-animations/" class="drawer-mod-item"><span><span class="drawer-mod-num">05</span>Scroll Animations</span><span>→</span></a>
+          <a href="../06-view-transitions/" class="drawer-mod-item"><span><span class="drawer-mod-num">06</span>View Transitions</span><span>→</span></a>
+          <a href="../07-anchor-positioning/" class="drawer-mod-item"><span><span class="drawer-mod-num">07</span>Anchor Positioning</span><span>→</span></a>
+          <a href="../08-color-mix-oklch/" class="drawer-mod-item"><span><span class="drawer-mod-num">08</span>color-mix() & OKLCH</span><span>→</span></a>
+          <a href="../09-css-nesting-scope/" class="drawer-mod-item"><span><span class="drawer-mod-num">09</span>CSS Nesting & @scope</span><span>→</span></a>
+          <a href="../10-trig-math-functions/" class="drawer-mod-item"><span><span class="drawer-mod-num">10</span>Trig Math Functions</span><span>→</span></a>
+          <a href="../11-cascade-layers/" class="drawer-mod-item"><span><span class="drawer-mod-num">11</span>Cascade Layers</span><span>→</span></a>
+        </div>
+      </div>
+
+      <div class="drawer-phase-group">
+        <div class="drawer-phase-title">
+          <span>Phase 2: Components</span>
+          <span>11 topics</span>
+        </div>
+        <div class="drawer-module-list">
+          <a href="../12-adaptive-product-card/" class="drawer-mod-item"><span><span class="drawer-mod-num">12</span>Adaptive Product Card</span><span>→</span></a>
+          <a href="../13-dashboard-layout/" class="drawer-mod-item"><span><span class="drawer-mod-num">13</span>Dashboard Layout</span><span>→</span></a>
+          <a href="../14-interactive-form/" class="drawer-mod-item"><span><span class="drawer-mod-num">14</span>Interactive Form</span><span>→</span></a>
+          <a href="../15-settings-panel/" class="drawer-mod-item"><span><span class="drawer-mod-num">15</span>Settings Panel</span><span>→</span></a>
+          <a href="../16-digital-wallet-pass/" class="drawer-mod-item"><span><span class="drawer-mod-num">16</span>Digital Wallet Pass</span><span>→</span></a>
+          <a href="../17-floating-action-menu/" class="drawer-mod-item"><span><span class="drawer-mod-num">17</span>Floating Action Menu</span><span>→</span></a>
+          <a href="../18-stepper-calculator/" class="drawer-mod-item"><span><span class="drawer-mod-num">18</span>Stepper & Calculator</span><span>→</span></a>
+          <a href="../19-accordion-details/" class="drawer-mod-item"><span><span class="drawer-mod-num">19</span>Accordion & Details</span><span>→</span></a>
+          <a href="../20-animated-gallery/" class="drawer-mod-item"><span><span class="drawer-mod-num">20</span>Animated Gallery</span><span>→</span></a>
+          <a href="../21-command-palette/" class="drawer-mod-item"><span><span class="drawer-mod-num">21</span>Command Palette</span><span>→</span></a>
+          <a href="../22-design-system-playground/" class="drawer-mod-item"><span><span class="drawer-mod-num">22</span>Design System Playground</span><span>→</span></a>
+        </div>
+      </div>
+
+      <div class="drawer-phase-group">
+        <div class="drawer-phase-title">
+          <span>Phase 3: Patterns</span>
+          <span>11 topics</span>
+        </div>
+        <div class="drawer-module-list">
+          <a href="../23-modal-dialog/" class="drawer-mod-item"><span><span class="drawer-mod-num">23</span>Modal Dialog</span><span>→</span></a>
+          <a href="../24-dropdown-menu/" class="drawer-mod-item"><span><span class="drawer-mod-num">24</span>Dropdown Menu</span><span>→</span></a>
+          <a href="../25-sidebar-navigation/" class="drawer-mod-item"><span><span class="drawer-mod-num">25</span>Sidebar Navigation</span><span>→</span></a>
+          <a href="../26-kanban-board/" class="drawer-mod-item"><span><span class="drawer-mod-num">26</span>Kanban Board</span><span>→</span></a>
+          <a href="../27-data-table/" class="drawer-mod-item"><span><span class="drawer-mod-num">27</span>Data Table</span><span>→</span></a>
+          <a href="../28-audio-workstation/" class="drawer-mod-item"><span><span class="drawer-mod-num">28</span>Audio Workstation</span><span>→</span></a>
+          <a href="../29-messaging-app/" class="drawer-mod-item"><span><span class="drawer-mod-num">29</span>Messaging App</span><span>→</span></a>
+          <a href="../30-profile-page/" class="drawer-mod-item"><span><span class="drawer-mod-num">30</span>Profile Page</span><span>→</span></a>
+          <a href="../31-split-pane-layout/" class="drawer-mod-item"><span><span class="drawer-mod-num">31</span>Split Pane Layout</span><span>→</span></a>
+          <a href="../32-notification-center/" class="drawer-mod-item"><span><span class="drawer-mod-num">32</span>Notification Center</span><span>→</span></a>
+          <a href="../33-video-player-ui/" class="drawer-mod-item"><span><span class="drawer-mod-num">33</span>Video Player UI</span><span>→</span></a>
+        </div>
+      </div>
+
+      <div class="drawer-phase-group">
+        <div class="drawer-phase-title">
+          <span>Phase 4 & 5: Aesthetics & Bleeding-Edge</span>
+          <span>16 topics</span>
+        </div>
+        <div class="drawer-module-list">
+          <a href="../34-glassmorphism-landing-page/" class="drawer-mod-item"><span><span class="drawer-mod-num">34</span>Glassmorphism Landing</span><span>→</span></a>
+          <a href="../35-noise-texture-ui/" class="drawer-mod-item"><span><span class="drawer-mod-num">35</span>Noise & Texture UI</span><span>→</span></a>
+          <a href="../36-bento-grid-layout/" class="drawer-mod-item"><span><span class="drawer-mod-num">36</span>Bento Grid Layout</span><span>→</span></a>
+          <a href="../37-neon-glow-components/" class="drawer-mod-item"><span><span class="drawer-mod-num">37</span>Neon Glow Components</span><span>→</span></a>
+          <a href="../38-css-only-dark-light-mode/" class="drawer-mod-item"><span><span class="drawer-mod-num">38</span>Dark/Light Mode</span><span>→</span></a>
+          <a href="../39-scroll-driven-hero/" class="drawer-mod-item"><span><span class="drawer-mod-num">39</span>Scroll-Driven Hero</span><span>→</span></a>
+          <a href="../40-3d-card-flip/" class="drawer-mod-item"><span><span class="drawer-mod-num">40</span>3D Card Flip</span><span>→</span></a>
+          <a href="../41-image-carousel/" class="drawer-mod-item"><span><span class="drawer-mod-num">41</span>Image Carousel</span><span>→</span></a>
+          <a href="../42-parallax-scrolling/" class="drawer-mod-item"><span><span class="drawer-mod-num">42</span>Parallax Scrolling</span><span>→</span></a>
+          <a href="../43-aurora-background/" class="drawer-mod-item"><span><span class="drawer-mod-num">43</span>Aurora Background</span><span>→</span></a>
+          <a href="../44-infinite-marquee/" class="drawer-mod-item"><span><span class="drawer-mod-num">44</span>Infinite Marquee</span><span>→</span></a>
+          <a href="../45-apple-dock-magnification/" class="drawer-mod-item"><span><span class="drawer-mod-num">45</span>Apple Dock</span><span>→</span></a>
+          <a href="../46-animated-gradient-border/" class="drawer-mod-item"><span><span class="drawer-mod-num">46</span>Animated Gradient Border</span><span>→</span></a>
+          <a href="../47-interpolate-size-height-auto/" class="drawer-mod-item"><span><span class="drawer-mod-num">47</span>interpolate-size: allow-keywords</span><span>→</span></a>
+          <a href="../48-content-visibility-virtualization/" class="drawer-mod-item"><span><span class="drawer-mod-num">48</span>content-visibility & Virtualization</span><span>→</span></a>
+          <a href="../49-scroll-state-queries/" class="drawer-mod-item active"><span><span class="drawer-mod-num">49</span>Scroll-State Queries</span><span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="page-container">
+    
+    <!-- Page Header -->
+    <header class="page-header">
+      <div class="header-badge">Module 49 · Bleeding-Edge 2025 Spec</div>
+      <h1 class="page-title">CSS Scroll-State Queries</h1>
+      <p class="page-subtitle">
+        Declaratively detect and style elements when they are <strong>stuck</strong>, <strong>snapped</strong>, or <strong>overflowing</strong> with 
+        <code>@container scroll-state(...)</code> — 100% pure CSS with zero JavaScript scroll listeners.
+      </p>
+
+      <div class="spec-pills">
+        <span class="spec-pill highlight">container-type: scroll-state</span>
+        <span class="spec-pill">@container scroll-state(stuck: top)</span>
+        <span class="spec-pill">@container scroll-state(snapped: inline)</span>
+        <span class="spec-pill">@container scroll-state(overflowing: bottom)</span>
+      </div>
+
+      <!-- Interactive Starfield Telemetry HUD -->
+      <div class="cosmos-hud" id="cosmos-hud" title="Move your cursor across the screen to experience cosmic parallax & stardust ripples">
+        <span class="cosmos-dot"></span>
+        <span class="cosmos-label">✨ Cursor-Reactive Cosmos</span>
+        <span class="cosmos-telemetry">X: <strong id="telemetry-x">0</strong> Y: <strong id="telemetry-y">0</strong> · Warp: <strong id="telemetry-warp">1.0x</strong></span>
+      </div>
+    </header>
+
+    <!-- Browser Support Banner -->
+    <div class="support-banner">
+      <div class="support-icon">⚡</div>
+      <div class="support-text">
+        <h4>W3C CSS Container Queries Level 2 Standard</h4>
+        <p>
+          Shipped natively in Chromium 133+ (Feb 2025). This lab demonstrates pure native CSS container scroll-state rules with an integrated real-time reactive inspector for instant cross-engine preview.
+        </p>
+      </div>
+    </div>
+
+    <!-- Interactive Showcase Section -->
+    <section class="showcase-grid">
+
+      <!-- DEMO 1: Sticky Dynamic Island Nav -->
+      <article class="showcase-card">
+        <div class="card-meta">
+          <span class="card-num">01 / STUCK QUERY</span>
+          <span class="card-badge badge-stuck">stuck: top</span>
+        </div>
+        <div class="card-heading">
+          <h3>Morphing Dynamic Island Nav</h3>
+          <p>Scroll down inside the card. When the header sticks to top, it automatically collapses into a frosted glass pill.</p>
+        </div>
+
+        <!-- Simulation Viewport -->
+        <div class="simulation-viewport" id="sim-viewport-1">
+          
+          <div class="sim-content">
+            <div class="sim-banner">
+              <h4>🚀 Antigravity Cloud Platform</h4>
+              <p>Next-gen agentic computing runtime. Scroll below to see sticky container morphing.</p>
+            </div>
+
+            <!-- Sticky Nav Wrapper Container -->
+            <div class="sticky-nav-container" id="sticky-container-1">
+              <nav class="island-nav" id="island-nav-1">
+                <div class="nav-brand-group">
+                  <div class="nav-avatar">⚡</div>
+                  <div class="nav-titles">
+                    <span class="nav-main-title">Quantum Core Engine</span>
+                    <span class="nav-subtitle">Cluster node #082 · Status: Active</span>
+                  </div>
+                </div>
+
+                <div class="nav-actions">
+                  <span class="stuck-indicator-badge" id="stuck-badge-1">STUCK: FALSE</span>
+                  <button class="btn-primary-mini">Deploy</button>
+                </div>
+              </nav>
+            </div>
+
+            <!-- Feed Articles -->
+            <div class="sim-post">
+              <div class="sim-post-title">⚡ Zero Main-Thread Thrashing</div>
+              <div class="sim-post-body">Native CSS scroll-state runs on the browser's compositor thread, eliminating JS layout reflow delays during rapid inertial touch gestures.</div>
+            </div>
+
+            <div class="sim-post">
+              <div class="sim-post-title">🎯 Component Scoped Responsiveness</div>
+              <div class="sim-post-body">Container queries are evaluated relative to the scroll container, meaning this component can be embedded anywhere without global scroll listeners.</div>
+            </div>
+
+            <div class="sim-post">
+              <div class="sim-post-title">🛡️ Clean Declarative Syntax</div>
+              <div class="sim-post-body">No more bulky ResizeObserver or IntersectionObserver boilerplate. Just pure @container rules.</div>
+            </div>
+
+            <div class="sim-post">
+              <div class="sim-post-title">✨ Smooth Spring Transitions</div>
+              <div class="sim-post-body">Properties like backdrop-filter, border-radius, padding, and box-shadow interpolate cleanly across states.</div>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- DEMO 2: 3D Snap-Driven Gallery -->
+      <article class="showcase-card">
+        <div class="card-meta">
+          <span class="card-num">02 / SNAPPED QUERY</span>
+          <span class="card-badge badge-snapped">snapped: inline</span>
+        </div>
+        <div class="card-heading">
+          <h3>3D Snap-Driven Carousel</h3>
+          <p>Scroll horizontally. The active centered card detects its snap state, lifting with 3D depth and neon glow.</p>
+        </div>
+
+        <div class="carousel-viewport" id="carousel-viewport-1">
+          
+          <div class="snap-card-item">
+            <div class="snap-card-inner">
+              <div class="snap-icon">🪐</div>
+              <h4 class="snap-title">Subgrid 2.0</h4>
+              <p class="snap-desc">Track alignment across multi-nested grid hierarchies.</p>
+              <span class="snap-status-tag">Inactive</span>
+            </div>
+          </div>
+
+          <div class="snap-card-item">
+            <div class="snap-card-inner">
+              <div class="snap-icon">💎</div>
+              <h4 class="snap-title">OKLCH Gamut</h4>
+              <p class="snap-desc">Perceptually uniform wide-gamut P3 color blending.</p>
+              <span class="snap-status-tag">Inactive</span>
+            </div>
+          </div>
+
+          <div class="snap-card-item">
+            <div class="snap-card-inner">
+              <div class="snap-icon">🔮</div>
+              <h4 class="snap-title">Scroll-State</h4>
+              <p class="snap-desc">Pure CSS stuck, snapped, and overflowing queries.</p>
+              <span class="snap-status-tag">Inactive</span>
+            </div>
+          </div>
+
+          <div class="snap-card-item">
+            <div class="snap-card-inner">
+              <div class="snap-icon">⚡</div>
+              <h4 class="snap-title">View Transitions</h4>
+              <p class="snap-desc">Native shared element morphing across DOM states.</p>
+              <span class="snap-status-tag">Inactive</span>
+            </div>
+          </div>
+
+          <div class="snap-card-item">
+            <div class="snap-card-inner">
+              <div class="snap-icon">🌊</div>
+              <h4 class="snap-title">interpolate-size</h4>
+              <p class="snap-desc">Seamless transitions from height: 0 to height: auto.</p>
+              <span class="snap-status-tag">Inactive</span>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- DEMO 3: Overflowing Bottom Feed -->
+      <article class="showcase-card">
+        <div class="card-meta">
+          <span class="card-num">03 / OVERFLOW QUERY</span>
+          <span class="card-badge badge-overflow">overflowing: bottom</span>
+        </div>
+        <div class="card-heading">
+          <h3>Smart Scroll-Hint Glow</h3>
+          <p>Scroll down to the end of the list. The scroll hint gradient automatically fades out when there is no more content.</p>
+        </div>
+
+        <div class="overflow-feed-container" id="overflow-container-1">
+          <div class="feed-scrollable" id="feed-scroll-1">
+            
+            <div class="feed-item">
+              <span class="feed-item-icon">📦</span>
+              <div class="feed-item-text">
+                <div class="feed-item-title">Module 49 Created: CSS Scroll-State</div>
+                <div class="feed-item-time">Just now · System Event</div>
+              </div>
+            </div>
+
+            <div class="feed-item">
+              <span class="feed-item-icon">🚀</span>
+              <div class="feed-item-text">
+                <div class="feed-item-title">Compositor Worker Initialized</div>
+                <div class="feed-item-time">2 mins ago · Thread 4</div>
+              </div>
+            </div>
+
+            <div class="feed-item">
+              <span class="feed-item-icon">✨</span>
+              <div class="feed-item-text">
+                <div class="feed-item-title">Design System Token Sync</div>
+                <div class="feed-item-time">15 mins ago · OKLCH Palette</div>
+              </div>
+            </div>
+
+            <div class="feed-item">
+              <span class="feed-item-icon">🛡️</span>
+              <div class="feed-item-text">
+                <div class="feed-item-title">Security Policy Verification</div>
+                <div class="feed-item-time">1 hour ago · Verified</div>
+              </div>
+            </div>
+
+            <div class="feed-item">
+              <span class="feed-item-icon">🎉</span>
+              <div class="feed-item-text">
+                <div class="feed-item-title">End of Stream Reached</div>
+                <div class="feed-item-time">All items caught up!</div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="feed-overflow-fade" id="feed-fade-1">
+            <span class="overflow-prompt">↓ Scroll for more</span>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Code Reference Section -->
+    <section class="code-section">
+      <div class="section-header-row">
+        <h2>Declarative CSS Architecture</h2>
+        <div class="code-tabs">
+          <button class="code-tab-btn active" data-tab="stuck">Sticky Morphing</button>
+          <button class="code-tab-btn" data-tab="snapped">Snap Focus</button>
+          <button class="code-tab-btn" data-tab="overflow">Overflow Hint</button>
+        </div>
+      </div>
+
+      <div class="code-block-wrapper">
+        <button class="code-copy-btn" id="copy-btn">Copy CSS</button>
+        <pre><code id="code-display">/* 1. Define Container Scroll-State */
+.sticky-header-container {
+  position: sticky;
+  top: 0;
+  container-type: scroll-state;
+}
+
+/* 2. Style Descendants When Pinned */
+@container scroll-state(stuck: top) {
+  .island-nav {
+    margin: 0.6rem auto;
+    width: calc(100% - 2rem);
+    max-width: 480px;
+    padding: 0.55rem 1.15rem;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(99, 102, 241, 0.35);
+    transform: translateY(2px) scale(0.98);
+  }
+
+  .nav-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+  }
+
+  .nav-subtitle {
+    opacity: 0;
+    max-height: 0;
+  }
+}</code></pre>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Interactive Code Tabs
+    const snippets = {
+      stuck: `/* 1. Define Container Scroll-State */
+.sticky-header-container {
+  position: sticky;
+  top: 0;
+  container-type: scroll-state;
+}
+
+/* 2. Style Descendants When Pinned */
+@container scroll-state(stuck: top) {
+  .island-nav {
+    margin: 0.6rem auto;
+    width: calc(100% - 2rem);
+    max-width: 480px;
+    padding: 0.55rem 1.15rem;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.82);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(99, 102, 241, 0.35);
+    transform: translateY(2px) scale(0.98);
+  }
+
+  .nav-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+  }
+
+  .nav-subtitle {
+    opacity: 0;
+    max-height: 0;
+  }
+}`,
+      snapped: `/* 1. Define Snap Track Container */
+.snap-card-item {
+  scroll-snap-align: center;
+  container-type: scroll-state;
+}
+
+/* 2. Style Active Center Slide */
+@container scroll-state(snapped: inline) {
+  .snap-card-inner {
+    transform: scale(1.1) translateY(-8px) translateZ(30px);
+    border-color: #38bdf8;
+    background: linear-gradient(145deg, #1e293b, #0f172a);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7), 0 0 30px rgba(56, 189, 248, 0.35);
+  }
+
+  .snap-icon {
+    background: linear-gradient(135deg, #06b6d4, #6366f1);
+    color: #ffffff;
+  }
+
+  .snap-status-tag {
+    background: rgba(56, 189, 248, 0.2);
+    color: #38bdf8;
+  }
+}`,
+      overflow: `/* 1. Define Scrollable Feed Container */
+.overflow-feed-container {
+  overflow-y: auto;
+  container-type: scroll-state;
+}
+
+/* 2. Show Scroll Hint Gradient when Overflowing Bottom */
+@container scroll-state(overflowing: bottom) {
+  .feed-overflow-fade {
+    opacity: 1;
+  }
+}`
+    };
+
+    document.querySelectorAll('.code-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.code-tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const tab = btn.dataset.tab;
+        document.getElementById('code-display').textContent = snippets[tab];
+      });
+    });
+
+    // Copy Code Button
+    const copyBtn = document.getElementById('copy-btn');
+    copyBtn.addEventListener('click', () => {
+      const code = document.getElementById('code-display').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        copyBtn.textContent = 'Copied! ✓';
+        setTimeout(() => { copyBtn.textContent = 'Copy CSS'; }, 2000);
+      });
+    });
+
+    // Interactive Demo 1 Reactive State Observer (simulates container query engine)
+    const simViewport = document.getElementById('sim-viewport-1');
+    const islandNav = document.getElementById('island-nav-1');
+    const stuckBadge = document.getElementById('stuck-badge-1');
+
+    simViewport.addEventListener('scroll', () => {
+      const isStuck = simViewport.scrollTop > 80;
+      if (isStuck) {
+        islandNav.classList.add('is-stuck');
+        stuckBadge.textContent = 'STUCK: TOP (TRUE)';
+      } else {
+        islandNav.classList.remove('is-stuck');
+        stuckBadge.textContent = 'STUCK: FALSE';
+      }
+    });
+
+    // Interactive Demo 2 Snap Observer
+    const carouselViewport = document.getElementById('carousel-viewport-1');
+    const snapCards = document.querySelectorAll('.snap-card-inner');
+
+    function updateSnapState() {
+      const viewportCenter = carouselViewport.getBoundingClientRect().left + carouselViewport.clientWidth / 2;
+      snapCards.forEach(card => {
+        const rect = card.getBoundingClientRect();
+        const cardCenter = rect.left + rect.width / 2;
+        const distance = Math.abs(viewportCenter - cardCenter);
+        const tag = card.querySelector('.snap-status-tag');
+        
+        if (distance < 110) {
+          card.classList.add('is-snapped');
+          if (tag) tag.textContent = 'SNAPPED: ACTIVE';
+        } else {
+          card.classList.remove('is-snapped');
+          if (tag) tag.textContent = 'Inactive';
+        }
+      });
+    }
+
+    carouselViewport.addEventListener('scroll', updateSnapState);
+    updateSnapState();
+
+    // Interactive Demo 3 Overflow Observer
+    const feedScroll = document.getElementById('feed-scroll-1');
+    const feedFade = document.getElementById('feed-fade-1');
+
+    feedScroll.addEventListener('scroll', () => {
+      const maxScroll = feedScroll.scrollHeight - feedScroll.clientHeight;
+      if (feedScroll.scrollTop >= maxScroll - 15) {
+        feedFade.classList.add('is-hidden');
+      } else {
+        feedFade.classList.remove('is-hidden');
+      }
+    });
+
+    /* ==========================================================================
+       CURSOR-SENSITIVE 3D COSMIC STAR SKY ENGINE
+       ========================================================================== */
+    (function initStarSky() {
+      const canvas = document.getElementById('star-sky-canvas');
+      const ctx = canvas.getContext('2d');
+      const cursorGlow = document.getElementById('cursor-star-glow');
+      const telemetryX = document.getElementById('telemetry-x');
+      const telemetryY = document.getElementById('telemetry-y');
+      const telemetryWarp = document.getElementById('telemetry-warp');
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.scale(dpr, dpr);
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      // Mouse tracking state
+      let mouseX = width / 2;
+      let mouseY = height / 2;
+      let targetMouseX = width / 2;
+      let targetMouseY = height / 2;
+      let prevMouseX = width / 2;
+      let prevMouseY = height / 2;
+      let mouseVelocity = 0;
+      let isMouseMoving = false;
+      let moveTimeout = null;
+
+      window.addEventListener('mousemove', (e) => {
+        targetMouseX = e.clientX;
+        targetMouseY = e.clientY;
+        
+        // Update glow element position
+        cursorGlow.style.left = `${e.clientX}px`;
+        cursorGlow.style.top = `${e.clientY}px`;
+
+        isMouseMoving = true;
+        clearTimeout(moveTimeout);
+        moveTimeout = setTimeout(() => { isMouseMoving = false; }, 150);
+      });
+
+      // Star Palette
+      const starColors = [
+        '#ffffff', // Pure Diamond White
+        '#e0f2fe', // Ice Blue
+        '#bae6fd', // Soft Cyan
+        '#c7d2fe', // Indigo Starlight
+        '#ddd6fe', // Mystic Violet
+        '#fef08a'  // Amber Pulsar
+      ];
+
+      // Star Population
+      const STAR_COUNT = Math.min(Math.floor((width * height) / 4500), 320);
+      const stars = [];
+
+      class Star {
+        constructor() {
+          this.init(true);
+        }
+
+        init(randomizePos = false) {
+          this.x = Math.random() * width;
+          this.y = Math.random() * height;
+          this.z = 0.2 + Math.random() * 1.8; // Depth plane
+          this.radius = (0.5 + Math.random() * 1.4) * (this.z * 0.7);
+          this.baseAlpha = 0.25 + Math.random() * 0.65;
+          this.color = starColors[Math.floor(Math.random() * starColors.length)];
+          this.twinkleSpeed = 0.015 + Math.random() * 0.04;
+          this.twinklePhase = Math.random() * Math.PI * 2;
+          this.orbitAngle = Math.random() * Math.PI * 2;
+          this.orbitSpeed = (Math.random() - 0.5) * 0.003;
+          this.orbitRadius = Math.random() * 20;
+          this.pulse = 0;
+        }
+
+        update(smoothX, smoothY, warpFactor) {
+          this.twinklePhase += this.twinkleSpeed * warpFactor;
+          this.orbitAngle += this.orbitSpeed * warpFactor;
+
+          // Parallax coordinate offset proportional to depth (Z)
+          const centerX = width / 2;
+          const centerY = height / 2;
+          const parallaxX = (smoothX - centerX) * (this.z * 0.045);
+          const parallaxY = (smoothY - centerY) * (this.z * 0.045);
+
+          // Natural gentle orbit sway
+          const swayX = Math.cos(this.orbitAngle) * this.orbitRadius;
+          const swayY = Math.sin(this.orbitAngle) * this.orbitRadius;
+
+          this.renderX = this.x + parallaxX + swayX;
+          this.renderY = this.y + parallaxY + swayY;
+
+          // Wrap edges
+          if (this.renderX < -30) this.renderX += width + 60;
+          if (this.renderX > width + 30) this.renderX -= (width + 60);
+          if (this.renderY < -30) this.renderY += height + 60;
+          if (this.renderY > height + 30) this.renderY -= (height + 60);
+
+          // Gravitational interaction with cursor
+          const dx = this.renderX - smoothX;
+          const dy = this.renderY - smoothY;
+          const dist = Math.hypot(dx, dy);
+
+          if (dist < 160 && dist > 1) {
+            const force = (1 - dist / 160) * 12 * (this.z * 0.8);
+            this.renderX += (dx / dist) * force;
+            this.renderY += (dy / dist) * force;
+            this.pulse = Math.min(this.pulse + 0.1, 1);
+          } else {
+            this.pulse = Math.max(this.pulse - 0.02, 0);
+          }
+
+          // Twinkle Alpha
+          this.currentAlpha = Math.max(0.1, this.baseAlpha + Math.sin(this.twinklePhase) * 0.35 + this.pulse * 0.4);
+        }
+
+        draw(ctx) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(this.renderX, this.renderY, this.radius * (1 + this.pulse * 0.5), 0, Math.PI * 2);
+          ctx.fillStyle = this.color;
+          ctx.globalAlpha = Math.min(this.currentAlpha, 1);
+          
+          if (this.z > 1.2 || this.pulse > 0.3) {
+            ctx.shadowColor = this.color;
+            ctx.shadowBlur = (this.radius * 4) + (this.pulse * 8);
+          }
+
+          ctx.fill();
+          ctx.restore();
+        }
+      }
+
+      // Initialize Star Catalog
+      for (let i = 0; i < STAR_COUNT; i++) {
+        stars.push(new Star());
+      }
+
+      // Shooting Star / Meteor Engine
+      class Meteor {
+        constructor() {
+          this.reset();
+        }
+
+        reset() {
+          this.x = Math.random() * width * 1.2;
+          this.y = -50;
+          this.length = 80 + Math.random() * 120;
+          this.speed = 12 + Math.random() * 14;
+          this.angle = (Math.PI / 4) + (Math.random() - 0.5) * 0.2;
+          this.opacity = 1;
+          this.active = false;
+        }
+
+        spawn() {
+          this.reset();
+          this.active = true;
+        }
+
+        update() {
+          if (!this.active) return;
+          this.x += Math.cos(this.angle) * this.speed;
+          this.y += Math.sin(this.angle) * this.speed;
+          this.opacity -= 0.016;
+          if (this.opacity <= 0 || this.y > height + 100 || this.x < -100) {
+            this.active = false;
+          }
+        }
+
+        draw(ctx) {
+          if (!this.active || this.opacity <= 0) return;
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, this.opacity);
+          const tailX = this.x - Math.cos(this.angle) * this.length;
+          const tailY = this.y - Math.sin(this.angle) * this.length;
+
+          const grad = ctx.createLinearGradient(this.x, this.y, tailX, tailY);
+          grad.addColorStop(0, '#ffffff');
+          grad.addColorStop(0.2, '#38bdf8');
+          grad.addColorStop(1, 'transparent');
+
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 2;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(this.x, this.y);
+          ctx.lineTo(tailX, tailY);
+          ctx.stroke();
+          ctx.restore();
+        }
+      }
+
+      const meteors = [new Meteor(), new Meteor()];
+      setInterval(() => {
+        const inactive = meteors.find(m => !m.active);
+        if (inactive && Math.random() > 0.3) {
+          inactive.spawn();
+        }
+      }, 4000);
+
+      // Render Loop with Lerp Smoothing
+      let lastTime = performance.now();
+
+      function render(now) {
+        const delta = Math.min((now - lastTime) / 1000, 0.1);
+        lastTime = now;
+
+        // Smooth Mouse Lerp (Inertial physics)
+        mouseX += (targetMouseX - mouseX) * 0.08;
+        mouseY += (targetMouseY - mouseY) * 0.08;
+
+        // Cursor velocity
+        const vX = mouseX - prevMouseX;
+        const vY = mouseY - prevMouseY;
+        mouseVelocity = Math.hypot(vX, vY);
+        prevMouseX = mouseX;
+        prevMouseY = mouseY;
+
+        const warpFactor = Math.min(1 + mouseVelocity * 0.06, 3.5);
+
+        // Update telemetry HUD
+        if (telemetryX && telemetryY && telemetryWarp) {
+          telemetryX.textContent = Math.round(mouseX);
+          telemetryY.textContent = Math.round(mouseY);
+          telemetryWarp.textContent = warpFactor.toFixed(1) + 'x';
+        }
+
+        // Clear Canvas with subtle trail persistence
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw Interactive Near-Cursor Constellations
+        ctx.save();
+        for (let i = 0; i < stars.length; i++) {
+          const s1 = stars[i];
+          const distToMouse = Math.hypot(s1.renderX - mouseX, s1.renderY - mouseY);
+          
+          if (distToMouse < 140) {
+            for (let j = i + 1; j < stars.length; j++) {
+              const s2 = stars[j];
+              const distStars = Math.hypot(s1.renderX - s2.renderX, s1.renderY - s2.renderY);
+              
+              if (distStars < 75) {
+                const lineAlpha = (1 - distStars / 75) * (1 - distToMouse / 140) * 0.45;
+                ctx.beginPath();
+                ctx.moveTo(s1.renderX, s1.renderY);
+                ctx.lineTo(s2.renderX, s2.renderY);
+                ctx.strokeStyle = `rgba(56, 189, 248, ${lineAlpha})`;
+                ctx.lineWidth = 0.75;
+                ctx.stroke();
+              }
+            }
+          }
+        }
+        ctx.restore();
+
+        // Update and Draw Stars
+        for (let i = 0; i < stars.length; i++) {
+          stars[i].update(mouseX, mouseY, warpFactor);
+          stars[i].draw(ctx);
+        }
+
+        // Update and Draw Meteors
+        for (let i = 0; i < meteors.length; i++) {
+          meteors[i].update();
+          meteors[i].draw(ctx);
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
